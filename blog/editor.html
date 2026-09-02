@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Editor de artículos | Platinum Ciberseguridad</title>
+    <link rel="icon" href="../images/logo.png">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        body { padding-top: 0; }
+        .ed-bar {
+            position: sticky; top: 0; z-index: 50;
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+            padding: 0.9rem 1.4rem;
+            background: rgba(255, 255, 255, 0.85);
+            -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .ed-bar .brand { display: flex; align-items: center; gap: 0.8rem; }
+        .ed-bar .brand img { height: 26px; }
+        .ed-bar h1 { font-size: 1rem; letter-spacing: 0; }
+        .ed-bar .actions { display: flex; gap: 0.6rem; }
+        .ed-wrap {
+            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+            gap: 2rem; max-width: 1500px; margin: 0 auto; padding: 2rem 1.4rem 4rem;
+        }
+        .ed-panel { min-width: 0; }
+        .ed-card {
+            background: #fff; border: 1px solid var(--glass-border); border-radius: var(--radius);
+            padding: 1.6rem; box-shadow: var(--glass-shadow); margin-bottom: 1.4rem;
+        }
+        .ed-card h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--text-muted); margin-bottom: 1.2rem; }
+        .ed-field { margin-bottom: 1rem; }
+        .ed-field label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.35rem; }
+        .ed-field .hint { font-weight: 400; color: var(--text-muted); }
+        .ed-field input[type=text], .ed-field input[type=email], .ed-field select, .ed-field textarea {
+            width: 100%; padding: 0.65rem 0.8rem;
+        }
+        .ed-field textarea { resize: vertical; line-height: 1.6; }
+        #body { min-height: 360px; font-family: ui-monospace, Menlo, monospace; font-size: 0.9rem; }
+        .ed-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .ed-row-3 { display: grid; grid-template-columns: 1fr 0.6fr 0.8fr; gap: 1rem; }
+        .ed-check { display: flex; align-items: center; gap: 0.5rem; }
+        .ed-check input { width: auto; }
+        details summary { cursor: pointer; font-weight: 600; font-size: 0.85rem; color: var(--primary); margin-bottom: 0.8rem; }
+        .ed-preview { position: sticky; top: 76px; align-self: start; }
+        .preview-frame {
+            border: 1px solid var(--glass-border); border-radius: var(--radius); overflow: hidden;
+            max-height: 70vh; overflow-y: auto; background: #fff;
+        }
+        .preview-frame .post-hero { padding-top: 2rem; }
+        .preview-frame section { padding: 1.5rem 0; }
+        .out-box { position: relative; }
+        .out-box pre {
+            background: #0e1726; color: #d6e2f5; border-radius: 12px; padding: 1rem 1.1rem;
+            overflow-x: auto; font-size: 0.8rem; line-height: 1.5; max-height: 260px; overflow-y: auto;
+            white-space: pre; -webkit-font-smoothing: auto;
+        }
+        .out-box .copy { position: absolute; top: 0.6rem; right: 0.6rem; }
+        .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.78rem; }
+        .toast {
+            position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%) translateY(120%);
+            background: var(--primary-strong); color: #fff; padding: 0.7rem 1.2rem; border-radius: 999px;
+            font-size: 0.85rem; font-weight: 600; box-shadow: 0 14px 30px -12px rgba(31,124,242,0.7);
+            transition: transform 0.35s var(--ease-spring); z-index: 100;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        /* Lock screen */
+        #lock {
+            display: none; position: fixed; inset: 0; z-index: 200;
+            align-items: center; justify-content: center; padding: 1.5rem;
+            background: radial-gradient(60% 60% at 50% -10%, rgba(30, 111, 240, 0.12), transparent 60%), var(--bg-deep);
+        }
+        body.locked #lock { display: flex; }
+        body.locked .ed-bar, body.locked .ed-wrap { display: none; }
+        .lock-card {
+            width: 100%; max-width: 380px; text-align: center;
+            background: #fff; border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg); padding: 2.4rem 2.2rem; box-shadow: var(--glass-shadow);
+        }
+        .lock-card img { height: 34px; margin: 0 auto 1.5rem; }
+        .lock-card h2 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+        .lock-card p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .lock-card input { width: 100%; padding: 0.8rem 0.9rem; text-align: center; }
+        .lock-card .btn { width: 100%; margin-top: 0.9rem; }
+        .lock-err { color: #e0322f; font-size: 0.85rem; min-height: 1.2em; margin-top: 0.8rem; }
+        /* Backend-only UI */
+        #adminCard, #publishCard { display: none; }
+        body.backend #adminCard, body.backend #publishCard { display: block; }
+        /* El aviso de "sin backend" es justo el inverso */
+        body.backend #offlineCard { display: none; }
+        body.backend.readonly #offlineCard { display: block; }
+        body.backend.readonly #publishCard, body.backend.readonly #adminCard { display: none; }
+        #offlineCard { border-color: var(--accent-line); }
+        #publishCard { position: sticky; top: 76px; z-index: 40; }
+        .post-list-item { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.55rem 0.2rem; border-bottom: 1px solid var(--glass-border); }
+        .post-list-item:last-child { border-bottom: none; }
+        .post-list-item .t { font-size: 0.86rem; font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .post-list-item .acts { display: flex; gap: 0.4rem; flex-shrink: 0; }
+        .mini { padding: 0.32rem 0.6rem; font-size: 0.72rem; }
+        .mode-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.7rem; }
+        .featured-dot { color: var(--primary); font-size: 0.72rem; margin-right: 0.3rem; }
+        @media (max-width: 980px) {
+            .ed-wrap { grid-template-columns: 1fr; }
+            .ed-preview { position: static; }
+        }
+    </style>
+</head>
+
+<body class="locked">
+
+    <!-- Pantalla de acceso -->
+    <div id="lock">
+        <form class="lock-card" id="lockForm">
+            <img src="../images/logo.png" alt="Platinum Ciberseguridad">
+            <h2>Acceso al editor</h2>
+            <p>Esta área es para autores. Ingresá la clave para continuar.</p>
+            <input type="password" id="lockPass" placeholder="Clave de acceso" autocomplete="current-password">
+            <button type="submit" class="btn btn-primary">Entrar</button>
+            <div class="lock-err" id="lockErr"></div>
+        </form>
+    </div>
+
+    <div class="ed-bar">
+        <div class="brand">
+            <img src="../images/logo.png" alt="Platinum Ciberseguridad">
+            <h1>Editor de artículos</h1>
+        </div>
+        <div class="actions">
+            <a href="./index.html" class="btn btn-secondary btn-sm">Ver blog</a>
+            <button class="btn btn-outline btn-sm" id="reset">Limpiar</button>
+            <button class="btn btn-outline btn-sm" id="lockBtn">Bloquear</button>
+        </div>
+    </div>
+
+    <div class="ed-wrap">
+
+        <!-- FORM -->
+        <div class="ed-panel">
+            <!-- Sin backend no hay donde guardar: decilo, en vez de esconder
+                 el boton de publicar y dejar al usuario adivinando. -->
+            <div class="ed-card" id="offlineCard">
+                <h2>Falta conectar el almacén</h2>
+                <p style="color:var(--text-secondary); font-size:0.9rem; margin:0.6rem 0 1rem;">
+                    La API del blog ya está publicada y tu clave es correcta, pero el proyecto todavía
+                    no tiene un <b>almacén donde guardar</b> los artículos, así que por ahora esto es
+                    solo lectura. Se resuelve en un clic:
+                </p>
+                <ol style="color:var(--text-secondary); font-size:0.9rem; line-height:1.9; padding-left:1.2rem; margin-bottom:1rem;">
+                    <li>Abrí <a href="https://vercel.com/gabriel-sakcs-projects/platinum-ciberseguridad/stores" target="_blank" rel="noopener" style="color:var(--accent)">Storage del proyecto</a> en Vercel.</li>
+                    <li>En el store <code>platinum-cms</code>, tocá <b>Connect Project</b> y elegí <code>platinum-ciberseguridad</code>.</li>
+                    <li>Volvé acá y recargá. El botón de publicar aparece solo.</li>
+                </ol>
+                <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:0.6rem;">
+                    Mientras tanto podés escribir y previsualizar; abajo tenés el bloque para
+                    <code>posts.json</code> y el <code>.md</code> listos para copiar. Y desde tu equipo
+                    se publica con un clic:
+                </p>
+                <pre style="background:var(--canvas); border:1px solid var(--line); border-radius:9px; padding:0.8rem 0.9rem; font-family:'Geist Mono',monospace; font-size:0.74rem; overflow-x:auto; color:var(--ink-2);">node "D:\web Platinum\server.js"
+&rarr; http://localhost:4321/blog/editor.html</pre>
+            </div>
+
+            <div class="ed-card" id="adminCard">
+                <h2 style="display:flex; justify-content:space-between; align-items:center;">Artículos publicados
+                    <button class="btn btn-outline mini" id="newPost">+ Nuevo</button>
+                </h2>
+                <div id="postList"></div>
+            </div>
+
+            <div class="ed-card">
+                <h2>Datos del artículo</h2>
+
+                <div class="ed-field">
+                    <label for="title">Título</label>
+                    <input type="text" id="title" placeholder="Cómo blindar su correo corporativo">
+                </div>
+
+                <div class="ed-row">
+                    <div class="ed-field">
+                        <label for="slug">Slug <span class="hint">(nombre del archivo)</span></label>
+                        <input type="text" id="slug" placeholder="blindar-correo-corporativo">
+                    </div>
+                    <div class="ed-field">
+                        <label for="cat">Categoría</label>
+                        <select id="cat">
+                            <option value="defensiva">Defensiva</option>
+                            <option value="ia">IA Generativa</option>
+                            <option value="quantum">Quantum-Safe</option>
+                            <option value="endpoints">Endpoints</option>
+                            <option value="general">Ciberseguridad</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="ed-row-3">
+                    <div class="ed-field">
+                        <label for="author">Autor</label>
+                        <input type="text" id="author" placeholder="Alberto Padin">
+                    </div>
+                    <div class="ed-field">
+                        <label for="readTime">Lectura</label>
+                        <input type="text" id="readTime" placeholder="6 min">
+                    </div>
+                </div>
+
+                <div class="ed-row">
+                    <div class="ed-field">
+                        <label for="date">Fecha</label>
+                        <input type="text" id="date" placeholder="27 jun 2026">
+                    </div>
+                    <div class="ed-field" style="display:flex; align-items:flex-end;">
+                        <label class="ed-check"><input type="checkbox" id="featured"> Marcar como destacado</label>
+                    </div>
+                </div>
+
+                <div class="ed-field">
+                    <label for="lead">Bajada <span class="hint">(1–2 frases bajo el título)</span></label>
+                    <textarea id="lead" rows="2" placeholder="La frase que engancha al lector."></textarea>
+                </div>
+
+                <div class="ed-field">
+                    <label for="excerpt">Resumen <span class="hint">(para la tarjeta del listado)</span></label>
+                    <textarea id="excerpt" rows="2" placeholder="Resumen corto que aparece en el listado del blog."></textarea>
+                </div>
+            </div>
+
+            <div class="ed-card">
+                <h2>Contenido (Markdown)</h2>
+                <div class="ed-field" style="margin:0;">
+                    <textarea id="body" placeholder="Primer párrafo de introducción.
+
+## Un subtítulo
+
+Texto con **negrita**, *cursiva* y [un enlace](https://...).
+
+- Punto de lista
+- Otro punto
+
+> Una cita destacada."></textarea>
+                    <p class="hint" style="margin-top:0.5rem; font-size:0.78rem;">
+                        <code>## título</code> · <code>### subtítulo</code> · <code>**negrita**</code> ·
+                        <code>*cursiva*</code> · <code>- lista</code> · <code>&gt; cita</code> ·
+                        <code>[texto](url)</code>
+                    </p>
+                </div>
+            </div>
+
+            <div class="ed-card">
+                <h2>Llamada a la acción (opcional)</h2>
+                <details>
+                    <summary>Personalizar el bloque final del artículo</summary>
+                    <div class="ed-field">
+                        <label for="ctaTitle">Título del CTA</label>
+                        <input type="text" id="ctaTitle" placeholder="¿Listo para el siguiente paso?">
+                    </div>
+                    <div class="ed-field">
+                        <label for="ctaText">Texto</label>
+                        <input type="text" id="ctaText" placeholder="Frase breve de cierre.">
+                    </div>
+                    <div class="ed-row">
+                        <div class="ed-field">
+                            <label for="ctaLabel">Texto del botón</label>
+                            <input type="text" id="ctaLabel" placeholder="Contactar">
+                        </div>
+                        <div class="ed-field">
+                            <label for="ctaHref">Enlace del botón</label>
+                            <input type="text" id="ctaHref" placeholder="../contacto/index.html">
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- PREVIEW + OUTPUT -->
+        <div class="ed-preview">
+            <div class="ed-card" id="publishCard">
+                <div style="display:flex; gap:0.8rem; align-items:center; flex-wrap:wrap;">
+                    <button class="btn btn-primary" id="publishBtn">Publicar artículo</button>
+                    <span id="editingTag" class="hint" style="font-size:0.85rem;"></span>
+                    <span id="pubStatus" class="hint" style="font-size:0.85rem; margin-left:auto;"></span>
+                </div>
+            </div>
+
+            <div class="ed-card">
+                <h2>Vista previa</h2>
+                <div class="preview-frame"><div id="preview"></div></div>
+            </div>
+
+            <div class="ed-card">
+                <h2>Exportar · entrada para <code>posts.json</code></h2>
+                <p class="hint" style="font-size:0.8rem; margin-bottom:0.8rem;">Si publicás con el botón de arriba no
+                    hace falta. Para hacerlo a mano, pegá este objeto en el arreglo de <code>posts.json</code>.</p>
+                <div class="out-box">
+                    <button class="btn btn-primary btn-sm copy" data-copy="outJs">Copiar</button>
+                    <pre id="outJs"></pre>
+                </div>
+            </div>
+
+            <div class="ed-card">
+                <h2>Exportar · archivo <code>posts/&lt;slug&gt;.md</code></h2>
+                <p class="hint" style="font-size:0.8rem; margin-bottom:0.8rem;">Descargalo o copialo y guardalo en la
+                    carpeta <code>posts/</code>.</p>
+                <div class="out-box">
+                    <button class="btn btn-primary btn-sm copy" data-copy="outMd" style="right: 7.4rem;">Copiar</button>
+                    <button class="btn btn-secondary btn-sm" id="download" style="position:absolute; top:0.6rem; right:0.6rem;">Descargar .md</button>
+                    <pre id="outMd"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Copiado</div>
+
+    <script src="./blog.js"></script>
+
+    <script>
+        (function () {
+            var md = (window.PlatinumBlog && window.PlatinumBlog.mdToHtml) || function (s) { return '<p>' + s + '</p>'; };
+            var CATS = (window.PlatinumBlog && window.PlatinumBlog.CATS) || {};
+            var $ = function (id) { return document.getElementById(id); };
+            var fields = ['title', 'slug', 'cat', 'author', 'readTime', 'date', 'lead', 'excerpt', 'body',
+                'ctaTitle', 'ctaText', 'ctaLabel', 'ctaHref'];
+            var slugTouched = false;
+            var token = null, backend = false, editingSlug = null, bodyEl = document.body;
+            var STATIC_HASH = '869102c76d83e9befe7e6bea455eacedcce9238682fff6a765ca89f3cb14f0c6'; // Platinum2026
+
+            function slugify(s) {
+                return s.toLowerCase()
+                    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+                    .replace(/[^a-z0-9\s-]/g, '').trim()
+                    .replace(/\s+/g, '-').replace(/-+/g, '-');
+            }
+            function estimate(text) {
+                var w = text.trim().split(/\s+/).filter(Boolean).length;
+                return Math.max(1, Math.round(w / 200)) + ' min';
+            }
+            function val(id) { var e = $(id); return e ? (e.value || '').trim() : ''; }
+            // El icono de portada sale del set compartido de app.js, por categoria
+            var COVER_ICON = { ia: 'llm', quantum: 'quantum', endpoints: 'endpoint', defensiva: 'scan', general: 'cipher' };
+            function coverMark(cat) {
+                var set = window.PlatinumIcons;
+                if (!set) return '';
+                return '<span class="glyph">' + set.get(COVER_ICON[(cat || 'general').toLowerCase()] || 'cipher') + '</span>';
+            }
+            function jsStr(s) { return JSON.stringify(s || ''); }
+
+            function data() {
+                return {
+                    slug: val('slug') || 'mi-articulo',
+                    title: val('title') || 'Título del artículo',
+                    lead: val('lead'),
+                    excerpt: val('excerpt'),
+                    cat: val('cat'),
+                    author: val('author') || 'Equipo Platinum',
+                    date: val('date'),
+                    readTime: val('readTime') || estimate(val('body')),
+                    featured: $('featured').checked,
+                    body: $('body').value
+                };
+            }
+
+            function render() {
+                var d = data();
+                var c = CATS[d.cat] || { label: 'Ciberseguridad', cls: 'cat-defensiva' };
+                var initials = d.author.split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+
+                // Preview
+                $('preview').innerHTML =
+                    '<article><section class="post-hero"><div class="container">' +
+                        '<span class="post-chip">' + c.label + '</span>' +
+                        '<h1 class="post-title" style="margin-top:1rem;">' + escapeHtml(d.title) + '</h1>' +
+                        (d.lead ? '<p class="post-lead">' + escapeHtml(d.lead) + '</p>' : '') +
+                        '<div class="post-byline"><span class="avatar">' + (initials || 'PC') + '</span><div>' +
+                            '<div class="who">' + escapeHtml(d.author) + '</div>' +
+                            '<div class="post-meta">' + escapeHtml(d.date || 'fecha') + '<span class="dot"></span>' + escapeHtml(d.readTime) + ' de lectura</div>' +
+                        '</div></div>' +
+                        '</div><div class="container"><div class="post-cover ' + c.cls + ' post-cover-full">' +
+                            coverMark(d.cat) + '<span class="post-chip">' + c.label + '</span></div></div></section>' +
+                        '<section style="padding-top:2rem;"><div class="post-body">' +
+                            (d.body.trim() ? md(d.body) : '<p style="color:var(--text-muted)">El contenido aparecerá aquí…</p>') +
+                        '</div></section></article>';
+
+                // Output: entrada JSON para posts.json
+                var obj = {
+                    slug: d.slug, title: d.title, lead: d.lead, excerpt: d.excerpt,
+                    cat: d.cat, author: d.author, date: d.date, readTime: d.readTime
+                };
+                if (d.featured) obj.featured = true;
+                var ct = val('ctaTitle'), cx = val('ctaText'), cl = val('ctaLabel'), ch = val('ctaHref');
+                if (ct || cx || cl || ch) obj.cta = { title: ct, text: cx, label: cl || 'Contactar', href: ch || '../contacto/index.html' };
+                $('outJs').textContent = JSON.stringify(obj, null, 2);
+
+                // Output: markdown file
+                $('outMd').textContent = d.body || '';
+            }
+
+            function escapeHtml(s) {
+                return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            // ---- Formulario: cargar / limpiar ----
+            function setField(id, v) { if ($(id)) $(id).value = (v == null ? '' : v); }
+            function updateEditing() { var t = $('editingTag'); if (t) t.textContent = editingSlug ? ('Editando: ' + editingSlug) : 'Nuevo artículo'; }
+            function fillForm(post, mdBody) {
+                setField('title', post.title); setField('slug', post.slug); setField('cat', post.cat || 'general');
+                setField('author', post.author); setField('readTime', post.readTime);
+                setField('date', post.date); setField('lead', post.lead); setField('excerpt', post.excerpt);
+                $('featured').checked = !!post.featured;
+                var cta = post.cta || {};
+                setField('ctaTitle', cta.title); setField('ctaText', cta.text); setField('ctaLabel', cta.label); setField('ctaHref', cta.href);
+                setField('body', mdBody || '');
+                slugTouched = true; editingSlug = post.slug; updateEditing(); render();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            function clearForm() {
+                fields.forEach(function (id) { if ($(id)) $(id).value = ''; });
+                $('featured').checked = false; slugTouched = false; $('cat').value = 'defensiva';
+                editingSlug = null; updateEditing(); render();
+            }
+
+            // ---- Backend (publicar / listar / borrar) ----
+            function postPayload() {
+                var d = data();
+                var o = { slug: d.slug, title: d.title, lead: d.lead, excerpt: d.excerpt, cat: d.cat,
+                    author: d.author, date: d.date, readTime: d.readTime, featured: d.featured };
+                var ct = val('ctaTitle'), cx = val('ctaText'), cl = val('ctaLabel'), ch = val('ctaHref');
+                if (ct || cx || cl || ch) o.cta = { title: ct, text: cx, label: cl || 'Contactar', href: ch || '../contacto/index.html' };
+                return { post: o, body: $('body').value };
+            }
+            function loadList() {
+                fetch('/api/posts').then(function (r) { return r.json(); }).then(function (j) {
+                    var list = $('postList'), posts = j.posts || [];
+                    if (!posts.length) { list.innerHTML = '<p class="hint" style="font-size:.84rem;">Todavía no hay artículos.</p>'; return; }
+                    list.innerHTML = posts.map(function (p) {
+                        return '<div class="post-list-item"><span class="t">' + (p.featured ? '<span class="featured-dot">★</span>' : '') + escapeHtml(p.title) + '</span>' +
+                            '<span class="acts"><button class="btn btn-outline mini" data-edit="' + p.slug + '">Editar</button>' +
+                            '<button class="btn btn-secondary mini" data-del="' + p.slug + '">Borrar</button></span></div>';
+                    }).join('');
+                    list.querySelectorAll('[data-edit]').forEach(function (b) { b.addEventListener('click', function () { editPost(b.getAttribute('data-edit')); }); });
+                    list.querySelectorAll('[data-del]').forEach(function (b) { b.addEventListener('click', function () { delPost(b.getAttribute('data-del')); }); });
+                }).catch(function () {});
+            }
+            function editPost(slug) {
+                fetch('/api/posts/' + encodeURIComponent(slug)).then(function (r) { return r.json(); }).then(function (j) {
+                    if (j.post) fillForm(j.post, j.body || '');
+                });
+            }
+            function delPost(slug) {
+                if (!confirm('¿Borrar el artículo "' + slug + '"? No se puede deshacer.')) return;
+                fetch('/api/posts/' + encodeURIComponent(slug), { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token } })
+                    .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+                    .then(function (x) {
+                        if (x.ok) { ping('Artículo borrado'); if (editingSlug === slug) clearForm(); loadList(); }
+                        else { ping(x.j.error || 'No se pudo borrar'); if (x.status === 401) relock(); }
+                    });
+            }
+            function publish() {
+                var pd = postPayload();
+                if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(pd.post.slug)) { ping('Slug inválido (minúsculas, números y guiones)'); return; }
+                $('pubStatus').textContent = 'Publicando…';
+                fetch('/api/posts', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify(pd) })
+                    .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+                    .then(function (x) {
+                        $('pubStatus').textContent = '';
+                        if (x.ok) { ping(x.j.created ? '✓ Artículo publicado' : '✓ Cambios guardados'); editingSlug = pd.post.slug; updateEditing(); loadList(); }
+                        else { ping(x.j.error || 'Error al publicar'); if (x.status === 401) relock(); }
+                    })
+                    .catch(function () { $('pubStatus').textContent = ''; ping('No se pudo conectar con el servidor'); });
+            }
+
+            // ---- Acceso ----
+            function unlock() { bodyEl.classList.remove('locked'); }
+            function relock() { token = null; backend = false; bodyEl.classList.remove('backend'); bodyEl.classList.add('locked'); sessionStorage.removeItem('pc_blog_token'); sessionStorage.removeItem('pc_blog_auth'); var p = $('lockPass'); if (p) p.value = ''; }
+            function enterBackend(tok, readOnly) {
+                token = tok; backend = true;
+                sessionStorage.setItem('pc_blog_token', tok);
+                bodyEl.classList.add('backend');
+                // La API contesta, pero sin almacen conectado no puede guardar:
+                // se avisa arriba en vez de dejar que falle recien al publicar.
+                bodyEl.classList.toggle('readonly', !!readOnly);
+                if (readOnly) sessionStorage.setItem('pc_blog_ro', '1');
+                else sessionStorage.removeItem('pc_blog_ro');
+                unlock(); updateEditing(); loadList();
+            }
+            function enterManual() { backend = false; bodyEl.classList.remove('backend'); sessionStorage.setItem('pc_blog_auth', '1'); unlock(); }
+            function sha256(str) {
+                if (!window.crypto || !crypto.subtle) return Promise.reject(0);
+                return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
+                    return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+                });
+            }
+            if (sessionStorage.getItem('pc_blog_token')) enterBackend(sessionStorage.getItem('pc_blog_token'), sessionStorage.getItem('pc_blog_ro') === '1');
+            else if (sessionStorage.getItem('pc_blog_auth') === '1') enterManual();
+
+            $('lockForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var err = $('lockErr'); err.textContent = ''; var pass = $('lockPass').value;
+                fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pass }) })
+                    .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+                    .then(function (x) { if (x.ok && x.j.token) enterBackend(x.j.token, x.j.readOnly); else { err.textContent = x.j.error || 'Clave incorrecta.'; $('lockPass').select(); } })
+                    .catch(function () {
+                        sha256(pass).then(function (h) { if (h === STATIC_HASH) enterManual(); else { err.textContent = 'Clave incorrecta.'; $('lockPass').select(); } },
+                            function () { err.textContent = 'Necesita abrirse por http(s).'; });
+                    });
+            });
+            $('lockBtn').addEventListener('click', relock);
+            $('publishBtn').addEventListener('click', publish);
+            $('newPost').addEventListener('click', clearForm);
+
+            // Wiring
+            fields.forEach(function (id) {
+                var elx = $(id);
+                if (elx) elx.addEventListener('input', render);
+            });
+            $('featured').addEventListener('change', render);
+            $('title').addEventListener('input', function () {
+                if (!slugTouched) $('slug').value = slugify($('title').value);
+                render();
+            });
+            $('slug').addEventListener('input', function () { slugTouched = true; });
+            // La portada ya no lleva emoji: el icono sale del set compartido
+            // (app.js) según la categoría, así que no hay nada que elegir.
+            $('cat').addEventListener('change', render);
+
+            // Toast + copy
+            var toast = $('toast');
+            function ping(msg) { toast.textContent = msg; toast.classList.add('show'); setTimeout(function () { toast.classList.remove('show'); }, 1600); }
+            document.querySelectorAll('.copy').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var text = $(b.getAttribute('data-copy')).textContent;
+                    navigator.clipboard.writeText(text).then(function () { ping('Copiado al portapapeles'); },
+                        function () { ping('No se pudo copiar'); });
+                });
+            });
+            $('download').addEventListener('click', function () {
+                var d = data();
+                var blob = new Blob([d.body || ''], { type: 'text/markdown;charset=utf-8' });
+                var a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = (d.slug || 'articulo') + '.md';
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                ping('Descargando ' + a.download);
+            });
+            $('reset').addEventListener('click', function () {
+                if (!confirm('¿Vaciar todos los campos?')) return;
+                fields.forEach(function (id) { if ($(id)) $(id).value = ''; });
+                $('featured').checked = false; slugTouched = false; $('cat').value = 'defensiva';
+                render();
+            });
+
+            render();
+        })();
+    </script>
+</body>
+
+</html>

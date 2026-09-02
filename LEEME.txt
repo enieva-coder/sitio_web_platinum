@@ -1,0 +1,25 @@
+PLATINUM CIBERSEGURIDAD — Cómo usar
+====================================
+
+Para ARRANCAR TODO (encender el sitio):
+  → Doble clic en   INICIAR.bat
+  Se abre el sitio en tu navegador y queda encendido.
+
+Para ESCRIBIR UN ARTÍCULO del blog:
+  → Doble clic en   ESCRIBIR-ARTICULO.bat
+  Se abre el editor. Ingresá la clave, completá y tocá "Publicar artículo".
+
+Para APAGAR todo:
+  → Cerrá la ventana negra llamada
+    "Platinum - Servidor (NO CERRAR esta ventana)".
+
+Direcciones (si querés escribirlas a mano en el navegador):
+  Sitio    → http://localhost:4321/index.html
+  Blog     → http://localhost:4321/blog/index.html
+  Editor   → http://localhost:4321/blog/editor.html
+
+Notas:
+  - Necesitás tener Node.js instalado (ya lo tenés).
+  - Si los artículos no aparecen, es porque el servidor no está
+    encendido: corré INICIAR.bat.
+  - Guía completa para publicar: es\blog\COMO-PUBLICAR.md

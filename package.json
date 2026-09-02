@@ -1,0 +1,15 @@
+{
+  "name": "platinum-ciber-blog",
+  "version": "1.0.0",
+  "description": "Sitio de Platinum Ciberseguridad + backend de publicación del blog (Node sin dependencias).",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.6.1"
+  }
+}

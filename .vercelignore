@@ -1,0 +1,19 @@
+# El backend Node local (server.js) no corre en Vercel: en produccion las
+# mismas rutas las sirven las funciones de /api. package.json SI viaja,
+# porque es lo que le dice a Vercel que /api son funciones Node.
+server.js
+INICIAR.bat
+ESCRIBIR-ARTICULO.bat
+LEEME.txt
+blog/COMO-PUBLICAR.md
+
+# Originales sin retocar de las imagenes (respaldo, no se sirven)
+images/_source
+
+# Master del hero en 4K a 30 Mbps: en el sitio va la version regradeada
+# de 3,9 MB (platinum-1600.mp4)
+video/platinum.mp4
+
+.claude
+node_modules
+.env*

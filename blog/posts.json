@@ -1,0 +1,67 @@
+[
+  {
+    "slug": "ransomware-moderno",
+    "title": "Anatomía de un ataque de ransomware moderno (y cómo detenerlo)",
+    "lead": "El ransomware actual no es un virus que aparece de la nada: es una operación planificada, con varias fases y semanas de preparación. Entenderla es el primer paso para cortarla.",
+    "excerpt": "Del acceso inicial al cifrado, el ransomware actual opera como una operación empresarial. Desglosamos cada fase de la cadena de ataque y los puntos donde una defensa bien diseñada lo detiene.",
+    "cat": "defensiva",
+    "author": "Carlos Benítez",
+    "date": "18 jun 2026",
+    "readTime": "7 min",
+    "featured": true,
+    "cta": {
+      "title": "¿Su organización detectaría las fases previas al cifrado?",
+      "text": "Evaluamos su postura defensiva y diseñamos la estrategia de contención adecuada.",
+      "label": "Ver seguridad defensiva",
+      "href": "../servicios/defensiva/index.html"
+    }
+  },
+  {
+    "slug": "owasp-llm",
+    "title": "OWASP Top 10 para LLMs: el nuevo mapa de riesgos de la IA generativa",
+    "lead": "Adoptar IA generativa sin un marco de seguridad es como abrir un nuevo canal a internet sin firewall. El OWASP Top 10 para LLMs ofrece ese mapa.",
+    "excerpt": "Prompt injection, fuga de datos y envenenamiento de modelos. Qué cubre el OWASP Top 10 para LLMs y cómo aplicarlo en su empresa.",
+    "cat": "ia",
+    "author": "Alberto Padin",
+    "date": "4 jun 2026",
+    "readTime": "6 min",
+    "cta": {
+      "title": "Habilite la IA generativa con control",
+      "text": "Implementamos gateways seguros y gobernanza de LLMs alineados al OWASP Top 10.",
+      "label": "Ver solución LLM Security",
+      "href": "../soluciones/llm-security/index.html"
+    }
+  },
+  {
+    "slug": "quantum-safe",
+    "title": "Harvest now, decrypt later: por qué la criptografía post-cuántica es urgente",
+    "lead": "La amenaza cuántica no espera al primer ordenador cuántico relevante. Para los datos con valor a largo plazo, el riesgo ya empezó.",
+    "excerpt": "Los datos que cifra hoy ya están siendo recolectados para descifrarlos mañana. Qué significa el día Q y cómo empezar a migrar.",
+    "cat": "quantum",
+    "author": "Cecilia Oriolo",
+    "date": "21 may 2026",
+    "readTime": "5 min",
+    "cta": {
+      "title": "¿Sabe qué cifra hoy seguirá seguro en 2035?",
+      "text": "Comenzamos por su inventario criptográfico y diseñamos una hoja de ruta hacia la cripto-agilidad.",
+      "label": "Ver solución Quantum-Safe",
+      "href": "../soluciones/quantum-safe/index.html"
+    }
+  },
+  {
+    "slug": "edr-epp-xdr",
+    "title": "EDR, EPP y XDR: qué significan y cuál necesita su organización",
+    "lead": "Tres siglas que el marketing de seguridad usa casi como sinónimos. No lo son: cada una resuelve un problema distinto, y entender la diferencia evita comprar de más o protegerse de menos.",
+    "excerpt": "Tres siglas que se confunden constantemente. Una guía clara para entender qué protege cada una y cómo se complementan.",
+    "cat": "endpoints",
+    "author": "Carlos Benítez",
+    "date": "9 may 2026",
+    "readTime": "6 min",
+    "cta": {
+      "title": "Protección autónoma de endpoints",
+      "text": "Prevención, detección y respuesta en tiempo real, sin intervención humana.",
+      "label": "Ver solución de Endpoints",
+      "href": "../soluciones/endpoints/index.html"
+    }
+  }
+]
