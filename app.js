@@ -44,12 +44,14 @@
       skip: 'Saltar al contenido', menu: 'Abrir menú',
       blurb: 'Ciberseguridad avanzada para la era de la IA y la computación cuántica. Protegemos activos digitales en América Latina y Europa.',
       rights: '© 2026 Platinum Ciberseguridad. Todos los derechos reservados.',
-      privacy: 'Privacidad', jobs: 'Trabajá con nosotros',
+      privacy: 'Privacidad', jobs: 'Trabaja con nosotros', cv: 'Enviar CV a',
+      offices: { ar: 'Argentina', es: 'España', py: 'Paraguay' },
       subs: {
         llm: 'Uso seguro de la inteligencia artificial', quantum: 'Criptografía post-cuántica',
         endpoints: 'Protección de equipos y servidores', diagnostico: 'Riesgo y cumplimiento',
         gestion: 'SECaaS · vCISO · GRC · ISO 27001', defensiva: 'SOC y monitoreo 24/7',
         ofensiva: 'Pentesting y ethical hacking', pymes: 'Protección accesible y modular',
+        talent: 'Staffing en tecnología y ciberseguridad',
         rixview: 'Priorización de ciberataques', armure: 'Puente seguro de comunicaciones',
         dor1an: 'Autenticación fuera de banda'
       }
@@ -61,12 +63,14 @@
       skip: 'Skip to content', menu: 'Open menu',
       blurb: 'Security engineering for the age of AI and quantum computing. We protect digital assets across Latin America and Europe.',
       rights: '© 2026 Platinum Ciberseguridad. All rights reserved.',
-      privacy: 'Privacy', jobs: 'Work with us',
+      privacy: 'Privacy', jobs: 'Work with us', cv: 'Send your CV to',
+      offices: { ar: 'Argentina', es: 'Spain', py: 'Paraguay' },
       subs: {
         llm: 'Safe use of artificial intelligence', quantum: 'Post-quantum cryptography',
         endpoints: 'Protection for laptops and servers', diagnostico: 'Risk and compliance',
         gestion: 'SECaaS · vCISO · GRC · ISO 27001', defensiva: '24/7 SOC and monitoring',
         ofensiva: 'Pentesting and ethical hacking', pymes: 'Modular cover for smaller firms',
+        talent: 'Tech and cybersecurity staffing',
         rixview: 'Attack prioritisation', armure: 'Secure communications bridge',
         dor1an: 'Out-of-band authentication'
       }
@@ -78,12 +82,14 @@
       skip: 'Ir para o conteúdo', menu: 'Abrir menu',
       blurb: 'Segurança para a era da IA e da computação quântica. Protegemos ativos digitais na América Latina e na Europa.',
       rights: '© 2026 Platinum Ciberseguridad. Todos os direitos reservados.',
-      privacy: 'Privacidade', jobs: 'Trabalhe conosco',
+      privacy: 'Privacidade', jobs: 'Trabalhe conosco', cv: 'Envie seu CV para',
+      offices: { ar: 'Argentina', es: 'Espanha', py: 'Paraguai' },
       subs: {
         llm: 'Uso seguro da inteligência artificial', quantum: 'Criptografia pós-quântica',
         endpoints: 'Proteção de equipamentos e servidores', diagnostico: 'Risco e conformidade',
         gestion: 'SECaaS · vCISO · GRC · ISO 27001', defensiva: 'SOC e monitoramento 24/7',
         ofensiva: 'Pentest e ethical hacking', pymes: 'Proteção modular para PMEs',
+        talent: 'Staffing em tecnologia e cibersegurança',
         rixview: 'Priorização de ciberataques', armure: 'Ponte segura de comunicações',
         dor1an: 'Autenticação fora de banda'
       }
@@ -112,6 +118,7 @@
         { label: 'PyMEs', sub: t.subs.pymes, href: es('servicios/pymes/index.html') }
       ]
     },
+    { label: 'Platinum Talent', href: es('servicios/talent/index.html') },
     {
       label: t.products, href: es('productos/index.html'), children: [
         { label: 'RixView', sub: t.subs.rixview, href: es('productos/rixview/index.html') },
@@ -124,16 +131,16 @@
     { label: t.contact, href: es('contacto/index.html') }
   ];
 
-  var SECTION_RE = /\/(soluciones|servicios|productos|blog|nosotros|contacto)(?:\/|$)/;
+  // Talent vive bajo /servicios/ pero tiene su propia entrada en la barra
+  var SECTION_RE = /\/(servicios\/talent|soluciones|servicios|productos|blog|nosotros|contacto)(?:\/|$)/;
   function sectionOf(url) {
     try { var a = document.createElement('a'); a.href = url; var m = a.pathname.match(SECTION_RE); return m ? m[1] : ''; }
     catch (e) { return ''; }
   }
   var CUR_SECTION = sectionOf(location.href);
 
-  // TODO: reemplazar PENDIENTE por el número de WhatsApp con código de país.
   // El sitio ya no usa formularios de captación: todo contacto directo pasa por acá.
-  var WHATSAPP = 'https://wa.me/PENDIENTE';
+  var WHATSAPP = 'https://wa.me/5491124503486';
   var DEMO = WHATSAPP;
 
   /* ---- Helpers ------------------------------------------------------- */
@@ -249,13 +256,30 @@
   }
 
   var SOCIAL = [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/platinum-ciberseguridad/',
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/platinumciber',
       icon: svg('<path d="M4.5 9.5v9M4.5 5.6v.02M10 18.5v-9M10 13.4a3.4 3.4 0 0 1 6.8 0v5.1"/>') },
-    { label: 'YouTube', href: '#',
+    { label: 'YouTube', href: 'https://www.youtube.com/@platinumciber-seguridad2939',
       icon: svg('<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.4 9.6 15 12l-4.6 2.4z"/>') },
-    { label: 'X', href: '#',
+    { label: 'X', href: 'https://x.com/CiberPlatinum',
       icon: svg('<path d="M4 4l16 16M20 4 4 20"/>') }
   ];
+
+  /* ---- Oficinas ------------------------------------------------------ *
+     Un unico origen para correo, direccion y telefono de cada pais: el pie
+     y la pagina de contacto leen de aqui, asi no vuelven a divergir.     */
+  var CV_MAIL = 'rrhh@platinumciber.com';
+  var OFFICES = [
+    { key: 'ar', mail: 'info@platinumciber.com',
+      addr: 'Avda. de los Incas 4107, C.A.B.A.',
+      tel: '+54 11 5357 9849', telHref: '+541153579849' },
+    { key: 'es', mail: 'jpadin@platinumciber.com',
+      addr: 'C. Salvador Dalí, 16, 28814 Daganzo de Arriba, Madrid',
+      tel: '+34 623 50 11 19', telHref: '+34623501119' },
+    { key: 'py', mail: 'ahidalgo@platinumciber.com',
+      addr: 'Julián de la Herrería esq. José Asunción Flores, Paraná Country Club, Hernandarias',
+      tel: '+595 994 777477', telHref: '+595994777477' }
+  ];
+  window.PlatinumOffices = OFFICES;
 
   /* ---- Selector de idioma -------------------------------------------- */
   function buildLangSwitch() {
@@ -327,7 +351,8 @@
     return arr.map(function (c) { return '<li><a href="' + c.href + '">' + c.label + '</a></li>'; }).join('');
   }
   function buildFooter() {
-    var sol = NAV[1].children, ser = NAV[2].children, pro = NAV[3].children;
+    // El pie sigue listando Talent junto a los servicios
+    var sol = NAV[1].children, ser = NAV[2].children.concat([NAV[3]]), pro = NAV[4].children;
     return el(
       '<footer class="main-footer">' +
         '<div class="container">' +
@@ -343,11 +368,18 @@
               '</div>' +
             '</div>' +
             '<div class="footer-col"><h4>' + t.solutions + '</h4><ul class="footer-links">' + footerLinks(sol) + '</ul></div>' +
-            '<div class="footer-col"><h4>' + t.services + '</h4><ul class="footer-links">' + footerLinks(ser.slice(0, 4)) + '</ul></div>' +
-            '<div class="footer-col"><h4>' + t.contact + '</h4><ul class="footer-contact">' +
-              '<li class="region">Argentina</li><li>info@platinumciber.com</li>' +
-              '<li class="region">España</li><li>jpadin@platinumciber.com</li>' +
-              '<li class="region">Paraguay</li><li>ahidalgo@platinumciber.com</li>' +
+            '<div class="footer-col"><h4>' + t.services + '</h4><ul class="footer-links">' + footerLinks(ser) + '</ul></div>' +
+            '<div class="footer-col footer-jobs"><h4>' + t.jobs + '</h4>' +
+              '<p>' + t.cv + '</p>' +
+              '<a href="mailto:' + CV_MAIL + '" class="mail">' + CV_MAIL + '</a>' +
+            '</div>' +
+            '<div class="footer-col footer-offices"><h4>' + t.contact + '</h4><ul class="footer-contact">' +
+              OFFICES.map(function (o) {
+                return '<li class="region">' + t.offices[o.key] + '</li>' +
+                  '<li><a href="mailto:' + o.mail + '">' + o.mail + '</a></li>' +
+                  '<li class="addr">' + o.addr + '</li>' +
+                  '<li><a href="tel:' + o.telHref + '">' + o.tel + '</a></li>';
+              }).join('') +
             '</ul></div>' +
           '</div>' +
           '<div class="footer-bottom">' +
@@ -356,11 +388,25 @@
               '<a href="' + es('blog/index.html') + '">' + t.blog + '</a>' +
               '<a href="' + es('nosotros/index.html') + '">' + t.about + '</a>' +
               '<a href="' + es('contacto/index.html') + '">' + t.privacy + '</a>' +
-              '<a href="mailto:rrhh@platinumciber.com">' + t.jobs + '</a>' +
             '</span>' +
           '</div>' +
         '</div>' +
       '</footer>'
+    );
+  }
+
+  /* ---- Boton flotante de WhatsApp ------------------------------------ *
+     Se dibuja el glifo de la marca a proposito: un icono de la casa no se
+     reconoceria, y el punto de este boton es que se reconozca de un vistazo. */
+  function buildWhatsAppFloat() {
+    var label = t.demo;
+    return el(
+      '<a class="wa-float" href="' + WHATSAPP + '" target="_blank" rel="noopener"' +
+        ' aria-label="WhatsApp — ' + label + '" title="' + label + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+          '<path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.02h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.25-8.23a8.23 8.23 0 0 1 8.24 8.24c0 4.54-3.7 8.22-8.24 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.09-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.13.17 1.73 2.64 4.2 3.7.59.26 1.04.41 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/>' +
+        '</svg>' +
+      '</a>'
     );
   }
 
@@ -412,6 +458,11 @@
 
     // Mobile nav
     document.body.appendChild(buildMobileNav());
+
+    // Boton flotante de WhatsApp
+    if (!document.querySelector('.wa-float')) {
+      document.body.appendChild(buildWhatsAppFloat());
+    }
 
     // Footer
     var newFooter = buildFooter();

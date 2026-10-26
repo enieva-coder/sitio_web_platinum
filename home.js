@@ -90,13 +90,30 @@
 
       var start = null;
       var dur = 1100;
-      (function step(ts) {
+      var done = false;
+      var land = function () {
+        if (done) return;
+        done = true;
+        render(to);
+      };
+
+      /* El primer sello de tiempo lo pone el propio rAF, no performance.now():
+         si los dos relojes no comparten origen, "p" queda cerca de cero y el
+         contador se arrastra sin llegar nunca a su valor. */
+      raf(function step(ts) {
+        if (done) return;
         if (start === null) start = ts;
         var p = Math.min(1, (ts - start) / dur);
+        if (p >= 1) { land(); return; }
         // ease-out cubic — lands softly instead of stopping dead
         render(to * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) raf(step);
-      })(performance.now());
+        raf(step);
+      });
+
+      /* Red de seguridad: rAF se detiene con la pestaña en segundo plano. Sin
+         esto, quien deja la pestaña a mitad de la cuenta vuelve y encuentra un
+         numero equivocado congelado para siempre. */
+      setTimeout(land, dur + 400);
     }
 
     if (reduced || !('IntersectionObserver' in window)) { nodes.forEach(settle); return; }

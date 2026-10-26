@@ -1408,7 +1408,9 @@ select option { background: var(--surface); color: var(--ink); }
    FOOTER
    ================================================================== */
 footer.main-footer { position: relative; background: var(--canvas-sunken); border-top: 1px solid var(--line); padding: 88px 0 32px; }
-.footer-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.25fr; gap: 3rem; margin-bottom: 58px; }
+/* Cinco columnas: marca, soluciones, servicios, empleo y las tres oficinas
+   con su direccion y telefono. La de oficinas es la que mas texto lleva. */
+.footer-grid { display: grid; grid-template-columns: 1.5fr 0.85fr 0.85fr 0.95fr 1.5fr; gap: 2.4rem; margin-bottom: 58px; }
 .footer-col h4 {
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-size: 0.64rem;
@@ -1448,6 +1450,196 @@ footer.main-footer { position: relative; background: var(--canvas-sunken); borde
   text-transform: uppercase;
   margin-top: 1rem;
 }
+.footer-contact .region:first-child { margin-top: 0; }
+.footer-contact a { color: var(--ink-2); text-decoration: none; transition: color 0.28s var(--ease); }
+.footer-contact a:hover { color: var(--accent); }
+/* La direccion es dato de apoyo: no compite con el correo ni el telefono */
+.footer-contact .addr { color: var(--ink-3); font-size: 0.8rem; line-height: 1.45; margin-bottom: 0.3rem; }
+
+/* ==================================================================
+   PLATINUM TALENT
+   La unidad de búsqueda vive dentro del mismo sistema visual que el
+   resto del sitio: mismos tokens, mismas piezas, ningún color nuevo.
+   ================================================================== */
+.talent-hero { padding-top: calc(var(--head-h) + 104px); }
+.talent-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 3.4rem;
+  align-items: end;
+}
+.talent-hero h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); line-height: 1.06; }
+.talent-hero h1 .serif { display: block; color: var(--accent); font-size: 1.05em; margin-top: 0.12em; }
+.talent-hero .lead { margin-top: 1.4rem; }
+.talent-hero .hero-actions { margin-top: 2rem; }
+.talent-claim { padding: 1.8rem; }
+.talent-claim:hover { transform: none; border-color: var(--line); background: var(--surface); }
+.talent-claim .post-chip { margin-bottom: 1.4rem; }
+
+/* Lista con tilde: el mismo ámbar, dibujado en CSS y no como carácter */
+.tick-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; }
+.tick-list li {
+  position: relative;
+  padding-left: 1.7rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.tick-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem; top: 0.42em;
+  width: 9px; height: 5px;
+  border-left: 1.6px solid var(--accent);
+  border-bottom: 1.6px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+.trust-bar { background: var(--canvas-sunken); border-block: 1px solid var(--line); padding: 1.9rem 0; }
+.trust-bar p { text-align: center; font-size: 0.9rem; color: var(--ink-3); }
+.trust-bar b { color: var(--ink-2); font-weight: 500; }
+
+/* -- El hueco entre demanda y oferta, dibujado a escala -------------- */
+.gap-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr); gap: 4rem; align-items: center; }
+.gap-grid .lead + .lead { margin-top: 1.2rem; }
+.gap-viz { padding: 2.4rem 1.5rem 3rem; border: 1px solid var(--line); border-radius: var(--r-shell); background: var(--surface); }
+.gap-bars { display: flex; align-items: flex-end; gap: 2.2rem; height: 240px; }
+.gap-bar {
+  position: relative;
+  flex: 1;
+  height: var(--h);
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+}
+.gap-bar.demand { background: linear-gradient(180deg, var(--surface-2), #2C2621); border: 1px solid var(--line-2); border-bottom: none; }
+.gap-bar.supply { background: linear-gradient(180deg, var(--accent), var(--accent-deep)); }
+.gap-bar .val {
+  position: absolute;
+  top: -1.7rem; left: 0; right: 0;
+  text-align: center;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.gap-bar .lbl {
+  position: absolute;
+  bottom: -1.9rem; left: -0.5rem; right: -0.5rem;
+  text-align: center;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--ink-3);
+}
+
+.tile .code {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.63rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 1.3rem;
+}
+/* Una tarjeta que no es enlace no debe levantarse al pasar el cursor */
+div.tile:hover { transform: none; background: var(--surface); }
+div.tile:hover::before { opacity: 0; }
+.tile .tick-list { margin-top: 1.5rem; }
+.price-tag {
+  display: block;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* -- Perfiles ------------------------------------------------------- */
+.pill-row { list-style: none; display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.68rem 1.15rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.pill:hover { border-color: var(--accent-line); color: var(--ink); }
+
+/* -- Proceso -------------------------------------------------------- */
+.steps { list-style: none; border-top: 1px solid var(--line); }
+.step {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 1.8rem;
+  padding: 1.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.step .n {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+.step h3 { font-size: 1.08rem; margin-bottom: 0.45rem; }
+.step p { font-size: 0.9rem; color: var(--ink-2); max-width: 62ch; }
+
+@media (max-width: 900px) {
+  .talent-hero { padding-top: calc(var(--head-h) + 64px); }
+  .talent-hero-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+  .gap-grid { grid-template-columns: 1fr; gap: 2.6rem; }
+  .step { grid-template-columns: 52px minmax(0, 1fr); gap: 1.1rem; }
+}
+
+/* ---- Nota del equipo, bajo los socios fundadores -------------------- */
+.team-note {
+  max-width: 78ch;
+  margin: 3.5rem auto 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.team-note h3 { font-size: 1.22rem; margin-bottom: 1.1rem; }
+.team-note p { color: var(--ink-2); font-size: 0.95rem; line-height: 1.72; }
+.team-note p + p { margin-top: 1rem; }
+.team-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- Fichas de oficina (página de contacto) ------------------------- */
+.offices { align-items: start; }
+.office h4 {
+  color: var(--accent);
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+.office ul { list-style: none; }
+.office li { padding: 0.5rem 0; border-top: 1px solid var(--line); }
+.office li:first-of-type { border-top: none; padding-top: 0; }
+.office a { color: var(--ink); text-decoration: none; font-size: 0.9rem; word-break: break-word; transition: color 0.28s var(--ease); }
+.office a:hover { color: var(--accent); }
+.office .addr { color: var(--ink-2); font-size: 0.855rem; line-height: 1.5; }
+.office .tel a { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.85rem; letter-spacing: 0.02em; }
+
+/* ---- Trabaja con nosotros ------------------------------------------ */
+.footer-jobs p { color: var(--ink-2); font-size: 0.855rem; margin-bottom: 0.35rem; }
+.footer-jobs .mail {
+  color: var(--ink);
+  font-size: 0.875rem;
+  text-decoration: none;
+  word-break: break-all;
+  border-bottom: 1px solid var(--line-2);
+  padding-bottom: 2px;
+  transition: color 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+.footer-jobs .mail:hover { color: var(--accent); border-color: var(--accent-line); }
 .footer-bottom {
   padding-top: 26px;
   border-top: 1px solid var(--line);
@@ -1481,6 +1673,37 @@ footer.main-footer { position: relative; background: var(--canvas-sunken); borde
 .grid-3 > .animate-on-scroll:nth-child(4) { transition-delay: 0.08s; }
 .grid-3 > .animate-on-scroll:nth-child(5) { transition-delay: 0.16s; }
 .grid-3 > .animate-on-scroll:nth-child(6) { transition-delay: 0.24s; }
+
+/* ==================================================================
+   BOTÓN FLOTANTE DE WHATSAPP
+   Va por debajo del menú móvil (--z-overlay) para que la hamburguesa
+   abierta lo tape en vez de flotar encima.
+   ================================================================== */
+.wa-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.85),
+              inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.42s var(--ease), box-shadow 0.42s var(--ease),
+              opacity 0.3s var(--ease), visibility 0.3s;
+}
+.wa-float svg { width: 30px; height: 30px; display: block; }
+.wa-float:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+.wa-float:active { transform: translateY(-1px) scale(0.99); }
+.wa-float:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+/* Con el menú móvil abierto el botón estorba y duplica el mismo enlace */
+body.nav-open .wa-float { opacity: 0; visibility: hidden; }
 
 .skip-link {
   position: absolute;
@@ -1726,23 +1949,28 @@ footer.main-footer { position: relative; background: var(--canvas-sunken); borde
    "Innovación y Desarrollo" en el menu la fila mide ~970px, asi que el
    reloj se retira antes y el menu pasa a hamburguesa antes de que la
    fila empiece a empujar al CTA fuera de pantalla. */
-@media (max-width: 1360px) {
+@media (max-width: 1480px) {
   .head-meta { display: none; }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1200px) {
   nav.primary-nav, .header-ctas { display: none; }
   .nav-toggle { display: block; }
 }
 
 @media (max-width: 1180px) {
   .svc { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 2.4rem; }
-  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
-  .footer-col:last-child { grid-column: span 3; }
+  /* La marca ocupa la fila; las cuatro columnas de enlaces caen debajo */
+  .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .footer-brand { grid-column: span 4; }
 }
 
 @media (max-width: 900px) {
   :root { --pad-section: 82px; --gutter: 20px; }
+
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-brand { grid-column: span 2; }
+  .wa-float { right: 18px; bottom: 18px; }
 
   .hero { min-height: auto; padding: calc(var(--head-h) + 46px) 0 46px; }
   .hero-grid-lines { display: none; }
@@ -1797,12 +2025,14 @@ footer.main-footer { position: relative; background: var(--canvas-sunken); borde
   .chapter-hot .slab { padding: 1.7rem; }
   .close-cta .plate-core { padding: 1.5rem; }
   .footer-grid { grid-template-columns: 1fr; gap: 2.2rem; }
-  .footer-col:last-child { grid-column: span 1; }
+  .footer-brand { grid-column: span 1; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   .stat-rail { grid-template-columns: 1fr; }
   .stat { border-right: none; padding: 1.5rem 0; }
   .stat:not(:first-child) { padding-left: 0; border-top: 1px solid var(--line); }
   .mobile-nav a { font-size: 1.3rem; }
+  .wa-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+  .wa-float svg { width: 27px; height: 27px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1811,5 +2041,7 @@ footer.main-footer { position: relative; background: var(--canvas-sunken); borde
   .hero-inner > *, .hero-foot > * { opacity: 1 !important; filter: none !important; transform: none !important; animation: none !important; }
   .hero-media video { display: none; }
   .telemetry i, .pulse-dot, .caret-blink { animation: none !important; }
+  .wa-float { transition: none !important; }
+  .wa-float:hover { transform: none !important; }
   .telemetry i { transform: scaleY(0.7); }
 }
