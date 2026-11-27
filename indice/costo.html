@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costo Histórico · Índice de afectación global de sistemas | Platinum Ciberseguridad</title>
+<meta name="description" content="Registro de incidentes que afectaron sistemas en todo el mundo desde 2021, con su impacto en usuarios y costo. Índice elaborado por Platinum Ciberseguridad.">
+<link rel="icon" href="../images/logo.png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="common.css?v=20261127">
+<script src="d3.min.js?v=7"></script>
+<script src="common.js?v=20261127"></script>
+</head>
+<body>
+<main class="tj-page">
+<div class="tj">
+  <a class="tj-volver" href="index.html">← Índice</a>
+  <header class="tj-top">
+    <div class="tj-logo"></div>
+    <h1 class="tj-head">Índice de afectación<small>global de sistemas</small></h1>
+    <div class="tj-reloj" aria-label="Fecha y hora">
+      <div class="seg fecha" id="reloj-fecha" data-fondo="88-88-8888">--------</div>
+      <div class="seg hora" id="reloj-hora" data-fondo="88:88:88">--:--:--</div>
+    </div>
+  </header>
+
+  <section class="tj-card">
+    <h2>Costo Histórico</h2>
+    <div class="tj-hist" data-draw="hist_costo"></div>
+  </section>
+
+  <nav class="tj-nav">
+    <a href="index.html">Índice</a>
+    <a href="costo.html" class="activo">Costo</a>
+    <a href="usuarios.html">Usuarios</a>
+    <a href="incidentes.html">Incidentes</a>
+  </nav>
+  <p class="tj-aviso" data-draw="aviso"></p>
+</div>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>

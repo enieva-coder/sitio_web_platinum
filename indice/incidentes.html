@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incidentes · Índice de afectación global de sistemas | Platinum Ciberseguridad</title>
+<meta name="description" content="Registro de incidentes que afectaron sistemas en todo el mundo desde 2021, con su impacto en usuarios y costo. Índice elaborado por Platinum Ciberseguridad.">
+<link rel="icon" href="../images/logo.png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="common.css?v=20261127">
+<script src="d3.min.js?v=7"></script>
+<script src="common.js?v=20261127"></script>
+</head>
+<body>
+<main class="tj-page">
+<div class="tj">
+  <a class="tj-volver" href="index.html">← Índice</a>
+  <header class="tj-top">
+    <div class="tj-logo"></div>
+    <h1 class="tj-head">Índice de afectación<small>global de sistemas</small></h1>
+    <div class="tj-reloj" aria-label="Fecha y hora">
+      <div class="seg fecha" id="reloj-fecha" data-fondo="88-88-8888">--------</div>
+      <div class="seg hora" id="reloj-hora" data-fondo="88:88:88">--:--:--</div>
+    </div>
+  </header>
+
+  <section class="tj-card">
+    <h2>Año a año</h2>
+    <div class="tj-tablewrap">
+      <table class="tj-table">
+        <thead><tr><th>Año</th><th>Incidentes</th><th>Índice máximo</th><th>Promedio</th><th>U$M total</th><th>Incidente más grave</th></tr></thead>
+        <tbody data-draw="anios"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tj-card">
+    <h2>Incidentes</h2>
+    <label class="tj-filter">Año
+      <select id="filtro-anio" aria-label="Filtrar por año">
+        <option value="">Todos</option><option value="2026">2026</option><option value="2025">2025</option>
+        <option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option>
+      </select>
+    </label>
+    <div class="tj-tablewrap">
+      <table class="tj-table">
+        <thead><tr><th>Fecha</th><th>Incidente</th><th>Origen</th><th>Usuarios (M)</th><th>U$M</th><th>Índice</th><th>Fuente</th></tr></thead>
+        <tbody data-draw="filas"></tbody>
+      </table>
+    </div>
+    <details class="tj-notes">
+      <summary>Cómo se calcula</summary>
+      <p>Índice de cada incidente = 0,30 × Criticidad + 0,28 × Simultaneidad + 0,12 × Duración + 0,08 × Malicia + 0,10 × Usuarios + 0,12 × Costo, y ese resultado (de 0 a 100) se eleva a 0,85: 100 × (suma / 100)^0,85. Cada variable va de 0 a 100. Usuarios: personas alcanzadas en escala logarítmica (1.000 = 0, 1 millón = 50, 1.000 millones = 100). Costo: millones de U$S en escala logarítmica (1 M = 0, 100 M = 50, 10.000 M o más = 100).</p>
+      <p>Duración: horas de afectación, desde el inicio del incidente hasta el restablecimiento del servicio o la contención del atacante, en escala logarítmica: 100 × log10(horas + 1) / log10(2.161). 2 horas = 14, 1 día = 42, 1 semana = 67, 1 mes = 86, 90 días o más = 100.</p>
+      <p>Malicia: en los ataques, según intención y daño; en las fallas atribuidas a una causa interna, valor fijo 10, porque no puede descartarse un ataque no informado.</p>
+      <p>Fecha: inicio documentado del incidente; si no se conoce, la fecha de divulgación.</p>
+      <p>Índice actual (medidor): combina todos los incidentes de los últimos 12 días. Cada uno pesa según una campana de Gauss (σ = 3 días): hoy 100 %, a los 3 días 61 %, a la semana 7 %. Criticidad, simultaneidad, duración y malicia se acumulan como 100 × (1 − Π(1 − peso × valor / 100)), así varios incidentes seguidos suben el índice sin pasar de 100; usuarios y costo se suman con el mismo peso.</p>
+      <p>Las cifras en itálica son estimaciones; en letra normal, publicadas por la fuente. El costo publicado enlaza a su fuente; el estimado sale de una regresión sobre los 44 casos publicados (R² ≈ 0,29, error típico ×6), así que sirve como orden de magnitud.</p>
+      <p>Densidad: suma diaria de cada medida suavizada con la misma campana de Gauss (σ = 7 días).</p>
+    </details>
+  </section>
+
+  <nav class="tj-nav">
+    <a href="index.html">Índice</a>
+    <a href="costo.html">Costo</a>
+    <a href="usuarios.html">Usuarios</a>
+    <a href="incidentes.html" class="activo">Incidentes</a>
+  </nav>
+  <p class="tj-aviso" data-draw="aviso" data-filtro="anio"></p>
+</div>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>

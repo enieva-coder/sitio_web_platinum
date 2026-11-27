@@ -38,7 +38,7 @@
 
   var T = {
     es: {
-      aiGov: 'Gobernanza de IA',
+      aiGov: 'Gobernanza de IA', index: 'Índice de afectación',
       home: 'Inicio', solutions: 'Soluciones', services: 'Servicios', products: 'Innovación y Desarrollo',
       blog: 'Blog', about: 'Nosotros', contact: 'Contacto', demo: 'Hablemos',
       skip: 'Saltar al contenido', menu: 'Abrir menú',
@@ -53,11 +53,12 @@
         ofensiva: 'Pentesting y ethical hacking', pymes: 'Protección accesible y modular',
         talent: 'Staffing en tecnología y ciberseguridad',
         rixview: 'Priorización de ciberataques', armure: 'Puente seguro de comunicaciones',
-        dor1an: 'Autenticación fuera de banda'
+        dor1an: 'Autenticación fuera de banda',
+        indice: 'Registro de incidentes globales'
       }
     },
     en: {
-      aiGov: 'AI Governance',
+      aiGov: 'AI Governance', index: 'Impact Index',
       home: 'Home', solutions: 'Solutions', services: 'Services', products: 'Innovation & Development',
       blog: 'Blog', about: 'About', contact: 'Contact', demo: "Let's talk",
       skip: 'Skip to content', menu: 'Open menu',
@@ -72,11 +73,12 @@
         ofensiva: 'Pentesting and ethical hacking', pymes: 'Modular cover for smaller firms',
         talent: 'Tech and cybersecurity staffing',
         rixview: 'Attack prioritisation', armure: 'Secure communications bridge',
-        dor1an: 'Out-of-band authentication'
+        dor1an: 'Out-of-band authentication',
+        indice: 'Global incident record'
       }
     },
     pt: {
-      aiGov: 'Governança de IA',
+      aiGov: 'Governança de IA', index: 'Índice de afetação',
       home: 'Início', solutions: 'Soluções', services: 'Serviços', products: 'Inovação e Desenvolvimento',
       blog: 'Blog', about: 'Sobre nós', contact: 'Contato', demo: 'Vamos conversar',
       skip: 'Ir para o conteúdo', menu: 'Abrir menu',
@@ -91,7 +93,8 @@
         ofensiva: 'Pentest e ethical hacking', pymes: 'Proteção modular para PMEs',
         talent: 'Staffing em tecnologia e cibersegurança',
         rixview: 'Priorização de ciberataques', armure: 'Ponte segura de comunicações',
-        dor1an: 'Autenticação fora de banda'
+        dor1an: 'Autenticação fora de banda',
+        indice: 'Registro de incidentes globais'
       }
     }
   };
@@ -123,7 +126,8 @@
       label: t.products, href: es('productos/index.html'), children: [
         { label: 'RixView', sub: t.subs.rixview, href: es('productos/rixview/index.html') },
         { label: 'Armure', sub: t.subs.armure, href: es('productos/armure/index.html') },
-        { label: 'Dor1an', sub: t.subs.dor1an, href: es('productos/dor1an/index.html') }
+        { label: 'Dor1an', sub: t.subs.dor1an, href: es('productos/dor1an/index.html') },
+        { label: t.index, sub: t.subs.indice, href: es('indice/index.html') }
       ]
     },
     { label: t.blog, href: es('blog/index.html') },

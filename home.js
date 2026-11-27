@@ -314,3 +314,32 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* ---- Índice de afectación: carga el medidor al llegar a la sección ---- *
+   d3 + common.js + datos pesan ~500 KB: no tiene sentido bajarlos si el
+   visitante nunca llega hasta acá. data-indice indica dónde vive /indice/. */
+(function () {
+  'use strict';
+  var box = document.querySelector('[data-indice]');
+  if (!box) return;
+  var base = box.getAttribute('data-indice');
+  var V = '20261127';
+
+  function add(tag, attrs, parent) {
+    var n = document.createElement(tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    (parent || document.head).appendChild(n);
+    return n;
+  }
+  function load() {
+    add('link', { rel: 'stylesheet', href: base + 'common.css?v=' + V });
+    var d3 = add('script', { src: base + 'd3.min.js?v=7' }, document.body);
+    d3.onload = function () { add('script', { src: base + 'common.js?v=' + V }, document.body); };
+  }
+
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); }
+  }, { rootMargin: '400px 0px' });
+  io.observe(box);
+})();
