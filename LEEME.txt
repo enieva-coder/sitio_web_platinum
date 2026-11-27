@@ -8,6 +8,8 @@ Para ARRANCAR TODO (encender el sitio):
 Para ESCRIBIR UN ARTÍCULO del blog:
   → Doble clic en   ESCRIBIR-ARTICULO.bat
   Se abre el editor. Ingresá la clave, completá y tocá "Publicar artículo".
+  En los archivos solo está la huella (hash) de la clave, nunca la clave.
+  Para cambiarla: blog\COMO-PUBLICAR.md, sección "Acceso".
 
 Para APAGAR todo:
   → Cerrá la ventana negra llamada

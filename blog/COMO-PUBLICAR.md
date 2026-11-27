@@ -102,23 +102,25 @@ El **título no va dentro del `.md`** (sale de `posts.json`).
 
 ## Acceso (clave)
 
-El editor pide una clave (la definida por el administrador del sitio).
+El editor pide una clave. En el código **no está la clave, solo su huella**
+(un hash SHA-256) en `server.js` (`PASS_HASH`) y en `api/_lib.js`
+(`PASS_HASH_DEFAULT`). Con la huella el servidor sabe si la clave es correcta, pero
+de la huella no se puede sacar la clave, siempre que la clave sea larga y al azar.
 
 ### Cambiar la clave
-- **Con backend:** arrancá el servidor con la variable de entorno, por ejemplo:
-  ```bash
-  set BLOG_PASSWORD=MiClaveNueva && node server.js     # Windows (cmd)
-  $env:BLOG_PASSWORD="MiClaveNueva"; node server.js     # Windows (PowerShell)
-  ```
-  La clave nunca queda escrita en el código.
-- **Sin backend (modo manual):** generá el hash de tu clave (consola del navegador, F12):
-  ```js
-  crypto.subtle.digest('SHA-256', new TextEncoder().encode('MiClaveNueva'))
-    .then(b => console.log(Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2,'0')).join('')));
-  ```
-  Copiá el hash y reemplazá `var STATIC_HASH = '...'` en `editor.html`
-  (y `var PASS_HASH = '...'` en `server.js` si también usás el backend).
+1. Elegí una clave nueva **larga y al azar** (20 caracteres o más, letras y números).
+   Una clave corta o fácil de adivinar sí se puede descubrir a partir de la huella.
+2. Calculá su huella en la consola del navegador (F12 → Console):
+   ```js
+   crypto.subtle.digest('SHA-256', new TextEncoder().encode('LaClaveNueva'))
+     .then(b => console.log(Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2,'0')).join('')));
+   ```
+3. Reemplazá la huella en `server.js` y en `api/_lib.js`, subí los dos archivos y
+   reiniciá la aplicación en cPanel (*Setup Node.js App* → *Restart*).
 
-> **Seguridad.** Con backend, la clave se valida en el servidor y se usa un token de
-> sesión: es seguridad real. El modo manual (sin backend) es solo un deterrente. Para
-> exponer el editor en internet, protegé además la ruta a nivel de hosting o usá HTTPS.
+También se puede usar otra clave sin tocar el código, con la variable de entorno
+`BLOG_PASSWORD` del servidor: si existe, manda sobre la huella.
+
+> **Seguridad.** La clave se valida solo en el servidor y después se usa un token de
+> sesión de 8 horas. Nunca escribas la clave en sí en ningún archivo del sitio:
+> `server.js` y los demás se pueden descargar desde la web.

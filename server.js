@@ -11,8 +11,10 @@
  *
  *  Configuración por variables de entorno (opcionales):
  *      PORT            puerto (def. 4321)
- *      BLOG_PASSWORD   clave en texto plano (si la definís, manda sobre el hash)
- *      BLOG_SECRET     secreto para firmar los tokens de sesión
+ *      BLOG_PASSWORD   otra clave para el editor (reemplaza a la de PASS_HASH)
+ *      BLOG_SECRET     secreto fijo para firmar los tokens de sesión
+ *  En el código va solo el hash de la clave, nunca la clave: este archivo
+ *  se puede descargar desde el sitio publicado.
  * ===================================================================== */
 'use strict';
 
@@ -26,10 +28,15 @@ var POSTS_JSON = path.join(ROOT, 'blog', 'posts.json');
 var POSTS_DIR = path.join(ROOT, 'blog', 'posts');
 
 var PORT = process.env.PORT || 4321;
-/* SHA-256 de la clave de acceso (la clave en texto plano no se guarda).
- * Cambiá la clave con la variable BLOG_PASSWORD, o reemplazá este hash. */
-var PASS_HASH = '869102c76d83e9befe7e6bea455eacedcce9238682fff6a765ca89f3cb14f0c6'; // Platinum2026
-var SECRET = process.env.BLOG_SECRET || 'platinum-blog-' + PASS_HASH.slice(0, 16);
+/* SHA-256 de la clave del editor. Del hash no se puede sacar la clave
+ * (es larga y al azar), así que puede estar a la vista. Para cambiar la
+ * clave: reemplazá este hash (ver blog/COMO-PUBLICAR.md) o usá BLOG_PASSWORD. */
+var PASS_HASH = process.env.BLOG_PASSWORD
+  ? sha256(process.env.BLOG_PASSWORD)
+  : 'f16f79fcd5cfebc9cc28d52b26906d8fed977468664d99862252efca02da92a2';
+/* El secreto de las sesiones NO sale de la clave ni del hash (que es
+ * público): es al azar en cada arranque. Al reiniciar, hay que volver a entrar. */
+var SECRET = process.env.BLOG_SECRET || crypto.randomBytes(32).toString('hex');
 var TOKEN_TTL = 1000 * 60 * 60 * 8; // 8 horas
 
 var SLUG_RE = /^[a-z0-9][a-z0-9-]{0,80}$/;
@@ -45,7 +52,11 @@ var TYPES = {
 
 /* ---- helpers ------------------------------------------------------- */
 function sha256(s) { return crypto.createHash('sha256').update(s, 'utf8').digest('hex'); }
-function passHash() { return process.env.BLOG_PASSWORD ? sha256(process.env.BLOG_PASSWORD) : PASS_HASH; }
+// Compara en tiempo constante (sobre los hashes, que siempre miden lo mismo)
+function claveOk(pass) {
+  var a = Buffer.from(sha256(String(pass || ''))), b = Buffer.from(PASS_HASH);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
 
 function sign(payload) {
   var data = Buffer.from(JSON.stringify(payload)).toString('base64url');
@@ -55,8 +66,9 @@ function sign(payload) {
 function verify(token) {
   if (!token || token.indexOf('.') === -1) return null;
   var parts = token.split('.');
-  var expected = crypto.createHmac('sha256', SECRET).update(parts[0]).digest('base64url');
-  if (parts[1] !== expected) return null;
+  var expected = Buffer.from(crypto.createHmac('sha256', SECRET).update(parts[0]).digest('base64url'));
+  var got = Buffer.from(parts[1] || '');
+  if (got.length !== expected.length || !crypto.timingSafeEqual(got, expected)) return null;
   try {
     var payload = JSON.parse(Buffer.from(parts[0], 'base64url').toString());
     if (!payload.exp || payload.exp < Date.now()) return null;
@@ -99,7 +111,7 @@ function handleApi(req, res, url) {
   // POST /api/login  { password }
   if (route === '/login' && req.method === 'POST') {
     return readBody(req).then(function (b) {
-      if (sha256(String(b.password || '')) === passHash()) {
+      if (claveOk(b.password)) {
         send(res, 200, { token: sign({ exp: Date.now() + TOKEN_TTL }) });
       } else { send(res, 401, { error: 'Clave incorrecta.' }); }
     }).catch(function () { send(res, 400, { error: 'Solicitud inválida.' }); });
@@ -211,5 +223,5 @@ http.createServer(function (req, res) {
 }).listen(PORT, function () {
   console.log('\n  Platinum Blog backend escuchando en  http://localhost:' + PORT);
   console.log('  Editor:  http://localhost:' + PORT + '/blog/editor.html');
-  console.log('  (Clave por defecto: Platinum2026 — cambiala con BLOG_PASSWORD)\n');
+  console.log('  Clave del editor: ' + (process.env.BLOG_PASSWORD ? 'la de BLOG_PASSWORD' : 'la configurada en server.js (PASS_HASH)') + '\n');
 });

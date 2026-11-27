@@ -324,7 +324,6 @@ Texto con **negrita**, *cursiva* y [un enlace](https://...).
                 'ctaTitle', 'ctaText', 'ctaLabel', 'ctaHref'];
             var slugTouched = false;
             var token = null, backend = false, editingSlug = null, bodyEl = document.body;
-            var STATIC_HASH = '869102c76d83e9befe7e6bea455eacedcce9238682fff6a765ca89f3cb14f0c6'; // Platinum2026
 
             function slugify(s) {
                 return s.toLowerCase()
@@ -484,15 +483,8 @@ Texto con **negrita**, *cursiva* y [un enlace](https://...).
                 else sessionStorage.removeItem('pc_blog_ro');
                 unlock(); updateEditing(); loadList();
             }
-            function enterManual() { backend = false; bodyEl.classList.remove('backend'); sessionStorage.setItem('pc_blog_auth', '1'); unlock(); }
-            function sha256(str) {
-                if (!window.crypto || !crypto.subtle) return Promise.reject(0);
-                return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
-                    return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-                });
-            }
+            // La clave se valida solo en el servidor: el navegador nunca la conoce
             if (sessionStorage.getItem('pc_blog_token')) enterBackend(sessionStorage.getItem('pc_blog_token'), sessionStorage.getItem('pc_blog_ro') === '1');
-            else if (sessionStorage.getItem('pc_blog_auth') === '1') enterManual();
 
             $('lockForm').addEventListener('submit', function (e) {
                 e.preventDefault();
@@ -500,10 +492,8 @@ Texto con **negrita**, *cursiva* y [un enlace](https://...).
                 fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pass }) })
                     .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
                     .then(function (x) { if (x.ok && x.j.token) enterBackend(x.j.token, x.j.readOnly); else { err.textContent = x.j.error || 'Clave incorrecta.'; $('lockPass').select(); } })
-                    .catch(function () {
-                        sha256(pass).then(function (h) { if (h === STATIC_HASH) enterManual(); else { err.textContent = 'Clave incorrecta.'; $('lockPass').select(); } },
-                            function () { err.textContent = 'Necesita abrirse por http(s).'; });
-                    });
+                    // Sin servidor no se puede validar la clave, así que el editor no se abre
+                    .catch(function () { err.textContent = 'No se pudo conectar con el servidor del blog. Pruebe de nuevo en unos minutos.'; });
             });
             $('lockBtn').addEventListener('click', relock);
             $('publishBtn').addEventListener('click', publish);

@@ -7,7 +7,7 @@ module.exports = async function handler(req, res) {
   try { body = await L.readJsonBody(req); }
   catch (e) { return L.send(res, 400, { error: 'Solicitud inválida.' }); }
 
-  if (L.sha256(body.password || '') !== L.passHash()) {
+  if (!L.claveOk(body.password)) {
     return L.send(res, 401, { error: 'Clave incorrecta.' });
   }
   // Sin store conectado se puede entrar, pero no guardar: que el editor

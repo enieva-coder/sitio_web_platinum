@@ -20,8 +20,10 @@ const crypto = require('crypto');
 const POSTS_KEY = 'blog/posts.json';
 const BODY_KEY = (slug) => `blog/posts/${slug}.md`;
 
-// SHA-256 de "Platinum2026". Se puede pisar con la env BLOG_PASSWORD.
-const DEFAULT_HASH = '869102c76d83e9befe7e6bea455eacedcce9238682fff6a765ca89f3cb14f0c6';
+// SHA-256 de la clave del editor (la misma que en server.js). Del hash no se
+// puede sacar la clave, así que puede estar a la vista. La env BLOG_PASSWORD,
+// si existe, la reemplaza.
+const PASS_HASH_DEFAULT = 'f16f79fcd5cfebc9cc28d52b26906d8fed977468664d99862252efca02da92a2';
 const TOKEN_TTL = 1000 * 60 * 60 * 8;
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,80}$/;
 
@@ -29,11 +31,17 @@ function sha256(s) {
   return crypto.createHash('sha256').update(String(s), 'utf8').digest('hex');
 }
 function passHash() {
-  return process.env.BLOG_PASSWORD ? sha256(process.env.BLOG_PASSWORD) : DEFAULT_HASH;
+  return process.env.BLOG_PASSWORD ? sha256(process.env.BLOG_PASSWORD) : PASS_HASH_DEFAULT;
 }
-function secret() {
-  return process.env.BLOG_SECRET || 'platinum-blog-' + passHash().slice(0, 16);
+// Compara en tiempo constante (sobre los hashes, que siempre miden lo mismo)
+function claveOk(pass) {
+  const a = Buffer.from(sha256(pass || '')), b = Buffer.from(passHash());
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
+// El secreto de las sesiones no puede salir del hash (es público). Sin
+// BLOG_SECRET se usa uno al azar por instancia: en Vercel conviene definirlo.
+const RANDOM_SECRET = crypto.randomBytes(32).toString('hex');
+function secret() { return process.env.BLOG_SECRET || RANDOM_SECRET; }
 
 function sign(payload) {
   const data = Buffer.from(JSON.stringify(payload)).toString('base64url');
@@ -164,7 +172,7 @@ async function saveBody(slug, md) {
 }
 
 module.exports = {
-  sha256, passHash, sign, verify, authed, send, readJsonBody,
+  sha256, claveOk, sign, verify, authed, send, readJsonBody,
   hasStore, blobDel, loadPosts, loadBody, savePosts, saveBody,
   BODY_KEY, SLUG_RE, TOKEN_TTL
 };
