@@ -315,7 +315,7 @@
   else boot();
 })();
 
-/* ---- Índice de afectación: carga el medidor al llegar a la sección ---- *
+/* ---- CyberShock Index: carga el medidor al llegar a la sección ---- *
    d3 + common.js + datos pesan ~500 KB: no tiene sentido bajarlos si el
    visitante nunca llega hasta acá. data-indice indica dónde vive /indice/. */
 (function () {
@@ -323,7 +323,7 @@
   var box = document.querySelector('[data-indice]');
   if (!box) return;
   var base = box.getAttribute('data-indice');
-  var V = '20261127';
+  var V = '20261215';
 
   function add(tag, attrs, parent) {
     var n = document.createElement(tag);

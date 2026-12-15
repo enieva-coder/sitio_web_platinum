@@ -1,4 +1,4 @@
-/* Índice de afectación global de sistemas — código común a todas las páginas.
+/* CyberShock Index (índice de afectación global) — código común a todas las páginas.
    Requiere d3.min.js cargado antes. Lee eventos.json de la misma carpeta. */
 
 /* ---------- Mini runtime: carga datos, calcula y dibuja ---------- */
@@ -447,7 +447,7 @@ dash.draw('nivel2', (el) => {
 document.addEventListener('DOMContentLoaded', () => {
   const bi = document.getElementById('valor-indice');
   if (bi) TJ.hover(bi, () => [
-    TJ.linea('Índice de afectación de sistemas calculado en base a:'),
+    TJ.linea('CyberShock Index: se calcula en base a:'),
     ...[['Criticidad', 'servicios esenciales afectados'], ['Simultaneidad', 'sistemas caídos juntos'],
       ['Duración', 'horas de afectación'], ['Malicia', 'intención de daño'], ['Usuarios', 'cantidad de afectados'], ['Costo', 'pérdidas económicas estimadas']]
       .map(([a, b]) => TJ.linea('• ' + a + ': ' + b, 'm'))

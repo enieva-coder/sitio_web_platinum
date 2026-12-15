@@ -38,7 +38,7 @@
 
   var T = {
     es: {
-      aiGov: 'Gobernanza de IA', index: 'Índice de afectación',
+      aiGov: 'Gobernanza de IA', index: 'CyberShock Index',
       home: 'Inicio', solutions: 'Soluciones', services: 'Servicios', products: 'Innovación y Desarrollo',
       blog: 'Blog', about: 'Nosotros', contact: 'Contacto', demo: 'Hablemos',
       skip: 'Saltar al contenido', menu: 'Abrir menú',
@@ -54,11 +54,11 @@
         talent: 'Staffing en tecnología y ciberseguridad',
         rixview: 'Priorización de ciberataques', armure: 'Puente seguro de comunicaciones',
         dor1an: 'Autenticación fuera de banda',
-        indice: 'Registro de incidentes globales'
+        indice: 'Índice de afectación global'
       }
     },
     en: {
-      aiGov: 'AI Governance', index: 'Impact Index',
+      aiGov: 'AI Governance', index: 'CyberShock Index',
       home: 'Home', solutions: 'Solutions', services: 'Services', products: 'Innovation & Development',
       blog: 'Blog', about: 'About', contact: 'Contact', demo: "Let's talk",
       skip: 'Skip to content', menu: 'Open menu',
@@ -74,11 +74,11 @@
         talent: 'Tech and cybersecurity staffing',
         rixview: 'Attack prioritisation', armure: 'Secure communications bridge',
         dor1an: 'Out-of-band authentication',
-        indice: 'Global incident record'
+        indice: 'Global Impact Index'
       }
     },
     pt: {
-      aiGov: 'Governança de IA', index: 'Índice de afetação',
+      aiGov: 'Governança de IA', index: 'CyberShock Index',
       home: 'Início', solutions: 'Soluções', services: 'Serviços', products: 'Inovação e Desenvolvimento',
       blog: 'Blog', about: 'Sobre nós', contact: 'Contato', demo: 'Vamos conversar',
       skip: 'Ir para o conteúdo', menu: 'Abrir menu',
@@ -94,7 +94,7 @@
         talent: 'Staffing em tecnologia e cibersegurança',
         rixview: 'Priorização de ciberataques', armure: 'Ponte segura de comunicações',
         dor1an: 'Autenticação fora de banda',
-        indice: 'Registro de incidentes globais'
+        indice: 'Índice de afetação global'
       }
     }
   };
