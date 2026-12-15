@@ -727,14 +727,3 @@ document.addEventListener('DOMContentLoaded', () => {
   }).catch(() => {});
 });
 
-/* ---------- Portada: "En vivo · actualizado al ..." con la fecha del último incidente ---------- */
-dash.draw('envivo', (el) => {
-  const d = dash.data('eventos');
-  if (d.status !== 'ok' || !d.data.length) return;
-  const ult = d.data.reduce((m, e) => (e.fecha > m ? e.fecha : m), '');
-  const [a, mes, dia] = ult.split('-').map(Number);
-  const lang = (document.documentElement.lang || 'es').slice(0, 2);
-  const fecha = new Date(a, mes - 1, dia).toLocaleDateString(lang === 'en' ? 'en-US' : lang === 'pt' ? 'pt-BR' : 'es-AR', { day: 'numeric', month: 'short', year: 'numeric' });
-  const txt = { es: 'Actualizado al ', en: 'Updated ', pt: 'Atualizado em ' }[lang] || 'Actualizado al ';
-  el.textContent = txt + fecha.replace(/\./g, '').replace(/ de /g, ' ');
-});

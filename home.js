@@ -323,7 +323,7 @@
   var box = document.querySelector('[data-indice]');
   if (!box) return;
   var base = box.getAttribute('data-indice');
-  var V = '20261215b';
+  var V = '20261215c';
 
   function add(tag, attrs, parent) {
     var n = document.createElement(tag);
