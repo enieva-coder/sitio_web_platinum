@@ -23,9 +23,9 @@
   var asset = function (p) { return site + p; };
 
   /* ---- Idioma -------------------------------------------------------- *
-     El castellano vive en la raiz; ingles y portugues en /en/ y /pt/.
-     Solo la portada esta traducida: las secciones internas siguen en
-     castellano, asi que sus enlaces apuntan siempre a la raiz.          */
+     El castellano vive en la raiz; ingles y portugues en /en/ y /pt/, con
+     las mismas rutas adentro (en/soluciones/..., pt/indice/...). El blog
+     queda solo en castellano: sus enlaces apuntan siempre a la raiz.     */
   var LANGS = [
     { code: 'es', label: 'ES', home: '', name: 'Español' },
     { code: 'en', label: 'EN', home: 'en/', name: 'English' },
@@ -35,9 +35,27 @@
     var m = location.pathname.match(/\/(en|pt)(\/|$)/);
     return m ? m[1] : 'es';
   })();
+  var LANG_HOME = LANG === 'es' ? '' : LANG + '/';
+  // Página traducida en el idioma actual
+  var loc = function (p) { return site + LANG_HOME + p; };
+  // Ruta de esta página respecto de la raíz del sitio, sin el prefijo de idioma
+  var PAGE = (function () {
+    try {
+      var root = new URL(site, location.href).pathname;
+      var rel = location.pathname.indexOf(root) === 0 ? location.pathname.slice(root.length) : '';
+      rel = rel.replace(/^(en|pt)\//, '');
+      return (rel === '' || /\/$/.test(rel)) ? rel + 'index.html' : rel;
+    } catch (e) { return 'index.html'; }
+  })();
+  // La misma página en otro idioma (el blog no está traducido: va a la portada)
+  function pageIn(home) {
+    if (/^blog\//.test(PAGE) || /^404/.test(PAGE)) return site + home + 'index.html';
+    return site + home + PAGE + location.hash;
+  }
 
   var T = {
     es: {
+      svc: { diagnostico: 'Diagnóstico', gestion: 'Gestión', defensiva: 'Defensiva', ofensiva: 'Ofensiva', pymes: 'PyMEs' },
       aiGov: 'Gobernanza de IA', index: 'CyberShock Index',
       home: 'Inicio', solutions: 'Soluciones', services: 'Servicios', products: 'Innovación y Desarrollo',
       blog: 'Blog', about: 'Nosotros', contact: 'Contacto', demo: 'Hablemos',
@@ -58,6 +76,7 @@
       }
     },
     en: {
+      svc: { diagnostico: 'Assessment', gestion: 'Management', defensiva: 'Defensive', ofensiva: 'Offensive', pymes: 'SMEs' },
       aiGov: 'AI Governance', index: 'CyberShock Index',
       home: 'Home', solutions: 'Solutions', services: 'Services', products: 'Innovation & Development',
       blog: 'Blog', about: 'About', contact: 'Contact', demo: "Let's talk",
@@ -78,6 +97,7 @@
       }
     },
     pt: {
+      svc: { diagnostico: 'Diagnóstico', gestion: 'Gestão', defensiva: 'Defensiva', ofensiva: 'Ofensiva', pymes: 'PMEs' },
       aiGov: 'Governança de IA', index: 'CyberShock Index',
       home: 'Início', solutions: 'Soluções', services: 'Serviços', products: 'Inovação e Desenvolvimento',
       blog: 'Blog', about: 'Sobre nós', contact: 'Contato', demo: 'Vamos conversar',
@@ -99,40 +119,40 @@
     }
   };
   var t = T[LANG] || T.es;
-  // La portada del idioma actual; el resto del sitio esta en castellano.
-  var homeHref = es(LANGS.filter(function (l) { return l.code === LANG; })[0].home + 'index.html');
+  // La portada del idioma actual
+  var homeHref = loc('index.html');
 
   /* ---- Navigation model --------------------------------------------- */
   var NAV = [
     { label: t.home, href: homeHref },
     {
-      label: t.solutions, href: es('soluciones/index.html'), children: [
-        { label: t.aiGov, sub: t.subs.llm, href: es('soluciones/llm-security/index.html') },
-        { label: 'Quantum-Safe', sub: t.subs.quantum, href: es('soluciones/quantum-safe/index.html') },
-        { label: 'Endpoints', sub: t.subs.endpoints, href: es('soluciones/endpoints/index.html') }
+      label: t.solutions, href: loc('soluciones/index.html'), children: [
+        { label: t.aiGov, sub: t.subs.llm, href: loc('soluciones/llm-security/index.html') },
+        { label: 'Quantum-Safe', sub: t.subs.quantum, href: loc('soluciones/quantum-safe/index.html') },
+        { label: 'Endpoints', sub: t.subs.endpoints, href: loc('soluciones/endpoints/index.html') }
       ]
     },
     {
-      label: t.services, href: es('servicios/index.html'), children: [
-        { label: 'Diagnóstico', sub: t.subs.diagnostico, href: es('servicios/diagnostico/index.html') },
-        { label: 'Gestión', sub: t.subs.gestion, href: es('servicios/gestion/index.html') },
-        { label: 'Defensiva', sub: t.subs.defensiva, href: es('servicios/defensiva/index.html') },
-        { label: 'Ofensiva', sub: t.subs.ofensiva, href: es('servicios/ofensiva/index.html') },
-        { label: 'PyMEs', sub: t.subs.pymes, href: es('servicios/pymes/index.html') }
+      label: t.services, href: loc('servicios/index.html'), children: [
+        { label: t.svc.diagnostico, sub: t.subs.diagnostico, href: loc('servicios/diagnostico/index.html') },
+        { label: t.svc.gestion, sub: t.subs.gestion, href: loc('servicios/gestion/index.html') },
+        { label: t.svc.defensiva, sub: t.subs.defensiva, href: loc('servicios/defensiva/index.html') },
+        { label: t.svc.ofensiva, sub: t.subs.ofensiva, href: loc('servicios/ofensiva/index.html') },
+        { label: t.svc.pymes, sub: t.subs.pymes, href: loc('servicios/pymes/index.html') }
       ]
     },
-    { label: 'Platinum Talent', href: es('servicios/talent/index.html') },
+    { label: 'Platinum Talent', href: loc('servicios/talent/index.html') },
     {
-      label: t.products, href: es('productos/index.html'), children: [
-        { label: 'RixView', sub: t.subs.rixview, href: es('productos/rixview/index.html') },
-        { label: 'Armure', sub: t.subs.armure, href: es('productos/armure/index.html') },
-        { label: 'Dor1an', sub: t.subs.dor1an, href: es('productos/dor1an/index.html') },
-        { label: t.index, sub: t.subs.indice, href: es('indice/index.html') }
+      label: t.products, href: loc('productos/index.html'), children: [
+        { label: 'RixView', sub: t.subs.rixview, href: loc('productos/rixview/index.html') },
+        { label: 'Armure', sub: t.subs.armure, href: loc('productos/armure/index.html') },
+        { label: 'Dor1an', sub: t.subs.dor1an, href: loc('productos/dor1an/index.html') },
+        { label: t.index, sub: t.subs.indice, href: loc('indice/index.html') }
       ]
     },
     { label: t.blog, href: es('blog/index.html') },
-    { label: t.about, href: es('nosotros/index.html') },
-    { label: t.contact, href: es('contacto/index.html') }
+    { label: t.about, href: loc('nosotros/index.html') },
+    { label: t.contact, href: loc('contacto/index.html') }
   ];
 
   // Talent vive bajo /servicios/ pero tiene su propia entrada en la barra
@@ -290,7 +310,7 @@
     return '<div class="lang-switch" role="group" aria-label="Idioma">' +
       LANGS.map(function (l) {
         var on = l.code === LANG;
-        return '<a href="' + es(l.home + 'index.html') + '" lang="' + l.code + '"' +
+        return '<a href="' + pageIn(l.home) + '" lang="' + l.code + '"' +
           (on ? ' class="on" aria-current="true"' : '') +
           ' title="' + l.name + '">' + l.label + '</a>';
       }).join('') +
@@ -390,8 +410,8 @@
             '<span>' + t.rights + '</span>' +
             '<span class="footer-legal">' +
               '<a href="' + es('blog/index.html') + '">' + t.blog + '</a>' +
-              '<a href="' + es('nosotros/index.html') + '">' + t.about + '</a>' +
-              '<a href="' + es('contacto/index.html') + '">' + t.privacy + '</a>' +
+              '<a href="' + loc('nosotros/index.html') + '">' + t.about + '</a>' +
+              '<a href="' + loc('contacto/index.html') + '">' + t.privacy + '</a>' +
             '</span>' +
           '</div>' +
         '</div>' +

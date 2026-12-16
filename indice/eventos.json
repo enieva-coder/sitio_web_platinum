@@ -229,49 +229,6 @@
   },
   {
     "categoria": "Ciberataque",
-    "criticidad": 55,
-    "duracion": 0,
-    "horas": 0,
-    "horas_base": "estimado",
-    "etiqueta": "12 Ene 2021",
-    "evento": "Los atacantes de SolarWinds roban un certificado de Mimecast usado para conectar sus productos con Microsoft 365 y código fuente de la empresa",
-    "fecha": "2021-01-12",
-    "fuente": "https://mimecast.com/incident-report/",
-    "id": "2021-01-12b",
-    "malicia": 98,
-    "origen": "Ataque",
-    "simultaneidad": 85,
-    "usuarios": 1000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Mimecast",
-        "url": "https://mimecast.com/incident-report/",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "TechTarget",
-        "url": "https://searchsecurity.techtarget.com/news/252495395/Mimecast-certificate-compromised-by-SolarWinds-hackers",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "INCIBE",
-        "url": "https://www.incibe.es/incibe-cert/publicaciones/bitacora-de-seguridad/actor-amenazas-compromete-certificado-mimecast",
-        "tipo": "primaria"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "SolarWinds attackers steal a Mimecast certificate used to connect its products to Microsoft 365, along with company source code",
-    "evento_pt": "Os atacantes da SolarWinds roubam um certificado da Mimecast usado para conectar seus produtos ao Microsoft 365 e código-fonte da empresa",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
     "criticidad": 45,
     "duracion": 0,
     "horas": 0,
@@ -300,44 +257,6 @@
     "nota_fuentes": "",
     "evento_en": "Personal data on more than 220 million Brazilians, including deceased people, offered for sale online in the country's largest leak",
     "evento_pt": "Dados pessoais de mais de 220 milhões de brasileiros, incluindo mortos, à venda online no maior vazamento do país",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Falla sistémica",
-    "criticidad": 60,
-    "duracion": 12,
-    "horas": 1.5,
-    "horas_base": "estimado",
-    "etiqueta": "26 Ene 2021",
-    "evento": "Falla de un filtro de tráfico en la red de Verizon Fios corta internet en el noreste de EE. UU., de Washington a Boston",
-    "fecha": "2021-01-26",
-    "fuente": "https://www.fcc.gov/file/20490/download",
-    "id": "2021-01-26",
-    "malicia": 10,
-    "origen": "Falla",
-    "simultaneidad": 60,
-    "usuarios": 5000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "FCC",
-        "url": "https://www.fcc.gov/file/20490/download",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "Fortune / AP",
-        "url": "https://fortune.com/2021/01/26/internet-outage-northeast-comcast-verizon-customers/",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "A faulty traffic filter on Verizon's Fios network cuts internet across the US Northeast, from Washington to Boston",
-    "evento_pt": "Falha de um filtro de tráfego na rede Verizon Fios derruba a internet no nordeste dos EUA, de Washington a Boston",
     "nota_fuentes_en": "",
     "nota_fuentes_pt": ""
   },
@@ -386,49 +305,6 @@
   },
   {
     "categoria": "Ciberataque",
-    "criticidad": 70,
-    "duracion": 51,
-    "horas": 48,
-    "horas_base": "estimado",
-    "etiqueta": "1 Feb 2021",
-    "evento": "Ransomware DarkSide en Copel, la eléctrica estatal de Paraná: sistemas fuera de servicio y 1.000 GB de datos robados",
-    "fecha": "2021-02-01",
-    "fuente": "https://api.mziq.com/mzfilemanager/v2/d/16a31b1b-5ecd-4214-a2e0-308a2393e330/2bf41ef5-aca5-5b01-7450-ca60b3678799?origin=1",
-    "id": "2021-02-01b",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 40,
-    "usuarios": 5000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Copel (comunicado al mercado)",
-        "url": "https://api.mziq.com/mzfilemanager/v2/d/16a31b1b-5ecd-4214-a2e0-308a2393e330/2bf41ef5-aca5-5b01-7450-ca60b3678799?origin=1",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "BleepingComputer",
-        "url": "https://www.bleepingcomputer.com/news/security/eletrobras-copel-energy-companies-hit-by-ransomware-attacks/",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Baguete",
-        "url": "https://www.baguete.com.br/noticias/copel-confirma-ter-sofrido-ataque-cibernetico",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "DarkSide ransomware at Copel, Paraná's state power utility: systems down and 1,000 GB of data stolen",
-    "evento_pt": "Ransomware DarkSide na Copel: sistemas fora do ar e 1.000 GB de dados roubados",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
     "criticidad": 45,
     "duracion": 56,
     "horas": 72,
@@ -462,49 +338,6 @@
     "nota_fuentes": "",
     "evento_en": "Ransomware at payment processor AFTS exposes data on millions of people, including California DMV records",
     "evento_pt": "Ransomware no processador de pagamentos AFTS expõe dados de milhões de pessoas, incluindo registros do DMV da Califórnia",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 80,
-    "duracion": 56,
-    "horas": 72,
-    "horas_base": "estimado",
-    "etiqueta": "3 Feb 2021",
-    "evento": "Ransomware en Eletronuclear (Eletrobras), operadora de las centrales nucleares Angra 1 y 2: red administrativa afectada",
-    "fecha": "2021-02-03",
-    "fuente": "https://forbes.com.br/forbes-money/2021/02/eletrobras-diz-que-subsidiaria-de-energia-nuclear-sofreu-ataque-cibernetico/",
-    "id": "2021-02-03b",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 20,
-    "usuarios": 1000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Forbes Brasil",
-        "url": "https://forbes.com.br/forbes-money/2021/02/eletrobras-diz-que-subsidiaria-de-energia-nuclear-sofreu-ataque-cibernetico/",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "INCIBE",
-        "url": "https://www.incibe.es/index.php/en/incibe-cert/publications/cybersecurity-highlights/cyberattack-brazilian-nuclear-power-station",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "Threatpost",
-        "url": "https://threatpost.com/ransomware-attacks-major-utilities/163687",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Ransomware at Eletronuclear (Eletrobras), operator of the Angra 1 and 2 nuclear plants: administrative network hit",
-    "evento_pt": "Ransomware na Eletronuclear (Eletrobras), operadora das usinas Angra 1 e 2: rede administrativa atingida",
     "nota_fuentes_en": "",
     "nota_fuentes_pt": ""
   },
@@ -738,92 +571,6 @@
   },
   {
     "categoria": "Ciberataque",
-    "criticidad": 75,
-    "duracion": 0,
-    "horas": 0,
-    "horas_base": "estimado",
-    "etiqueta": "23 Feb 2021",
-    "evento": "Publican en internet datos médicos de casi 500.000 pacientes de 28 laboratorios franceses que usaban software de Dedalus",
-    "fecha": "2021-02-23",
-    "fuente": "https://cnil.fr/fr/fuite-massive-de-donnees-de-sante-comment-savoir-si-elle-vous-concerne-et-que-pouvez-vous-faire",
-    "id": "2021-02-23",
-    "malicia": 85,
-    "origen": "Ataque",
-    "simultaneidad": 40,
-    "usuarios": 500000,
-    "usuarios_base": "reportado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "CNIL",
-        "url": "https://cnil.fr/fr/fuite-massive-de-donnees-de-sante-comment-savoir-si-elle-vous-concerne-et-que-pouvez-vous-faire",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "Vie publique",
-        "url": "https://www.vie-publique.fr/en-bref/278788-fuite-massive-de-donnees-de-sante-preconisations-de-la-cnil",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "Europe 1",
-        "url": "https://www.europe1.fr/node/114018",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Medical data of nearly 500,000 patients from 28 French laboratories using Dedalus software published online",
-    "evento_pt": "Dados médicos de quase 500 mil pacientes de 28 laboratórios franceses que usavam software da Dedalus publicados na internet",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Falla sistémica",
-    "criticidad": 72,
-    "duracion": 42,
-    "horas": 24,
-    "horas_base": "estimado",
-    "etiqueta": "28 Feb 2021",
-    "evento": "Falla de Mizuho Bank en Japón: unos 4.300 cajeros (80%) fuera de servicio y más de 5.000 tarjetas y libretas retenidas",
-    "fecha": "2021-02-28",
-    "fuente": "https://japantimes.co.jp/news/2021/02/28/business/mizuho-cards-banks",
-    "id": "2021-02-28",
-    "malicia": 10,
-    "origen": "Falla",
-    "simultaneidad": 60,
-    "usuarios": 1000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Japan Times",
-        "url": "https://japantimes.co.jp/news/2021/02/28/business/mizuho-cards-banks",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "FSA Japón",
-        "url": "https://www.fsa.go.jp/en/news/2021/20211126.html",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "The Register",
-        "url": "https://www.theregister.com/2021/03/02/mizuho_bank_outage/",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Mizuho Bank failure in Japan: about 4,300 ATMs (80%) down and more than 5,000 cards and passbooks retained",
-    "evento_pt": "Falha do Mizuho Bank no Japão: cerca de 4.300 caixas eletrônicos (80%) fora do ar e mais de 5 mil cartões e cadernetas retidos",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
     "criticidad": 58,
     "duracion": 71,
     "horas": 240,
@@ -986,44 +733,6 @@
   },
   {
     "categoria": "Ciberataque",
-    "criticidad": 65,
-    "duracion": 0,
-    "horas": 0,
-    "horas_base": "estimado",
-    "etiqueta": "10 Mar 2021",
-    "evento": "Intrusión en el correo del Parlamento de Noruega (Storting) vía Microsoft Exchange, atribuida por el gobierno a actores chinos",
-    "fecha": "2021-03-10",
-    "fuente": "https://www.regjeringen.no/en/aktuelt/cyber_operation/id2866410",
-    "id": "2021-03-10b",
-    "malicia": 98,
-    "origen": "Ataque",
-    "simultaneidad": 40,
-    "usuarios": 1000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Gobierno de Noruega",
-        "url": "https://www.regjeringen.no/en/aktuelt/cyber_operation/id2866410",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "Computer Weekly",
-        "url": "https://www.computerweekly.com/news/252506219/China-accused-of-cyber-attacks-on-Norwegian-IT-systems",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Intrusion into the Norwegian Parliament's (Storting) email via Microsoft Exchange, attributed by the government to Chinese actors",
-    "evento_pt": "Invasão no e-mail do Parlamento da Noruega (Storting) via Microsoft Exchange, atribuída pelo governo a atores chineses",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
     "criticidad": 30,
     "duracion": 81,
     "horas": 500,
@@ -1092,44 +801,6 @@
     "nota_fuentes_en": "",
     "nota_fuentes_pt": "",
     "nota_fuentes": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 82,
-    "duracion": 85,
-    "horas": 700,
-    "horas_base": "estimado",
-    "etiqueta": "16 Mar 2021",
-    "evento": "Ransomware en Eastern Health (Melbourne): sistemas de cuatro hospitales fuera de servicio y cirugías programadas postergadas",
-    "fecha": "2021-03-16",
-    "fuente": "https://www.cyberdaily.au/government/6841-elective-surgeries-halted-following-suspected-cyber-attack",
-    "id": "2021-03-16",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 40,
-    "usuarios": 800000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Cyber Daily",
-        "url": "https://www.cyberdaily.au/government/6841-elective-surgeries-halted-following-suspected-cyber-attack",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Information Age (ACS)",
-        "url": "https://ia.acs.org.au/article/2021/victorian-hospitals-hit-by-cyber-attack.html",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Ransomware at Eastern Health (Melbourne): systems at four hospitals down and elective surgeries postponed",
-    "evento_pt": "Ransomware na Eastern Health (Melbourne): sistemas de quatro hospitais fora do ar e cirurgias eletivas adiadas",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
   },
   {
     "categoria": "Ciberataque",
@@ -1422,49 +1093,6 @@
   },
   {
     "categoria": "Ciberataque",
-    "criticidad": 40,
-    "duracion": 51,
-    "horas": 48,
-    "horas_base": "estimado",
-    "etiqueta": "11 Abr 2021",
-    "evento": "Ransomware Babuk en Phone House España: publican datos de hasta 13 millones de clientes, empleados y proveedores",
-    "fecha": "2021-04-11",
-    "fuente": "https://www.incibe.es/index.php/en/incibe-cert/publications/cybersecurity-highlights/data-breach-would-affect-3-million-people",
-    "id": "2021-04-11",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 60,
-    "usuarios": 13000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 7.7,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "INCIBE",
-        "url": "https://www.incibe.es/index.php/en/incibe-cert/publications/cybersecurity-highlights/data-breach-would-affect-3-million-people",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "Xataka",
-        "url": "https://www.xataka.com/privacidad/babuk-filtra-todos-datos-obtenidos-phone-house-113-gb-datos-personales-millones-clientes",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Bandaancha",
-        "url": "https://bandaancha.eu/articulos/the-phone-house-enfrenta-multa-6-5-11135",
-        "tipo": "otra"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Babuk ransomware at Phone House Spain: data on up to 13 million customers, employees and suppliers published",
-    "evento_pt": "Ransomware Babuk na Phone House Espanha: dados de até 13 milhões de clientes, funcionários e fornecedores publicados",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
     "criticidad": 45,
     "duracion": 0,
     "horas": 0,
@@ -1493,87 +1121,6 @@
     "nota_fuentes": "",
     "evento_en": "Supply chain attack on Codecov: modified Bash Uploader script steals credentials from thousands of customers",
     "evento_pt": "Ataque à cadeia de suprimentos da Codecov: script Bash Uploader modificado rouba credenciais de milhares de clientes",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 40,
-    "duracion": 0,
-    "horas": 0,
-    "horas_base": "estimado",
-    "etiqueta": "18 Abr 2021",
-    "evento": "A la venta 13 TB de Domino's India: datos de 180 millones de pedidos y un millón de tarjetas",
-    "fecha": "2021-04-18",
-    "fuente": "https://business-standard.com/article/companies/yet-another-data-leak-one-million-credit-cards-of-domino-s-pizza-customers-121041900731_1.html",
-    "id": "2021-04-18",
-    "malicia": 85,
-    "origen": "Ataque",
-    "simultaneidad": 60,
-    "usuarios": 180000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Business Standard",
-        "url": "https://business-standard.com/article/companies/yet-another-data-leak-one-million-credit-cards-of-domino-s-pizza-customers-121041900731_1.html",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "The Next Web",
-        "url": "https://thenextweb.com/news/dominos-pizza-data-leak-india-search",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "13 TB from Domino's India up for sale: data on 180 million orders and one million cards",
-    "evento_pt": "À venda 13 TB da Domino's Índia: dados de 180 milhões de pedidos e um milhão de cartões",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Falla sistémica",
-    "criticidad": 65,
-    "duracion": 33,
-    "horas": 12,
-    "horas_base": "estimado",
-    "etiqueta": "19 Abr 2021",
-    "evento": "Actualización de software de Ericsson deja sin telefonía móvil ni datos a clientes de Rogers y Fido en todo Canadá durante casi un día",
-    "fecha": "2021-04-19",
-    "fuente": "https://about.rogers.com/news-ideas/a-message-from-jorge-fernandes-chief-technology-officer-at-rogers/",
-    "id": "2021-04-19",
-    "malicia": 10,
-    "origen": "Falla",
-    "simultaneidad": 70,
-    "usuarios": 10000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 50,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Rogers",
-        "url": "https://about.rogers.com/news-ideas/a-message-from-jorge-fernandes-chief-technology-officer-at-rogers/",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "CBC",
-        "url": "https://www.cbc.ca/lite/story/1.5992954",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Global News",
-        "url": "https://globalnews.ca/news/7774742/rogers-compensation-credit-outages",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "An Ericsson software update leaves Rogers and Fido customers across Canada without mobile voice or data for nearly a day",
-    "evento_pt": "Atualização de software da Ericsson deixa clientes da Rogers e Fido em todo o Canadá sem telefonia móvel nem dados por quase um dia",
     "nota_fuentes_en": "",
     "nota_fuentes_pt": ""
   },
@@ -1612,49 +1159,6 @@
   },
   {
     "categoria": "Ciberataque",
-    "criticidad": 70,
-    "duracion": 0,
-    "horas": 0,
-    "horas_base": "estimado",
-    "etiqueta": "20 Abr 2021",
-    "evento": "Grupos vinculados a China explotan un 0-day de Pulse Connect Secure para entrar en agencias de gobierno, defensa y finanzas de EE. UU. y Europa",
-    "fecha": "2021-04-20",
-    "fuente": "https://www.cfr.org/cyber-operations/targeting-of-u-s-federal-agencies-via-pulsesecure-vpn",
-    "id": "2021-04-20b",
-    "malicia": 98,
-    "origen": "Ataque",
-    "simultaneidad": 85,
-    "usuarios": 1000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "CFR",
-        "url": "https://www.cfr.org/cyber-operations/targeting-of-u-s-federal-agencies-via-pulsesecure-vpn",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Fortune / AP",
-        "url": "https://fortune.com/2021/04/21/suspected-chinese-hackers-targeted-u-s-and-european-agencies-and-companies-report/",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "ITPro",
-        "url": "https://www.itpro.com/security/hacking/359277/hackers-exploit-pulse-secure-vpn-flaws-in-sophisticated-global-campaign",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "China-linked groups exploit a Pulse Connect Secure 0-day to break into US and European government, defense and finance organizations",
-    "evento_pt": "Grupos ligados à China exploram um 0-day do Pulse Connect Secure para invadir órgãos de governo, defesa e finanças dos EUA e Europa",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
     "criticidad": 45,
     "duracion": 0,
     "horas": 0,
@@ -1683,44 +1187,6 @@
     "nota_fuentes": "",
     "evento_en": "Malicious update of the Passwordstate password manager steals credentials from corporate customers",
     "evento_pt": "Atualização maliciosa do gerenciador de senhas Passwordstate rouba credenciais de clientes corporativos",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 82,
-    "duracion": 93,
-    "horas": 1300,
-    "horas_base": "estimado",
-    "etiqueta": "25 Abr 2021",
-    "evento": "Ransomware REvil en UnitingCare Queensland: hospitales Wesley y St Andrew's y residencias de ancianos pasan a papel",
-    "fecha": "2021-04-25",
-    "fuente": "https://www.itnews.com.au/news/unitingcare-queensland-hit-by-cyber-attack-563812",
-    "id": "2021-04-25",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 40,
-    "usuarios": 300000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "iTnews",
-        "url": "https://www.itnews.com.au/news/unitingcare-queensland-hit-by-cyber-attack-563812",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Computer Weekly",
-        "url": "https://www.computerweekly.com/news/252502596/UnitingCare-Queensland-restores-IT-systems-after-cyber-attack",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "REvil ransomware at UnitingCare Queensland: Wesley and St Andrew's hospitals and aged care homes switch to paper",
-    "evento_pt": "Ransomware REvil na UnitingCare Queensland: hospitais Wesley e St Andrew's e casas de repouso passam ao papel",
     "nota_fuentes_en": "",
     "nota_fuentes_pt": ""
   },
@@ -1901,87 +1367,6 @@
   },
   {
     "categoria": "Ciberataque",
-    "criticidad": 65,
-    "duracion": 42,
-    "horas": 24,
-    "horas_base": "estimado",
-    "etiqueta": "4 May 2021",
-    "evento": "DDoS masivo contra Belnet deja sin conexión a unas 200 organizaciones públicas de Bélgica, incluido el Parlamento y la reserva de vacunas",
-    "fecha": "2021-05-04",
-    "fuente": "https://www.incibe.es/en/incibe-cert/publications/cybersecurity-highlights/massive-ddos-attack-belgian-government-websites",
-    "id": "2021-05-04",
-    "malicia": 85,
-    "origen": "Ataque",
-    "simultaneidad": 60,
-    "usuarios": 1000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "INCIBE",
-        "url": "https://www.incibe.es/en/incibe-cert/publications/cybersecurity-highlights/massive-ddos-attack-belgian-government-websites",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "The Record",
-        "url": "https://therecord.media/belgiums-government-network-goes-down-after-massive-ddos-attack",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "WeLiveSecurity",
-        "url": "https://www.welivesecurity.com/2021/05/05/belgium-government-websites-offline-ddos-attack/",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Massive DDoS against Belnet knocks about 200 Belgian public organizations offline, including Parliament and vaccine booking",
-    "evento_pt": "DDoS massivo contra a Belnet derruba cerca de 200 organizações públicas da Bélgica, incluindo o Parlamento e o agendamento de vacinas",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 35,
-    "duracion": 56,
-    "horas": 72,
-    "horas_base": "estimado",
-    "etiqueta": "4 May 2021",
-    "evento": "Ransomware DarkSide en Toshiba Tec Europa: redes entre Japón y Europa desconectadas y más de 740 GB comprometidos",
-    "fecha": "2021-05-04",
-    "fuente": "https://www.securityweek.com/darkside-ransomware-hits-toshiba-tec-group/",
-    "id": "2021-05-04b",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 60,
-    "usuarios": 1000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "SecurityWeek",
-        "url": "https://www.securityweek.com/darkside-ransomware-hits-toshiba-tec-group/",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "INCIBE",
-        "url": "https://www.incibe.es/index.php/en/incibe-cert/publications/cybersecurity-highlights/toshiba-tec-group-subsidiaries-hit-cyberattack",
-        "tipo": "primaria"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "DarkSide ransomware at Toshiba Tec Europe: networks between Japan and Europe cut off and more than 740 GB compromised",
-    "evento_pt": "Ransomware DarkSide na Toshiba Tec Europa: redes entre Japão e Europa desconectadas e mais de 740 GB comprometidos",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
     "criticidad": 60,
     "duracion": 74,
     "horas": 300,
@@ -2053,44 +1438,6 @@
   },
   {
     "categoria": "Ciberataque",
-    "criticidad": 50,
-    "duracion": 0,
-    "horas": 0,
-    "horas_base": "estimado",
-    "etiqueta": "12 May 2021",
-    "evento": "Ponen a la venta datos de 279 millones de indonesios atribuidos a la aseguradora de salud estatal BPJS Kesehatan",
-    "fecha": "2021-05-12",
-    "fuente": "https://www.thejakartapost.com/news/2021/05/27/security-concerns-raised-as-alleged-bpjs-data-breach-investigation-moves-slowly",
-    "id": "2021-05-12",
-    "malicia": 85,
-    "origen": "Ataque",
-    "simultaneidad": 60,
-    "usuarios": 279000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "The Jakarta Post",
-        "url": "https://www.thejakartapost.com/news/2021/05/27/security-concerns-raised-as-alleged-bpjs-data-breach-investigation-moves-slowly",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Tempo",
-        "url": "https://en.tempo.co/read/1465648/bpjs-kesehatan-denies-misconduct-in-data-breach-allegation",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Data on 279 million Indonesians attributed to state health insurer BPJS Kesehatan put up for sale",
-    "evento_pt": "Dados de 279 milhões de indonésios atribuídos à seguradora estatal de saúde BPJS Kesehatan colocados à venda",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
     "criticidad": 45,
     "duracion": 56,
     "horas": 72,
@@ -2152,87 +1499,6 @@
     "nota_fuentes": "",
     "evento_en": "Ransomware at Waikato DHB (New Zealand): five hospitals without systems, surgeries cancelled and patients diverted",
     "evento_pt": "Ransomware no Waikato DHB (Nova Zelândia): cinco hospitais sem sistemas, cirurgias canceladas e pacientes transferidos",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 65,
-    "duracion": 0,
-    "horas": 0,
-    "horas_base": "estimado",
-    "etiqueta": "25 May 2021",
-    "evento": "Bélgica revela una intrusión de dos años, de probable origen estatal, en la red del Ministerio del Interior",
-    "fecha": "2021-05-25",
-    "fuente": "https://www.helpnetsecurity.com/2021/05/26/belgium-interior-ministry-cyberattack/",
-    "id": "2021-05-25",
-    "malicia": 98,
-    "origen": "Ataque",
-    "simultaneidad": 40,
-    "usuarios": 1000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Help Net Security",
-        "url": "https://www.helpnetsecurity.com/2021/05/26/belgium-interior-ministry-cyberattack/",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "GovInfoSecurity",
-        "url": "https://www.govinfosecurity.com/belgium-investigating-attack-on-interior-ministry-network-a-16755",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Belgium reveals a two-year intrusion, likely state-sponsored, into the Interior Ministry's network",
-    "evento_pt": "A Bélgica revela uma invasão de dois anos, provavelmente estatal, na rede do Ministério do Interior",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 55,
-    "duracion": 0,
-    "horas": 0,
-    "horas_base": "estimado",
-    "etiqueta": "27 May 2021",
-    "evento": "Ransomware Avaddon roba y filtra documentos de la Lotería Nacional de México (contratos y finanzas 2009-2021)",
-    "fecha": "2021-05-27",
-    "fuente": "https://forbes.com.mx/?p=824975",
-    "id": "2021-05-27",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 40,
-    "usuarios": 10000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Forbes México",
-        "url": "https://forbes.com.mx/?p=824975",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Expansión",
-        "url": "https://expansion.mx/tecnologia/2021/06/09/ciberdelincuentes-filtran-documentos-internos-de-la-loteria-nacional",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "ASF",
-        "url": "https://www.asf.gob.mx/Trans/Informes/IR2021a/Documentos/Auditorias/2021_0187_a.pdf",
-        "tipo": "primaria"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Avaddon ransomware steals and leaks documents from Mexico's National Lottery (contracts and finances 2009-2021)",
-    "evento_pt": "Ransomware Avaddon rouba e vaza documentos da Loteria Nacional do México (contratos e finanças 2009-2021)",
     "nota_fuentes_en": "",
     "nota_fuentes_pt": ""
   },
@@ -2309,125 +1575,6 @@
     "nota_fuentes": "",
     "evento_en": "Ransomware at Massachusetts' Steamship Authority hits bookings and payments for ferries to Martha's Vineyard and Nantucket",
     "evento_pt": "Ransomware na Steamship Authority de Massachusetts afeta reservas e pagamentos das balsas para Martha's Vineyard e Nantucket",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Falla sistémica",
-    "criticidad": 95,
-    "duracion": 45,
-    "horas": 31,
-    "horas_base": "estimado",
-    "etiqueta": "2 Jun 2021",
-    "evento": "Falla de un router de Orange interrumpe los números de emergencia 15, 17, 18 y 112 en toda Francia: unas 11.800 llamadas sin atender",
-    "fecha": "2021-06-02",
-    "fuente": "https://www.info.gouv.fr/actualite/fin-de-la-panne-des-appels-d-urgence-15-17-18-112",
-    "id": "2021-06-02b",
-    "malicia": 10,
-    "origen": "Falla",
-    "simultaneidad": 75,
-    "usuarios": 1000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Gobierno de Francia",
-        "url": "https://www.info.gouv.fr/actualite/fin-de-la-panne-des-appels-d-urgence-15-17-18-112",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "Ministère de l'Économie",
-        "url": "https://www.economie.gouv.fr/panne-numeros-urgence-gouvernement-annonce-premieres-mesures",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "KultureGeek",
-        "url": "https://kulturegeek.fr/?p=227854",
-        "tipo": "otra"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "An Orange router failure disrupts emergency numbers 15, 17, 18 and 112 across France: about 11,800 calls not routed",
-    "evento_pt": "Falha de um roteador da Orange interrompe os números de emergência 15, 17, 18 e 112 em toda a França: cerca de 11.800 chamadas não encaminhadas",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 78,
-    "duracion": 0,
-    "horas": 0,
-    "horas_base": "estimado",
-    "etiqueta": "2 Jun 2021",
-    "evento": "Hackers vinculados a China entraron en tres sistemas de la MTA de Nueva York vía Pulse Connect Secure",
-    "fecha": "2021-06-02",
-    "fuente": "https://abc7ny.com/hackers-breached-several-of-mtas-computer-systems-in-april/10734358/",
-    "id": "2021-06-02c",
-    "malicia": 98,
-    "origen": "Ataque",
-    "simultaneidad": 40,
-    "usuarios": 1000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "ABC7 NY",
-        "url": "https://abc7ny.com/hackers-breached-several-of-mtas-computer-systems-in-april/10734358/",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Dark Reading",
-        "url": "https://www.darkreading.com/attacks-breaches/ny-and-mass-transportation-providers-targeted-in-recent-attacks/d/d-id/1341210",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "China-linked hackers breached three New York MTA systems via Pulse Connect Secure",
-    "evento_pt": "Hackers ligados à China invadiram três sistemas da MTA de Nova York via Pulse Connect Secure",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 40,
-    "duracion": 60,
-    "horas": 96,
-    "horas_base": "estimado",
-    "etiqueta": "2 Jun 2021",
-    "evento": "Ransomware en Fujifilm obliga a apagar partes de su red global; filiales sin correo ni teléfonos",
-    "fecha": "2021-06-02",
-    "fuente": "https://www.techradar.com/news/fujifilm-taken-down-by-serious-ransomware-attack",
-    "id": "2021-06-02d",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 70,
-    "usuarios": 1000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "provisional",
-    "fuentes": [
-      {
-        "medio": "TechRadar",
-        "url": "https://www.techradar.com/news/fujifilm-taken-down-by-serious-ransomware-attack",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Ironscales",
-        "url": "https://ironscales.com/blog/ransomware-asia/",
-        "tipo": "otra"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Ransomware at Fujifilm forces parts of its global network offline; subsidiaries without email or phones",
-    "evento_pt": "Ransomware na Fujifilm obriga a desligar partes de sua rede global; filiais sem e-mail nem telefones",
     "nota_fuentes_en": "",
     "nota_fuentes_pt": ""
   },
@@ -2580,44 +1727,6 @@
     "nota_fuentes": "",
     "evento_en": "Volkswagen and Audi report theft of data on 3.3 million US and Canadian customers from a vendor",
     "evento_pt": "Volkswagen e Audi informam o roubo de dados de 3,3 milhões de clientes dos EUA e Canadá a partir de um fornecedor",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Falla sistémica",
-    "criticidad": 68,
-    "duracion": 9,
-    "horas": 1,
-    "horas_base": "estimado",
-    "etiqueta": "17 Jun 2021",
-    "evento": "Falla del servicio Prolexic de Akamai deja inaccesibles bancos, aerolíneas, Australia Post y la bolsa de Hong Kong",
-    "fecha": "2021-06-17",
-    "fuente": "https://www.thousandeyes.com/blog/seven-outages-shook-up-2021",
-    "id": "2021-06-17",
-    "malicia": 10,
-    "origen": "Falla",
-    "simultaneidad": 80,
-    "usuarios": 5000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "ThousandEyes",
-        "url": "https://www.thousandeyes.com/blog/seven-outages-shook-up-2021",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "The Nation",
-        "url": "https://www.nationthailand.com/tech/40002165",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Akamai Prolexic failure leaves banks, airlines, Australia Post and the Hong Kong exchange unreachable",
-    "evento_pt": "Falha do serviço Prolexic da Akamai deixa bancos, companhias aéreas, Australia Post e a bolsa de Hong Kong inacessíveis",
     "nota_fuentes_en": "",
     "nota_fuentes_pt": ""
   },
@@ -2817,92 +1926,6 @@
     "nota_fuentes_pt": ""
   },
   {
-    "categoria": "Ciberataque",
-    "criticidad": 70,
-    "duracion": 0,
-    "horas": 0,
-    "horas_base": "estimado",
-    "etiqueta": "18 Jul 2021",
-    "evento": "Proyecto Pegasus: filtración de 50.000 números seleccionados como objetivos del spyware de NSO, entre ellos 14 jefes de Estado, periodistas y activistas",
-    "fecha": "2021-07-18",
-    "fuente": "https://www.amnesty.org/en/latest/press-release/2021/07/the-pegasus-project/",
-    "id": "2021-07-18",
-    "malicia": 98,
-    "origen": "Ataque",
-    "simultaneidad": 95,
-    "usuarios": 50000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Amnesty International",
-        "url": "https://www.amnesty.org/en/latest/press-release/2021/07/the-pegasus-project/",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "NPR",
-        "url": "https://www.npr.org/2021/07/19/1017846666/cybersecurity-malware-spying-israeli-hacker-group",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "OCCRP",
-        "url": "https://www.occrp.org/en/project/the-pegasus-project/about-the-project",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Pegasus Project: leak of 50,000 numbers selected as targets of NSO's spyware, including 14 heads of state, journalists and activists",
-    "evento_pt": "Projeto Pegasus: vazamento de 50 mil números selecionados como alvos do spyware da NSO, incluindo 14 chefes de Estado, jornalistas e ativistas",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 70,
-    "duracion": 0,
-    "horas": 0,
-    "horas_base": "estimado",
-    "etiqueta": "21 Jul 2021",
-    "evento": "Saudi Aramco confirma la filtración de 1 TB de datos vía un contratista; los extorsionadores piden USD 50 millones",
-    "fecha": "2021-07-21",
-    "fuente": "https://www.aljazeera.com/economy/2021/7/21/saudi-aramco-confirms-data-leak-after-reports-of-cyber-ransom",
-    "id": "2021-07-21",
-    "malicia": 85,
-    "origen": "Ataque",
-    "simultaneidad": 40,
-    "usuarios": 14000,
-    "usuarios_base": "estimado",
-    "costo_musd": 50,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Al Jazeera",
-        "url": "https://www.aljazeera.com/economy/2021/7/21/saudi-aramco-confirms-data-leak-after-reports-of-cyber-ransom",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "SecurityWeek / AP",
-        "url": "https://www.securityweek.com/saudi-aramco-facing-50m-cyber-extortion-over-leaked-data",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "BankInfoSecurity",
-        "url": "https://www.bankinfosecurity.com/saudi-aramco-says-supplier-leaked-company-data-a-17130",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Saudi Aramco confirms a 1 TB data leak via a contractor; extortionists demand USD 50 million",
-    "evento_pt": "A Saudi Aramco confirma o vazamento de 1 TB de dados via um contratado; extorsionários pedem US$ 50 milhões",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
     "categoria": "Falla sistémica",
     "criticidad": 50,
     "duracion": 9,
@@ -3056,44 +2079,6 @@
     "nota_fuentes": "",
     "evento_en": "Ransomware in Italy's Lazio region: the COVID-19 vaccine booking system and online health services go down",
     "evento_pt": "Ransomware na região do Lácio (Itália): cai o sistema de agendamento de vacinas COVID-19 e os serviços de saúde online",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 80,
-    "duracion": 81,
-    "horas": 500,
-    "horas_base": "estimado",
-    "etiqueta": "2 Ago 2021",
-    "evento": "Ransomware en el centro hospitalario de Arles (Francia): sistema de información paralizado y atención en modo degradado",
-    "fecha": "2021-08-02",
-    "fuente": "https://www.lemondeinformatique.fr/actualites/lire-apres-un-ransomware-le-ch-d-arles-panse-les-plaies-de-son-si-83908.html",
-    "id": "2021-08-02",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 20,
-    "usuarios": 150000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Le Monde Informatique",
-        "url": "https://www.lemondeinformatique.fr/actualites/lire-apres-un-ransomware-le-ch-d-arles-panse-les-plaies-de-son-si-83908.html",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Vie publique",
-        "url": "https://www.vie-publique.fr/sites/default/files/rapport/pdf/284968.pdf",
-        "tipo": "primaria"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Ransomware at Arles hospital (France): information system paralyzed and care in degraded mode",
-    "evento_pt": "Ransomware no centro hospitalar de Arles (França): sistema de informação paralisado e atendimento em modo degradado",
     "nota_fuentes_en": "",
     "nota_fuentes_pt": ""
   },
@@ -3294,87 +2279,6 @@
   },
   {
     "categoria": "Ciberataque",
-    "criticidad": 30,
-    "duracion": 56,
-    "horas": 72,
-    "horas_base": "estimado",
-    "etiqueta": "19 Ago 2021",
-    "evento": "Ransomware en Lojas Renner: comercio electrónico, app y tótems de autoatención de la mayor minorista de moda de Brasil fuera de servicio",
-    "fecha": "2021-08-19",
-    "fuente": "https://www.migalhas.com.br/depeso/352666/a-ameaca-de-ransomware-e-os-caminhos-para-enfrenta-la",
-    "id": "2021-08-19",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 60,
-    "usuarios": 5000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Migalhas",
-        "url": "https://www.migalhas.com.br/depeso/352666/a-ameaca-de-ransomware-e-os-caminhos-para-enfrenta-la",
-        "tipo": "otra"
-      },
-      {
-        "medio": "IstoÉ Dinheiro",
-        "url": "https://www.istoedinheiro.com.br/ataques-de-hackers-com-pedidos-de-resgate-a-empresas-crescem-no-pais/",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "NeoFeed",
-        "url": "https://neofeed.com.br/negocios/exclusivo-renner-sofre-ataque-hacker/",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Ransomware at Lojas Renner: e-commerce, app and self-service kiosks of Brazil's largest fashion retailer down",
-    "evento_pt": "Ransomware na Lojas Renner: e-commerce, app e totens de autoatendimento da maior varejista de moda do país fora do ar",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Falla sistémica",
-    "criticidad": 70,
-    "duracion": 9,
-    "horas": 1,
-    "horas_base": "estimado",
-    "etiqueta": "20 Ago 2021",
-    "evento": "Falla de hardware de Mizuho Bank deja sus 460 sucursales de Japón sin poder operar en ventanilla",
-    "fecha": "2021-08-20",
-    "fuente": "https://www.japantimes.co.jp/news/2021/08/20/business/corporate-business/mizuho-outage-criticism",
-    "id": "2021-08-20",
-    "malicia": 10,
-    "origen": "Falla",
-    "simultaneidad": 60,
-    "usuarios": 1000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Japan Times",
-        "url": "https://www.japantimes.co.jp/news/2021/08/20/business/corporate-business/mizuho-outage-criticism",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "FSA Japón",
-        "url": "https://www.fsa.go.jp/en/conference/minister/2021/20210820.html",
-        "tipo": "primaria"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "A Mizuho Bank hardware failure leaves its 460 branches across Japan unable to process counter transactions",
-    "evento_pt": "Falha de hardware do Mizuho Bank deixa suas 460 agências no Japão sem operar no balcão",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
     "criticidad": 65,
     "duracion": 81,
     "horas": 500,
@@ -3483,39 +2387,6 @@
     "nota_fuentes_pt": ""
   },
   {
-    "categoria": "Falla sistémica",
-    "criticidad": 65,
-    "duracion": 33,
-    "horas": 12,
-    "horas_base": "estimado",
-    "etiqueta": "12 Sep 2021",
-    "evento": "Error de actualización deja fuera de servicio las plataformas de BBVA México durante unas 12 horas",
-    "fecha": "2021-09-12",
-    "fuente": "https://www.primicias.ec/noticias/economia/fallas-ataques-golpeado-grandes-bancos-region",
-    "id": "2021-09-12",
-    "malicia": 10,
-    "origen": "Falla",
-    "simultaneidad": 60,
-    "usuarios": 10000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "provisional",
-    "fuentes": [
-      {
-        "medio": "Primicias",
-        "url": "https://www.primicias.ec/noticias/economia/fallas-ataques-golpeado-grandes-bancos-region",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "An update error takes BBVA Mexico's platforms down for about 12 hours",
-    "evento_pt": "Erro de atualização derruba as plataformas do BBVA México por cerca de 12 horas",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
     "categoria": "Ciberataque",
     "criticidad": 50,
     "duracion": 60,
@@ -3588,82 +2459,6 @@
     "nota_fuentes": "",
     "evento_en": "BlackMatter ransomware at farm cooperatives NEW Cooperative and Crystal Valley during harvest; USD 5.9 million demanded",
     "evento_pt": "Ransomware BlackMatter nas cooperativas agrícolas NEW Cooperative e Crystal Valley em plena colheita; pedem US$ 5,9 milhões",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 80,
-    "duracion": 0,
-    "horas": 0,
-    "horas_base": "estimado",
-    "etiqueta": "23 Sep 2021",
-    "evento": "El puerto de Houston informa una intrusión de probable origen estatal vía ManageEngine ADSelfService Plus, sin impacto operativo",
-    "fecha": "2021-09-23",
-    "fuente": "https://abc13.com/port-of-houston-ship-channel-cyberattack-hackers/11043523/",
-    "id": "2021-09-23",
-    "malicia": 98,
-    "origen": "Ataque",
-    "simultaneidad": 20,
-    "usuarios": 1000,
-    "usuarios_base": "estimado",
-    "costo_musd": 1,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "AP (ABC13)",
-        "url": "https://abc13.com/port-of-houston-ship-channel-cyberattack-hackers/11043523/",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Security Affairs",
-        "url": "https://securityaffairs.com/wordpress/122599/hacking/port-of-houston-cyberattack.html",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Port of Houston reports a likely state-sponsored intrusion via ManageEngine ADSelfService Plus, with no operational impact",
-    "evento_pt": "O porto de Houston informa uma invasão provavelmente estatal via ManageEngine ADSelfService Plus, sem impacto operacional",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 45,
-    "duracion": 71,
-    "horas": 240,
-    "horas_base": "estimado",
-    "etiqueta": "2 Oct 2021",
-    "evento": "Ransomware en CVC Corp, la mayor operadora de turismo de Brasil: sitio y central de atención fuera de servicio más de una semana",
-    "fecha": "2021-10-02",
-    "fuente": "https://mercadoeconsumo.com.br/07/10/2021/noticias/cvc-sistemas-permanecem-interrompidos/",
-    "id": "2021-10-02",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 60,
-    "usuarios": 5000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Mercado&Consumo",
-        "url": "https://mercadoeconsumo.com.br/07/10/2021/noticias/cvc-sistemas-permanecem-interrompidos/",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Panrotas",
-        "url": "https://www.panrotas.com.br/mercado/operadoras/2021/10/cvc-corp-informa-que-ainda-nao-reestabeleceu-alguns-sistemas_184833.html",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Ransomware at CVC Corp, Brazil's largest tour operator: website and call center down for more than a week",
-    "evento_pt": "Ransomware na CVC Corp: site e central de atendimento fora do ar por mais de uma semana",
     "nota_fuentes_en": "",
     "nota_fuentes_pt": ""
   },
@@ -3750,92 +2545,6 @@
   },
   {
     "categoria": "Ciberataque",
-    "criticidad": 65,
-    "duracion": 0,
-    "horas": 0,
-    "horas_base": "estimado",
-    "etiqueta": "9 Oct 2021",
-    "evento": "Un atacante usa una cuenta del Ministerio de Salud para extraer datos del RENAPER y ofrece a la venta la base de identidad de los argentinos",
-    "fecha": "2021-10-09",
-    "fuente": "https://www.argentina.gob.ar/node/282214",
-    "id": "2021-10-09",
-    "malicia": 90,
-    "origen": "Ataque",
-    "simultaneidad": 60,
-    "usuarios": 45000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 2,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Argentina.gob.ar",
-        "url": "https://www.argentina.gob.ar/node/282214",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "Bitdefender",
-        "url": "https://www.bitdefender.com/blog/hotforsecurity/hacker-says-he-stole-id-data-of-45-million-argentinians",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Chequeado",
-        "url": "https://chequeado.com/?p=78756",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "An attacker uses a Health Ministry account to extract RENAPER data and offers Argentina's identity database for sale",
-    "evento_pt": "Um atacante usa uma conta do Ministério da Saúde para extrair dados do RENAPER e oferece à venda a base de identidade dos argentinos",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 72,
-    "duracion": 65,
-    "horas": 150,
-    "horas_base": "estimado",
-    "etiqueta": "10 Oct 2021",
-    "evento": "Ciberataque al Banco Pichincha, el mayor de Ecuador: canales digitales caídos una semana y cajeros de otros bancos afectados",
-    "fecha": "2021-10-10",
-    "fuente": "https://www.elcomercio.com/actualidad/negocios/banco-pichincha-ciberseguridad-ciberataque-hackeo/",
-    "id": "2021-10-10",
-    "malicia": 90,
-    "origen": "Ataque",
-    "simultaneidad": 60,
-    "usuarios": 1500000,
-    "usuarios_base": "estimado",
-    "costo_musd": 10,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "El Comercio",
-        "url": "https://www.elcomercio.com/actualidad/negocios/banco-pichincha-ciberseguridad-ciberataque-hackeo/",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "WeLiveSecurity",
-        "url": "https://www.welivesecurity.com/la-es/2021/10/14/banco-pichincha-sufrio-ataque-informatico/",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Primicias",
-        "url": "https://www.primicias.ec/noticias/economia/banco-pichincha-compensaciones",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Cyberattack on Banco Pichincha, Ecuador's largest bank: digital channels down for a week and other banks' ATMs affected",
-    "evento_pt": "Ciberataque ao Banco Pichincha, o maior do Equador: canais digitais fora do ar por uma semana e caixas de outros bancos afetados",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
     "criticidad": 85,
     "duracion": 93,
     "horas": 1300,
@@ -3878,77 +2587,6 @@
     "duracion": 56,
     "horas": 72,
     "horas_base": "estimado",
-    "etiqueta": "14 Oct 2021",
-    "evento": "Ciberataque a Porto Seguro: canales de atención y sistemas internos de la aseguradora brasileña inestables",
-    "fecha": "2021-10-14",
-    "fuente": "https://tecnoblog.net/noticias/2021/10/15/porto-seguro-sofre-ataque-cibernetico-e-tem-instabilidade-no-atendimento/",
-    "id": "2021-10-14",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 60,
-    "usuarios": 5000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "provisional",
-    "fuentes": [
-      {
-        "medio": "Tecnoblog",
-        "url": "https://tecnoblog.net/noticias/2021/10/15/porto-seguro-sofre-ataque-cibernetico-e-tem-instabilidade-no-atendimento/",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Cyberattack on Porto Seguro: the Brazilian insurer's service channels and internal systems unstable",
-    "evento_pt": "Ciberataque à Porto Seguro: canais de atendimento e sistemas internos da seguradora instáveis",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Falla sistémica",
-    "criticidad": 68,
-    "duracion": 44,
-    "horas": 29,
-    "horas_base": "estimado",
-    "etiqueta": "14 Oct 2021",
-    "evento": "Falla en una obra de red de NTT Docomo deja sin voz ni datos a millones de usuarios en todo Japón: 12,9 millones afectados en total",
-    "fecha": "2021-10-14",
-    "fuente": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/eng/pressrelease/2021/11/26_03.html",
-    "id": "2021-10-14b",
-    "malicia": 10,
-    "origen": "Falla",
-    "simultaneidad": 75,
-    "usuarios": 12900000,
-    "usuarios_base": "reportado",
-    "costo_musd": 20,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "MIC Japón",
-        "url": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/eng/pressrelease/2021/11/26_03.html",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "Japan Times",
-        "url": "https://www.japantimes.co.jp/news/2021/11/26/business/corporate-business/ntt-ministry-order/",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Network work failure at NTT Docomo leaves millions across Japan without voice or data: 12.9 million affected in total",
-    "evento_pt": "Falha em obra de rede da NTT Docomo deixa milhões no Japão sem voz nem dados: 12,9 milhões afetados no total",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 45,
-    "duracion": 56,
-    "horas": 72,
-    "horas_base": "estimado",
     "etiqueta": "16 Oct 2021",
     "evento": "Ransomware en Sinclair Broadcast Group: decenas de canales locales de EE. UU. sin emisiones normales, correo ni teléfonos",
     "fecha": "2021-10-16",
@@ -3978,44 +2616,6 @@
     "nota_fuentes": "",
     "evento_en": "Ransomware at Sinclair Broadcast Group: dozens of US local stations without normal broadcasts, email or phones",
     "evento_pt": "Ransomware no Sinclair Broadcast Group: dezenas de emissoras locais dos EUA sem transmissões normais, e-mail nem telefones",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 50,
-    "duracion": 60,
-    "horas": 96,
-    "horas_base": "estimado",
-    "etiqueta": "17 Oct 2021",
-    "evento": "Ransomware LockBit en Atento Brasil: el call center corta conexiones con clientes como grandes bancos y telecomunicaciones",
-    "fecha": "2021-10-17",
-    "fuente": "https://canaltech.com.br/seguranca/empresa-de-call-center-atento-sofre-ataque-de-sequestro-digital-199105/",
-    "id": "2021-10-17",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 60,
-    "usuarios": 1000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Canaltech",
-        "url": "https://canaltech.com.br/seguranca/empresa-de-call-center-atento-sofre-ataque-de-sequestro-digital-199105/",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Baguete",
-        "url": "https://www.baguete.com.br/noticias/18/10/2021/atento-sofre-ataque-cibernetico",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "LockBit ransomware at Atento Brazil: the call center cuts connections with clients including major banks and telcos",
-    "evento_pt": "Ransomware LockBit na Atento Brasil: call center corta conexões com clientes como grandes bancos e teles",
     "nota_fuentes_en": "",
     "nota_fuentes_pt": ""
   },
@@ -4210,39 +2810,6 @@
     "nota_fuentes": ""
   },
   {
-    "categoria": "Falla sistémica",
-    "criticidad": 60,
-    "duracion": 14,
-    "horas": 2,
-    "horas_base": "estimado",
-    "etiqueta": "9 Nov 2021",
-    "evento": "Dos caídas del backbone de Comcast dejan sin internet a millones de abonados en varias ciudades de EE. UU.",
-    "fecha": "2021-11-09",
-    "fuente": "https://www.thousandeyes.com/blog/seven-outages-shook-up-2021",
-    "id": "2021-11-09b",
-    "malicia": 10,
-    "origen": "Falla",
-    "simultaneidad": 60,
-    "usuarios": 5000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "provisional",
-    "fuentes": [
-      {
-        "medio": "ThousandEyes",
-        "url": "https://www.thousandeyes.com/blog/seven-outages-shook-up-2021",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Two Comcast backbone outages leave millions of subscribers in several US cities without internet",
-    "evento_pt": "Duas quedas do backbone da Comcast deixam milhões de assinantes em várias cidades dos EUA sem internet",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
     "categoria": "Ciberataque",
     "criticidad": 65,
     "duracion": 25,
@@ -4276,44 +2843,6 @@
     "nota_fuentes_pt": ""
   },
   {
-    "categoria": "Falla sistémica",
-    "criticidad": 62,
-    "duracion": 9,
-    "horas": 1,
-    "horas_base": "estimado",
-    "etiqueta": "16 Nov 2021",
-    "evento": "Falla del balanceador de carga de Google Cloud muestra errores 404 en Spotify, Snapchat, Etsy, Discord y Home Depot",
-    "fecha": "2021-11-16",
-    "fuente": "https://status.cloud.google.com/incidents/6PM5mNd43NbMqjCZ5REh",
-    "id": "2021-11-16",
-    "malicia": 10,
-    "origen": "Falla",
-    "simultaneidad": 90,
-    "usuarios": 50000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 10,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "Google Cloud",
-        "url": "https://status.cloud.google.com/incidents/6PM5mNd43NbMqjCZ5REh",
-        "tipo": "primaria"
-      },
-      {
-        "medio": "InformationWeek",
-        "url": "https://www.informationweek.com/it-infrastructure/lessons-learned-from-recent-major-outages",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Google Cloud load balancer failure serves 404 errors on Spotify, Snapchat, Etsy, Discord and Home Depot",
-    "evento_pt": "Falha do balanceador de carga do Google Cloud exibe erros 404 no Spotify, Snapchat, Etsy, Discord e Home Depot",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
     "categoria": "Ciberataque",
     "criticidad": 45,
     "duracion": 0,
@@ -4343,44 +2872,6 @@
     "nota_fuentes": "",
     "evento_en": "GoDaddy reports theft of data on 1.2 million Managed WordPress customers, including SSL keys",
     "evento_pt": "A GoDaddy informa o roubo de dados de 1,2 milhão de clientes de WordPress gerenciado, incluindo chaves SSL",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 65,
-    "duracion": 51,
-    "horas": 48,
-    "horas_base": "estimado",
-    "etiqueta": "19 Nov 2021",
-    "evento": "Ciberataque a Vestas, mayor fabricante de turbinas eólicas: sistemas apagados en varias unidades y datos personales robados",
-    "fecha": "2021-11-19",
-    "fuente": "https://www.securityweek.com/wind-turbine-giant-vestas-fending-cyberattack",
-    "id": "2021-11-19",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 70,
-    "usuarios": 25000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "SecurityWeek",
-        "url": "https://www.securityweek.com/wind-turbine-giant-vestas-fending-cyberattack",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "BleepingComputer",
-        "url": "https://www.bleepingcomputer.com/news/security/wind-turbine-giant-vestas-data-compromised-in-cyberattack/",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Cyberattack on Vestas, the largest wind turbine maker: systems shut down across several units and personal data stolen",
-    "evento_pt": "Ciberataque à Vestas, maior fabricante de turbinas eólicas: sistemas desligados em várias unidades e dados pessoais roubados",
     "nota_fuentes_en": "",
     "nota_fuentes_pt": ""
   },
@@ -4426,39 +2917,6 @@
     "evento_pt": "Log4Shell: falha crítica do Log4j explorada em todo o mundo; a CISA emite diretiva de emergência",
     "nota_fuentes_en": "Start: first exploitation detected by Cloudflare (1/12/2021); disclosed on 9/12.",
     "nota_fuentes_pt": "Início: primeira exploração detectada pela Cloudflare (1/12/2021); divulgação em 9/12."
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 30,
-    "duracion": 62,
-    "horas": 120,
-    "horas_base": "estimado",
-    "etiqueta": "2 Dic 2021",
-    "evento": "Ransomware en Nordic Choice Hotels: reservas, pagos y check-in de unos 200 hoteles nórdicos afectados",
-    "fecha": "2021-12-02",
-    "fuente": "https://www.computerweekly.com/news/252511965/Nordic-companies-targeted-in-wave-of-cyber-attacks",
-    "id": "2021-12-02",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 60,
-    "usuarios": 1000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "provisional",
-    "fuentes": [
-      {
-        "medio": "Computer Weekly",
-        "url": "https://www.computerweekly.com/news/252511965/Nordic-companies-targeted-in-wave-of-cyber-attacks",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Ransomware at Nordic Choice Hotels: bookings, payments and check-in at about 200 Nordic hotels affected",
-    "evento_pt": "Ransomware na Nordic Choice Hotels: reservas, pagamentos e check-in de cerca de 200 hotéis nórdicos afetados",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
   },
   {
     "categoria": "Ciberataque",
@@ -4631,77 +3089,6 @@
     "nota_fuentes_en": "",
     "nota_fuentes_pt": "",
     "nota_fuentes": ""
-  },
-  {
-    "categoria": "Falla sistémica",
-    "criticidad": 58,
-    "duracion": 9,
-    "horas": 1,
-    "horas_base": "estimado",
-    "etiqueta": "15 Dic 2021",
-    "evento": "Congestión en AWS us-west-1 y us-west-2 interrumpe Okta, Workday y Slack",
-    "fecha": "2021-12-15",
-    "fuente": "https://www.thousandeyes.com/blog/seven-outages-shook-up-2021",
-    "id": "2021-12-15",
-    "malicia": 10,
-    "origen": "Falla",
-    "simultaneidad": 70,
-    "usuarios": 10000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "provisional",
-    "fuentes": [
-      {
-        "medio": "ThousandEyes",
-        "url": "https://www.thousandeyes.com/blog/seven-outages-shook-up-2021",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Congestion in AWS us-west-1 and us-west-2 disrupts Okta, Workday and Slack",
-    "evento_pt": "Congestionamento na AWS us-west-1 e us-west-2 interrompe Okta, Workday e Slack",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
-  },
-  {
-    "categoria": "Ciberataque",
-    "criticidad": 35,
-    "duracion": 56,
-    "horas": 72,
-    "horas_base": "estimado",
-    "etiqueta": "28 Dic 2021",
-    "evento": "Ciberataque a Amedia (Noruega): dejan de imprimirse unos 78 diarios y caen los sistemas de suscripción y publicidad",
-    "fecha": "2021-12-28",
-    "fuente": "https://securityweek.com/norwegian-media-firm-amedia-suffers-disruption-due-cyberattack",
-    "id": "2021-12-28",
-    "malicia": 93,
-    "origen": "Ataque",
-    "simultaneidad": 60,
-    "usuarios": 2000000,
-    "usuarios_base": "estimado",
-    "costo_musd": 5,
-    "costo_base": "estimado",
-    "costo_fuente": "",
-    "estado": "confirmado",
-    "fuentes": [
-      {
-        "medio": "SecurityWeek",
-        "url": "https://securityweek.com/norwegian-media-firm-amedia-suffers-disruption-due-cyberattack",
-        "tipo": "capa1"
-      },
-      {
-        "medio": "Euronews",
-        "url": "https://www.euronews.com/2021/12/31/dozens-of-norwegian-newspapers-go-unprinted-after-cyber-attack-on-systems",
-        "tipo": "capa1"
-      }
-    ],
-    "nota_fuentes": "",
-    "evento_en": "Cyberattack on Amedia (Norway): about 78 newspapers go unprinted and subscription and advertising systems go down",
-    "evento_pt": "Ciberataque à Amedia (Noruega): cerca de 78 jornais deixam de ser impressos e caem os sistemas de assinatura e publicidade",
-    "nota_fuentes_en": "",
-    "nota_fuentes_pt": ""
   },
   {
     "categoria": "Ciberataque",
@@ -36141,6 +34528,44 @@
     "nota_fuentes_pt": "Acesso entre 1 e 2/11, detectado em 4/11 e divulgado em 11/11. A Barracuda notificou clientes do Managed XDR que deviam renovar credenciais de integração."
   },
   {
+    "categoria": "Ciberataque",
+    "criticidad": 80,
+    "duracion": 86,
+    "horas": 720,
+    "horas_base": "estimado",
+    "etiqueta": "1 Nov 2026",
+    "evento": "Ciberataque al Puerto de Santos (Brasil): sistemas informáticos esenciales afectados y demoras en la cadena logística; pérdidas estimadas superiores a 100 millones de reales",
+    "fecha": "2026-11-01",
+    "fuente": "https://www.globalports.com.ar/ciberataque-puerto-de-santos-perdidas-millonarias/",
+    "id": "2026-11-01b",
+    "malicia": 85,
+    "origen": "Ataque",
+    "simultaneidad": 50,
+    "usuarios": 20000,
+    "usuarios_base": "estimado",
+    "costo_musd": 17.4,
+    "costo_base": "reportado",
+    "costo_fuente": "https://comexlatam.com/ciberataque-al-puerto-de-santos-genera-perdidas-superiores-a-us-17-millones",
+    "estado": "confirmado",
+    "fuentes": [
+      {
+        "tipo": "primaria",
+        "medio": "APS (presentación del 10/12) vía GlobalPorts",
+        "url": "https://www.globalports.com.ar/ciberataque-puerto-de-santos-perdidas-millonarias/"
+      },
+      {
+        "tipo": "otra",
+        "medio": "ComexLatam",
+        "url": "https://comexlatam.com/ciberataque-al-puerto-de-santos-genera-perdidas-superiores-a-us-17-millones"
+      }
+    ],
+    "nota_fuentes": "Día exacto del ataque no documentado (noviembre de 2026); horas y usuarios estimados; el costo es una estimación de operadores portuarios citada por Folha, y la APS informó más del 90% de sistemas restablecidos.",
+    "evento_en": "Cyberattack on the Port of Santos (Brazil): essential IT systems affected and delays in the logistics chain; estimated losses above 100 million reais",
+    "evento_pt": "Ataque cibernético ao Porto de Santos (Brasil): sistemas de TI essenciais afetados e atrasos na cadeia logística; perdas estimadas acima de R$ 100 milhões",
+    "nota_fuentes_en": "Exact attack date not documented (November 2026); hours and users estimated; the cost is an estimate by port operators cited by Folha, and APS reported over 90% of systems restored.",
+    "nota_fuentes_pt": "Data exata do ataque não documentada (novembro de 2026); horas e usuários estimados; o custo é uma estimativa de operadores portuários citada pela Folha, e a APS informou mais de 90% dos sistemas restabelecidos."
+  },
+  {
     "categoria": "Ciberataque IoT",
     "criticidad": 88,
     "duracion": 67,
@@ -38265,6 +36690,49 @@
   },
   {
     "categoria": "Ciberataque",
+    "criticidad": 60,
+    "duracion": 0,
+    "horas": 0,
+    "horas_base": "estimado",
+    "etiqueta": "4 Dic 2026",
+    "evento": "Robo y publicación no autorizada de datos personales y clínicos de pacientes de HM Hospitales (España), con riesgo de estafas y suplantaciones",
+    "fecha": "2026-12-04",
+    "fuente": "https://escudodigital.com/ciberseguridad/hm-hospitales-comunica-una-filtracion-de-datos-dos-anos-despues-de-una-sancion-de-200000-euros-de-la-aepd.html",
+    "id": "2026-12-04b",
+    "malicia": 90,
+    "origen": "Ataque",
+    "simultaneidad": 30,
+    "usuarios": 500000,
+    "usuarios_base": "estimado",
+    "costo_musd": 5,
+    "costo_base": "estimado",
+    "costo_fuente": "",
+    "estado": "confirmado",
+    "fuentes": [
+      {
+        "tipo": "primaria",
+        "medio": "HM Hospitales (comunicado en su web y correo a pacientes) vía EscudoDigital",
+        "url": "https://escudodigital.com/ciberseguridad/hm-hospitales-comunica-una-filtracion-de-datos-dos-anos-despues-de-una-sancion-de-200000-euros-de-la-aepd.html"
+      },
+      {
+        "tipo": "otra",
+        "medio": "El Español",
+        "url": "https://www.elespanol.com/invertia/observatorios/sanidad/20261212/hm-hospitales-sufre-incidente-ciberseguridad-pide-pacientes-extremar-precauciones/1003744492329_0.html"
+      },
+      {
+        "tipo": "otra",
+        "medio": "El Folio",
+        "url": "https://elfolio.es/ciberataque-a-hm-hospitales"
+      }
+    ],
+    "nota_fuentes": "HM detectó el incidente el 4/12 y lo comunicó a pacientes el 11/12; no informó cantidad de afectados, así que usuarios y costo son estimados por el tamaño del grupo. Sin interrupción de servicios informada.",
+    "evento_en": "Theft and unauthorized publication of personal and clinical data of HM Hospitales patients (Spain), with risk of scams and identity fraud",
+    "evento_pt": "Roubo e publicação não autorizada de dados pessoais e clínicos de pacientes do HM Hospitales (Espanha), com risco de golpes e fraudes de identidade",
+    "nota_fuentes_en": "HM detected the incident on 4/12 and notified patients on 11/12; it did not report the number of people affected, so users and cost are estimates based on the group's size. No service interruption reported.",
+    "nota_fuentes_pt": "A HM detectou o incidente em 4/12 e notificou os pacientes em 11/12; não informou o número de afetados, por isso usuários e custo são estimativas com base no porte do grupo. Nenhuma interrupção de serviço informada."
+  },
+  {
+    "categoria": "Ciberataque",
     "criticidad": 70,
     "duracion": 51,
     "horas": 48,
@@ -38332,8 +36800,8 @@
   {
     "categoria": "Ciberataque",
     "criticidad": 60,
-    "duracion": 42,
-    "horas": 24,
+    "duracion": 56,
+    "horas": 72,
     "horas_base": "estimado",
     "etiqueta": "6 Dic 2026",
     "evento": "Ciberataque a LG Energy Solution, fabricante surcoreano de baterías y proveedor de Tesla y GM: sus sistemas quedan fuera de línea y la producción se detiene en todas sus plantas del mundo",
@@ -38364,13 +36832,18 @@
         "tipo": "otra",
         "medio": "La Nación",
         "url": "https://www.lanacion.com.ar/tecnologia/una-ola-de-ciberataques-afecta-a-multiples-empresas-asiaticas-nid08122026/"
+      },
+      {
+        "tipo": "otra",
+        "medio": "CNN en Español (vía KESQ)",
+        "url": "https://kesq.com/kunamundo/noticias-cnn/cnn-spanish/2026/12/12/los-ciberataques-estan-causando-estragos-en-todo-el-mundo-y-la-inteligencia-artificial-apenas-esta-comenzando/"
       }
     ],
-    "nota_fuentes": "Anuncio de la empresa (7/12) sobre la paralización de producción en todas sus plantas, citado por Reuters; reanudó 7 de sus 15 plantas el lunes 7/12. Usuarios y costo estimados.",
+    "nota_fuentes": "Anuncio de la empresa (7/12) sobre la paralización de producción en sus plantas, citado por Reuters. Reanudó 7 de sus 15 plantas el 7/12 y la producción completa recién el 9/12 según CNN; horas estimadas desde el domingo 6/12 hasta el miércoles 9/12. Usuarios y costo estimados.",
     "evento_en": "Cyberattack on LG Energy Solution, South Korean battery maker and supplier to Tesla and GM: its systems go offline and production halts at all its plants worldwide.",
     "evento_pt": "Ciberataque à LG Energy Solution, fabricante sul-coreana de baterias e fornecedora da Tesla e da GM: sistemas ficam fora do ar e a produção é suspensa em todas as fábricas no mundo.",
-    "nota_fuentes_en": "Company announcement (7/12) on halting production at all plants, cited by Reuters; resumed 7 of its 15 plants on Monday 7/12. Users and cost estimated.",
-    "nota_fuentes_pt": "Anúncio da empresa (7/12) sobre a paralisação da produção em todas as fábricas, citado pela Reuters; retomou 7 das 15 fábricas na segunda-feira, 7/12. Usuários e custo estimados."
+    "nota_fuentes_en": "Company announcement (Dec 7) that production had stopped at its plants, as cited by Reuters. It restarted 7 of its 15 plants on Dec 7 and full production only on Dec 9 according to CNN; hours estimated from Sunday Dec 6 to Wednesday Dec 9. Users and cost estimated.",
+    "nota_fuentes_pt": "Anúncio da empresa (7/12) sobre a paralisação da produção em suas fábricas, citado pela Reuters. Reativou 7 de suas 15 fábricas em 7/12 e a produção completa somente em 9/12, segundo a CNN; horas estimadas de domingo 6/12 a quarta-feira 9/12. Usuários e custo estimados."
   },
   {
     "categoria": "Ciberataque",
@@ -38404,6 +36877,39 @@
     "evento_pt": "Ataque de ransomware à Clinique Bizet, clínica privada em Paris: sistemas parados e cerca de 150 operações programadas canceladas.",
     "nota_fuentes_en": "Intrusion overnight 6–7 Dec with a ransom demand; systems still down at midday on 7 Dec. Hours, users and cost are estimated; the clinic's statement is still missing.",
     "nota_fuentes_pt": "Invasão na noite de 6 para 7/12 com pedido de resgate; sistemas ainda parados ao meio-dia de 7/12. Horas, usuários e custo estimados; falta o comunicado da clínica."
+  },
+  {
+    "categoria": "Ciberataque",
+    "criticidad": 78,
+    "duracion": 0,
+    "horas": 0,
+    "horas_base": "estimado",
+    "etiqueta": "6 Dic 2026",
+    "evento": "Robo de datos de unos 1,7 millones de pasajeros de Changi Airport (Singapur), incluidos datos de pasaporte, desde un entorno de nube; las operaciones de vuelo no se vieron afectadas",
+    "fecha": "2026-12-06",
+    "fuente": "https://infotechlead.com/security/airline-cyberattacks-2026-aviation-cybersecurity-risks-100259",
+    "id": "2026-12-06c",
+    "malicia": 92,
+    "origen": "Ataque",
+    "simultaneidad": 25,
+    "usuarios": 1700000,
+    "usuarios_base": "reportado",
+    "costo_musd": 10,
+    "costo_base": "estimado",
+    "costo_fuente": "",
+    "estado": "confirmado",
+    "fuentes": [
+      {
+        "tipo": "primaria",
+        "medio": "Changi Airport Group (aviso citado por InfoTechLead)",
+        "url": "https://infotechlead.com/security/airline-cyberattacks-2026-aviation-cybersecurity-risks-100259"
+      }
+    ],
+    "nota_fuentes": "Incidente detectado el 6/12 y divulgado por la empresa; infraestructura crítica y seguridad de vuelo no afectadas. Costo y horas estimados; hora de publicación no verificada.",
+    "evento_en": "Theft of data of about 1.7 million passengers of Changi Airport (Singapore), including passport data, from a cloud environment; flight operations were not affected",
+    "evento_pt": "Roubo de dados de cerca de 1,7 milhão de passageiros do Aeroporto de Changi (Singapura), incluindo dados de passaporte, de um ambiente de nuvem; as operações de voo não foram afetadas",
+    "nota_fuentes_en": "Incident detected on 6/12 and disclosed by the company; critical infrastructure and flight safety were not affected. Cost and hours estimated; publication time not verified.",
+    "nota_fuentes_pt": "Incidente detectado em 6/12 e divulgado pela empresa; infraestrutura crítica e segurança de voo não afetadas. Custo e horas estimados; horário de publicação não verificado."
   },
   {
     "categoria": "Ciberataque",
@@ -38520,6 +37026,44 @@
     "nota_fuentes_pt": "O artigo não detalha serviços nem duração; usuários, horas e custo estimados pela escala da Apple. A Cloudflare diz que seus serviços funcionavam normalmente."
   },
   {
+    "categoria": "Ciberataque",
+    "criticidad": 80,
+    "duracion": 69,
+    "horas": 192,
+    "horas_base": "estimado",
+    "etiqueta": "8 Dic 2026",
+    "evento": "Ciberataque a CGI Advantage, proveedor tecnológico de gobiernos de EE. UU.: dejó fuera de servicio los sistemas financieros, de recursos humanos y de nómina de Utah y de otros seis estados",
+    "fecha": "2026-12-08",
+    "fuente": "https://www.panasenutah.com/2026/12/16/ciberataque-paraliza-sistemas-financieros-y-de-nomina-de-utah/",
+    "id": "2026-12-08b",
+    "malicia": 85,
+    "origen": "Ataque",
+    "simultaneidad": 75,
+    "usuarios": 1000000,
+    "usuarios_base": "estimado",
+    "costo_musd": 20,
+    "costo_base": "estimado",
+    "costo_fuente": "",
+    "estado": "provisional",
+    "fuentes": [
+      {
+        "tipo": "otra",
+        "medio": "Panas en Utah",
+        "url": "https://www.panasenutah.com/2026/12/16/ciberataque-paraliza-sistemas-financieros-y-de-nomina-de-utah/"
+      },
+      {
+        "tipo": "otra",
+        "medio": "RT",
+        "url": "https://actualidad-rt.com/actualidad/642184-ola-hackeos-paises-empresas"
+      }
+    ],
+    "nota_fuentes": "Inicio según Panas (detección el 8/12); estados y usuarios estimados; no hay comunicado oficial de CGI ni confirmación del tipo de ataque.",
+    "evento_en": "Cyberattack on CGI Advantage, a technology provider to US governments, takes offline financial, HR and payroll systems in Utah and six other states",
+    "evento_pt": "Ataque cibernético à CGI Advantage, fornecedora de tecnologia para governos dos EUA, deixa fora do ar os sistemas financeiros, de RH e de folha de pagamento de Utah e de outros seis estados",
+    "nota_fuentes_en": "Start date per Panas (detection on 8/12); states and users estimated; no official CGI statement or confirmation of attack type.",
+    "nota_fuentes_pt": "Início segundo o Panas (detecção em 8/12); estados e usuários estimados; sem comunicado oficial da CGI nem confirmação do tipo de ataque."
+  },
+  {
     "categoria": "Ciberataque IoT",
     "criticidad": 80,
     "duracion": 42,
@@ -38556,5 +37100,395 @@
     "evento_pt": "Campanha contra CLPs expostos à internet em centenas de estações de tratamento de água dos EUA, com milhares de dispositivos industriais atingidos em mais de duas dúzias de países: operadores bloqueados e ajustes de máquinas alterados.",
     "nota_fuentes_en": "Exact start date not documented (waves in July 2026); disclosure date used as provisional. Attribution to an Iran-linked group per researchers; hours, users and cost estimated.",
     "nota_fuentes_pt": "Data exata de início não documentada (ondas em julho de 2026); usada a data de divulgação, como provisória. Atribuição a grupo ligado ao Irã segundo pesquisadores; horas, usuários e custo estimados."
+  },
+  {
+    "categoria": "Ciberataque",
+    "criticidad": 80,
+    "duracion": 60,
+    "horas": 96,
+    "horas_base": "estimado",
+    "etiqueta": "9 Dic 2026",
+    "evento": "Campaña asistida por IA contra unos 80 organismos estadounidenses, entre ellos NASA, el Departamento de Energía y la Oficina de Patentes, mediante una falla de Microsoft IIS; deja servidores comprometidos y víctimas confirmadas",
+    "fecha": "2026-12-09",
+    "fuente": "https://kesq.com/news/national-politics/cnn-us-politics/2026/12/14/chinese-speaking-hackers-used-ai-to-breach-80-different-us-government-websites-in-hours-researchers-say/",
+    "id": "2026-12-09b",
+    "malicia": 90,
+    "origen": "Ataque",
+    "simultaneidad": 70,
+    "usuarios": 800000,
+    "usuarios_base": "estimado",
+    "costo_musd": 20,
+    "costo_base": "estimado",
+    "costo_fuente": "",
+    "estado": "confirmado",
+    "fuentes": [
+      {
+        "tipo": "primaria",
+        "medio": "Declaración de la USPTO citada por CNN",
+        "url": "https://kesq.com/news/national-politics/cnn-us-politics/2026/12/14/chinese-speaking-hackers-used-ai-to-breach-80-different-us-government-websites-in-hours-researchers-say/"
+      },
+      {
+        "tipo": "otra",
+        "medio": "Insurance Business (cita a Reuters)",
+        "url": "https://insurancebusinessmag.com/us/news/cyber/chinesespeaking-aiassisted-hackers-breach-nasa-energy-department-and-dozens-of-public-agencies-601047.aspx"
+      },
+      {
+        "tipo": "otra",
+        "medio": "Express Gazette",
+        "url": "https://www.express-gazette.com/technology-ai/ai-powered-hackers-breach-nearly-80-us-government-agencies-274887"
+      },
+      {
+        "tipo": "otra",
+        "medio": "CNN",
+        "url": "https://keyt.com/news/2026/12/11/chinese-speaking-hackers-used-ai-to-breach-80-different-us-government-websites-in-hours-researchers-say/"
+      },
+      {
+        "tipo": "otra",
+        "medio": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/"
+      }
+    ],
+    "nota_fuentes": "La USPTO confirmó una intrusión deliberada el 11/12 y Kentucky confirmó actividad maliciosa y aisló un servidor; Reuters contactó unas 80 víctimas, la mayoría sin respuesta; usuarios estimados según 10.000 usuarios internos por organismo y costo estimado.",
+    "evento_en": "AI-assisted campaign against about 80 US government bodies, including NASA, the Department of Energy and the Patent Office, exploiting a Microsoft IIS flaw; leaves servers compromised and victims confirmed",
+    "evento_pt": "Campanha assistida por IA contra cerca de 80 órgãos do governo dos EUA, entre eles a NASA, o Departamento de Energia e o Escritório de Patentes, explorando uma falha do Microsoft IIS; deixa servidores comprometidos e vítimas confirmadas",
+    "nota_fuentes_en": "The USPTO confirmed a deliberate intrusion on Dec 11 and Kentucky confirmed malicious activity and isolated a server; Reuters contacted about 80 victims, most did not respond; user figures are estimated at 10,000 internal users per body and the cost is estimated.",
+    "nota_fuentes_pt": "A USPTO confirmou uma intrusão deliberada em 11/12 e o Kentucky confirmou atividade maliciosa e isolou um servidor; a Reuters contatou cerca de 80 vítimas, a maioria sem resposta; usuários estimados em 10.000 usuários internos por órgão e custo estimado."
+  },
+  {
+    "categoria": "Ciberataque",
+    "criticidad": 78,
+    "duracion": 61,
+    "horas": 110,
+    "horas_base": "estimado",
+    "etiqueta": "9 Dic 2026",
+    "evento": "Intrusión en la Dirección General del Tesoro de Francia mediante una falla crítica de un software de Microsoft: varios servicios de Bercy quedan fuera de servicio",
+    "fecha": "2026-12-09",
+    "fuente": "https://www.daf-mag.fr/risques-1241/cyberattaque-la-direction-generale-du-tresor-a-son-tour-ciblee-au-ministere-de-leconomie-28630",
+    "id": "2026-12-09c",
+    "malicia": 85,
+    "origen": "Ataque",
+    "simultaneidad": 45,
+    "usuarios": 50000,
+    "usuarios_base": "estimado",
+    "costo_musd": 5,
+    "costo_base": "estimado",
+    "costo_fuente": "",
+    "estado": "confirmado",
+    "fuentes": [
+      {
+        "tipo": "primaria",
+        "medio": "Ministerio de Economía de Francia (comunicado) vía DAF Mag",
+        "url": "https://www.daf-mag.fr/risques-1241/cyberattaque-la-direction-generale-du-tresor-a-son-tour-ciblee-au-ministere-de-leconomie-28630"
+      },
+      {
+        "tipo": "otra",
+        "medio": "Selectra",
+        "url": "https://selectra.info/telecom/actualites/marche/cyberattaque-bercy-tresor-2026-faille-microsoft"
+      },
+      {
+        "tipo": "otra",
+        "medio": "Informatique-consult",
+        "url": "https://informatique-consult.fr/cyberattaque-economie-sante"
+      }
+    ],
+    "nota_fuentes": "Comunicado de Bercy del 11/12, citado por DAF Mag; el ministerio confirmó la intrusión y los servicios seguían fuera de línea el 14/12. Horas contadas hasta el 14/12; usuarios y costo estimados; hora de publicación no verificada.",
+    "evento_en": "Intrusion into the French Treasury Directorate through a critical Microsoft software flaw: several Bercy services taken offline",
+    "evento_pt": "Invasão à Direção-Geral do Tesouro da França por meio de uma falha crítica de software da Microsoft: vários serviços do Bercy foram tirados do ar",
+    "nota_fuentes_en": "Bercy statement of 11/12, cited by DAF Mag; the ministry confirmed the intrusion and services were still offline on 14/12. Hours counted up to 14/12; users and cost estimated; publication time not verified.",
+    "nota_fuentes_pt": "Comunicado do Bercy de 11/12, citado pela DAF Mag; o ministério confirmou a invasão e os serviços seguiam fora do ar em 14/12. Horas contadas até 14/12; usuários e custo estimados; hora da publicação não verificada."
+  },
+  {
+    "categoria": "Ciberataque",
+    "criticidad": 50,
+    "duracion": 0,
+    "horas": 0,
+    "horas_base": "estimado",
+    "etiqueta": "11 Dic 2026",
+    "evento": "Brecha en APEXX Global, pasarela de pagos de terceros: datos de unos 575.000 pasajeros de Ryanair y Jet2 expuestos; Ryanair suspende los pagos por esa vía",
+    "fecha": "2026-12-11",
+    "fuente": "https://wfbnews.com/half-a-million-passengers-data-potentially-breached-in-cyberattack-on-budget-airliners/",
+    "id": "2026-12-11",
+    "malicia": 92,
+    "origen": "Ataque",
+    "simultaneidad": 55,
+    "usuarios": 575000,
+    "usuarios_base": "reportado",
+    "costo_musd": 5,
+    "costo_base": "estimado",
+    "costo_fuente": "",
+    "estado": "confirmado",
+    "fuentes": [
+      {
+        "tipo": "primaria",
+        "medio": "Ryanair (comunicado citado por WFB News)",
+        "url": "https://wfbnews.com/half-a-million-passengers-data-potentially-breached-in-cyberattack-on-budget-airliners/"
+      },
+      {
+        "tipo": "otra",
+        "medio": "Travel Tomorrow",
+        "url": "https://traveltomorrow.com/ryanair-and-jet2-hit-by-data-breach-affecting-575000-passengers/"
+      }
+    ],
+    "nota_fuentes": "Ryanair anunció el 11/12 unos 500.000 afectados; Jet2 confirmó 75.000. Wizz Air dice que no se accedió a datos de pago. Hora de publicación no verificada; costo y horas estimados.",
+    "evento_en": "Breach at APEXX Global, a third-party payment provider: data of about 575,000 Ryanair and Jet2 passengers exposed; Ryanair suspends payments through the platform",
+    "evento_pt": "Vazamento na APEXX Global, provedora terceirizada de pagamentos: dados de cerca de 575.000 passageiros da Ryanair e da Jet2 expostos; a Ryanair suspendeu os pagamentos pela plataforma",
+    "nota_fuentes_en": "Ryanair announced on 11/12 about 500,000 affected; Jet2 confirmed 75,000. Wizz Air says no payment data was accessed. Publication time not verified; cost and hours estimated.",
+    "nota_fuentes_pt": "A Ryanair anunciou em 11/12 cerca de 500.000 afetados; a Jet2 confirmou 75.000. A Wizz Air diz que nenhum dado de pagamento foi acessado. Horário de publicação não verificado; custo e horas estimados."
+  },
+  {
+    "categoria": "Falla sistémica",
+    "criticidad": 65,
+    "duracion": 32,
+    "horas": 11,
+    "horas_base": "reportado",
+    "etiqueta": "13 Dic 2026",
+    "evento": "Falla en el servicio de almacenamiento de Azure en las regiones North Central US y West Central US por una actualización defectuosa; fallas generalizadas para algunos usuarios durante unas 11 horas",
+    "fecha": "2026-12-13",
+    "fuente": "https://assets.theregister.com/2026/12/13/20261",
+    "id": "2026-12-13",
+    "malicia": 10,
+    "origen": "Falla",
+    "simultaneidad": 70,
+    "usuarios": 5000000,
+    "usuarios_base": "estimado",
+    "costo_musd": 10,
+    "costo_base": "estimado",
+    "costo_fuente": "",
+    "estado": "confirmado",
+    "fuentes": [
+      {
+        "tipo": "otra",
+        "medio": "The Register",
+        "url": "https://assets.theregister.com/2026/12/13/20261"
+      },
+      {
+        "tipo": "primaria",
+        "medio": "Ministerio de Aviación Civil de la India, IndiGo y Microsoft, vía EFE (Infobae)",
+        "url": "https://www.infobae.com/america/agencias/2026/12/14/la-india-cancela-cientos-de-vuelos-por-una-caida-en-los-servicios-en-la-nube-de-microsoft/"
+      }
+    ],
+    "nota_fuentes": "Microsoft reconoció el impacto y confirmó el restablecimiento; IndiGo canceló al menos 297 vuelos el 14/12. Horas según la página de estado citada por The Register; usuarios y costo estimados.",
+    "evento_en": "Azure storage failure in the North Central US and West Central US regions, caused by a faulty update, led to widespread failures for some users for about 11 hours",
+    "evento_pt": "Falha no armazenamento do Azure nas regiões North Central US e West Central US, causada por uma atualização defeituosa, gerou falhas generalizadas para alguns usuários por cerca de 11 horas",
+    "nota_fuentes_en": "Microsoft acknowledged the impact and confirmed service was restored; IndiGo cancelled at least 297 flights on 14/12. Hours based on the status page cited by The Register; users and cost are estimates.",
+    "nota_fuentes_pt": "A Microsoft reconheceu o impacto e confirmou a restauração do serviço; a IndiGo cancelou pelo menos 297 voos em 14/12. Horas com base na página de status citada pelo The Register; usuários e custo são estimativas."
+  },
+  {
+    "categoria": "Ciberataque",
+    "criticidad": 60,
+    "duracion": 42,
+    "horas": 24,
+    "horas_base": "estimado",
+    "etiqueta": "14 Dic 2026",
+    "evento": "Ciberataque a Redsys, operador de pagos de bancos españoles: robo de datos de unas 500.000 tarjetas de crédito; no se identificaron operaciones fraudulentas",
+    "fecha": "2026-12-14",
+    "fuente": "https://elespanol.com/invertia/empresas/banca/20261214/ciberataque-redsys-sustrae-datos-tarjetas-credito-bancos-espanoles/1003744494568_0.html",
+    "id": "2026-12-14",
+    "malicia": 92,
+    "origen": "Ataque",
+    "simultaneidad": 50,
+    "usuarios": 500000,
+    "usuarios_base": "reportado",
+    "costo_musd": 2,
+    "costo_base": "estimado",
+    "costo_fuente": "",
+    "estado": "confirmado",
+    "fuentes": [
+      {
+        "tipo": "primaria",
+        "medio": "Redsys (comunicado) vía El Español",
+        "url": "https://elespanol.com/invertia/empresas/banca/20261214/ciberataque-redsys-sustrae-datos-tarjetas-credito-bancos-espanoles/1003744494568_0.html"
+      }
+    ],
+    "nota_fuentes": "Redsys informó del incidente al CNPIC, la AEPD y el Banco de España; la duración y el costo son estimados y no hay cifra de costo publicada.",
+    "evento_en": "Cyberattack on Redsys, Spanish bank payment operator: data of about 500,000 credit cards stolen; no fraudulent transactions identified",
+    "evento_pt": "Ciberataque à Redsys, operadora de pagamentos de bancos espanhóis: roubo de dados de cerca de 500.000 cartões de crédito; nenhuma operação fraudulenta identificada",
+    "nota_fuentes_en": "Redsys reported the incident to Spain's CNPIC, AEPD and Banco de España; duration and cost are estimates, with no published cost figure.",
+    "nota_fuentes_pt": "A Redsys comunicou o incidente ao CNPIC, à AEPD e ao Banco de España; duração e custo são estimativas, sem valor de custo publicado."
+  },
+  {
+    "categoria": "Falla sistémica",
+    "criticidad": 30,
+    "duracion": 20,
+    "horas": 3.5,
+    "horas_base": "estimado",
+    "etiqueta": "14 Dic 2026",
+    "evento": "Caída global de Facebook, Instagram y WhatsApp: mensajería, publicaciones y acceso a las apps fuera de servicio en varios países, entre ellos España y América Latina; Meta atribuye la falla a un problema técnico",
+    "fecha": "2026-12-14",
+    "fuente": "https://ambito.com/tecnologia/se-cayo-instagram-y-whatsapp-que-paso-el-apagon-mundial-meta-n6355556",
+    "id": "2026-12-14b",
+    "malicia": 10,
+    "origen": "Falla",
+    "simultaneidad": 80,
+    "usuarios": 50000000,
+    "usuarios_base": "estimado",
+    "costo_musd": 20,
+    "costo_base": "estimado",
+    "costo_fuente": "",
+    "estado": "confirmado",
+    "fuentes": [
+      {
+        "tipo": "primaria",
+        "medio": "Meta (declaración) vía Ámbito",
+        "url": "https://ambito.com/tecnologia/se-cayo-instagram-y-whatsapp-que-paso-el-apagon-mundial-meta-n6355556"
+      },
+      {
+        "tipo": "otra",
+        "medio": "Luz Noticias (con datos de Downdetector y EFE)",
+        "url": "https://www.luznoticias.mx/2026-12-14/tecnologia/que-fue-lo-que-provoco-la-caida-de-meta-y-fallas-en-whatsapp-instagram-y-facebook/319237"
+      },
+      {
+        "tipo": "primaria",
+        "medio": "Meta (declaración) vía Diario de Morelos",
+        "url": "https://www.diariodemorelos.com/noticias/meta-descarta-ataque-informatico-caida-global-facebook-whatsapp-instagram"
+      }
+    ],
+    "nota_fuentes": "Meta atribuye la falla a un problema técnico interno y descarta un ataque; la prensa sitúa la interrupción en unas 3,5 h, desde la noche del 13/12. Usuarios estimados por el alcance global.",
+    "evento_en": "Global outage of Facebook, Instagram and WhatsApp: messaging, posting and app access down in several countries, including Spain and Latin America; Meta attributes the failure to a technical problem",
+    "evento_pt": "Queda global do Facebook, Instagram e WhatsApp: mensagens, publicações e acesso aos apps fora do ar em vários países, incluindo Espanha e América Latina; a Meta atribui a falha a um problema técnico",
+    "nota_fuentes_en": "Meta attributes the failure to an internal technical problem and rules out an attack; the press puts the outage at about 3.5 h, starting on the night of 13/12. Users estimated from the global reach.",
+    "nota_fuentes_pt": "A Meta atribui a falha a um problema técnico interno e descarta um ataque; a imprensa situa a interrupção em cerca de 3,5 h, a partir da noite de 13/12. Usuários estimados pelo alcance global."
+  },
+  {
+    "categoria": "Ciberataque",
+    "criticidad": 60,
+    "duracion": 56,
+    "horas": 72,
+    "horas_base": "estimado",
+    "etiqueta": "14 Dic 2026",
+    "evento": "Ransomware en Program Consultores, proveedor del sistema de gestión municipal PGM, deja fuera de servicio el cobro de tasas y trámites en municipios de al menos cinco provincias argentinas",
+    "fecha": "2026-12-14",
+    "fuente": "https://ciberlatam.com/noticias/program-consultores-sufrio-ransomware",
+    "id": "2026-12-14c",
+    "malicia": 92,
+    "origen": "Ataque",
+    "simultaneidad": 60,
+    "usuarios": 500000,
+    "usuarios_base": "estimado",
+    "costo_musd": 2,
+    "costo_base": "estimado",
+    "costo_fuente": "",
+    "estado": "provisional",
+    "fuentes": [
+      {
+        "tipo": "otra",
+        "medio": "CiberLATAM",
+        "url": "https://ciberlatam.com/noticias/program-consultores-sufrio-ransomware"
+      }
+    ],
+    "nota_fuentes": "Fecha aproximada según la nota (hace dos días); fuentes regionales sin comunicado de la empresa; usuarios, horas y costo estimados.",
+    "evento_en": "Ransomware at Program Consultores, provider of the PGM municipal management system, takes offline tax collection and administrative procedures in municipalities across at least five Argentine provinces",
+    "evento_pt": "Ransomware na Program Consultores, fornecedora do sistema municipal PGM, deixa fora do ar a cobrança de taxas e os trâmites em municípios de pelo menos cinco províncias argentinas",
+    "nota_fuentes_en": "Approximate date based on the article (two days old); regional sources without a company statement; users, hours and cost estimated.",
+    "nota_fuentes_pt": "Data aproximada com base na reportagem (de dois dias); fontes regionais sem comunicado da empresa; usuários, horas e custo estimados."
+  },
+  {
+    "categoria": "Falla sistémica",
+    "criticidad": 64,
+    "duracion": 21,
+    "horas": 4,
+    "horas_base": "estimado",
+    "etiqueta": "15 Dic 2026",
+    "evento": "Caída de internet fijo y móvil de Tigo-Movistar en varias regiones de Colombia, con impacto nacional, por una falla en su infraestructura",
+    "fecha": "2026-12-15",
+    "fuente": "https://www.eluniversal.com.co/colombia/2026/12/15/se-restablecio-el-servicio-tigo-se-refirio-a-la-caida-del-internet-en-colombia/",
+    "id": "2026-12-15",
+    "malicia": 10,
+    "origen": "Falla",
+    "simultaneidad": 65,
+    "usuarios": 3000000,
+    "usuarios_base": "estimado",
+    "costo_musd": 5,
+    "costo_base": "estimado",
+    "costo_fuente": "",
+    "estado": "confirmado",
+    "fuentes": [
+      {
+        "tipo": "primaria",
+        "medio": "Tigo Colombia (comunicado) vía El Universal",
+        "url": "https://www.eluniversal.com.co/colombia/2026/12/15/se-restablecio-el-servicio-tigo-se-refirio-a-la-caida-del-internet-en-colombia/"
+      },
+      {
+        "tipo": "otra",
+        "medio": "El Espectador",
+        "url": "https://www.elespectador.com/tecnologia/gadgets-y-apps/tigo-y-su-caida-en-colombia-tres-claves-para-entender-el-porque-de-la-falla-en-el-servicio/"
+      }
+    ],
+    "nota_fuentes": "Tigo informó la falla y la restauración total, sin hora de cierre publicada; el inicio de alertas fue hacia las 14:38. Horas, usuarios y costo estimados; la CRC pidió explicaciones.",
+    "evento_en": "Tigo-Movistar outage in Colombia: fixed and mobile internet down in several regions with national impact, after a failure in its infrastructure",
+    "evento_pt": "Queda do internet fixo e móvel da Tigo-Movistar na Colômbia, com impacto nacional e serviços interrompidos em várias regiões, após falha na infraestrutura",
+    "nota_fuentes_en": "Tigo reported the fault and full restoration without publishing an end time; the first alerts were around 14:38. Hours, users and cost are estimates; the CRC asked the operator for explanations.",
+    "nota_fuentes_pt": "A Tigo informou a falha e a restauração total, sem divulgar horário de encerramento; os primeiros alertas surgiram por volta das 14h38. Horas, usuários e custo são estimativas; a CRC pediu explicações à operadora."
+  },
+  {
+    "categoria": "Ciberataque",
+    "criticidad": 78,
+    "duracion": 42,
+    "horas": 24,
+    "horas_base": "estimado",
+    "etiqueta": "15 Dic 2026",
+    "evento": "Ciberataque a Nuek, empresa de pagos de Minsait (Indra): corte preventivo de su plataforma de pagos y caída del servicio a varios clientes bancarios de España y Latinoamérica",
+    "fecha": "2026-12-15",
+    "fuente": "https://www.xataka.com/seguridad/indra-ha-tenido-que-desconectar-su-plataforma-pagos-ciberataque-ha-puesto-jaque-a-nuek",
+    "id": "2026-12-15b",
+    "malicia": 85,
+    "origen": "Ataque",
+    "simultaneidad": 70,
+    "usuarios": 1000000,
+    "usuarios_base": "estimado",
+    "costo_musd": 5,
+    "costo_base": "estimado",
+    "costo_fuente": "",
+    "estado": "confirmado",
+    "fuentes": [
+      {
+        "tipo": "primaria",
+        "medio": "Nuek (declaración) vía Xataka (EFE)",
+        "url": "https://www.xataka.com/seguridad/indra-ha-tenido-que-desconectar-su-plataforma-pagos-ciberataque-ha-puesto-jaque-a-nuek"
+      },
+      {
+        "tipo": "capa1",
+        "medio": "Reuters vía MarketScreener",
+        "url": "https://es.marketscreener.com/noticias/la-espa-ola-redsys-dice-que-un-ciberataque-afect-a-500-000-tarjetas-bancarias-ce7850ded089fe24"
+      }
+    ],
+    "nota_fuentes": "Hora de inicio y duración no publicadas; la empresa dice no haber hallado robo de datos, aunque la investigación sigue abierta. Usuarios y costo estimados por la base de clientes.",
+    "evento_en": "Cyberattack on Nuek, Minsait (Indra) payments unit: preventive shutdown of its payment platform and service outage for several banking clients in Spain and Latin America",
+    "evento_pt": "Ciberataque à Nuek, unidade de pagamentos da Minsait (Indra): desligamento preventivo de sua plataforma de pagamentos e queda do serviço para vários clientes bancários da Espanha e da América Latina",
+    "nota_fuentes_en": "Start time and duration not published; the company says it found no data theft, though the investigation is ongoing. Users and cost estimated from the client base.",
+    "nota_fuentes_pt": "Horário de início e duração não divulgados; a empresa afirma não ter encontrado roubo de dados, embora a investigação continue. Usuários e custo estimados pela base de clientes."
+  },
+  {
+    "categoria": "Ciberataque",
+    "criticidad": 45,
+    "duracion": 56,
+    "horas": 72,
+    "horas_base": "estimado",
+    "etiqueta": "16 Dic 2026",
+    "evento": "Robo de datos de clientes de varias marcas de comercio electrónico tras un acceso no autorizado a Yotpo, con firmas de varios países que avisan a sus consumidores; un comercio estadounidense deja fuera de servicio su sitio de autopublicación",
+    "fecha": "2026-12-16",
+    "fuente": "https://www.infobae.com/tecno/2026/12/16/un-ciberataque-a-una-plataforma-de-e-commerce-expuso-datos-de-clientes-de-varios-comercios/",
+    "id": "2026-12-16",
+    "malicia": 92,
+    "origen": "Ataque",
+    "simultaneidad": 85,
+    "usuarios": 5000000,
+    "usuarios_base": "estimado",
+    "costo_musd": 10,
+    "costo_base": "estimado",
+    "costo_fuente": "",
+    "estado": "provisional",
+    "fuentes": [
+      {
+        "tipo": "otra",
+        "medio": "Infobae",
+        "url": "https://www.infobae.com/tecno/2026/12/16/un-ciberataque-a-una-plataforma-de-e-commerce-expuso-datos-de-clientes-de-varios-comercios/"
+      }
+    ],
+    "nota_fuentes": "Yotpo informó que no se afectaron datos de pago; no hay cifra consolidada de afectados, así que usuarios, horas y costo son estimados. Falta comunicado de Yotpo.",
+    "evento_en": "Unauthorized access to Yotpo exposes customer data of several e-commerce brands in multiple countries; a US bookstore takes its self-publishing site offline",
+    "evento_pt": "Acesso não autorizado à Yotpo expõe dados de clientes de várias marcas de e-commerce em diferentes países; uma livraria dos EUA tira do ar seu site de autopublicação",
+    "nota_fuentes_en": "Yotpo reported that payment data was not affected; there is no consolidated count of affected people, so users, hours and cost are estimated. Yotpo statement pending.",
+    "nota_fuentes_pt": "A Yotpo informou que dados de pagamento não foram afetados; não há contagem consolidada de afetados, então usuários, horas e custo são estimados. Falta comunicado da Yotpo."
   }
 ]

@@ -18,7 +18,7 @@
   });
   // eventos.json vive junto a este script, así funciona también desde la portada del sitio
   const me = document.currentScript;
-  const BASE = me && me.src ? me.src.replace(/[^/]*$/, '') : '';
+  const BASE = window.TJ_BASE = me && me.src ? me.src.replace(/[^/]*$/, '') : '';
   const iniciar = async () => {
     try { DATA.eventos = await (await fetch(BASE + 'eventos.json', { cache: 'no-store' })).json(); }
     catch (e) { console.error('No se pudo cargar eventos.json', e); DATA.eventos = []; }
@@ -31,6 +31,60 @@
   if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', iniciar);
   else setTimeout(iniciar, 0);
 })();
+
+/* ---------- Idioma: lo indica <html lang> de cada página (es, en o pt) ---------- */
+const IDIOMA = (document.documentElement.lang || 'es').slice(0, 2);
+const LOCALE = { en: 'en-US', pt: 'pt-BR' }[IDIOMA] || 'es-AR';
+const TXT = {
+  en: {
+    'Ataque': 'Attack', 'Falla': 'Failure', 'Sin datos': 'No data', 'Último valor: ': 'Latest value: ',
+    'Último incidente: ': 'Latest incident: ', ' incidentes sumados': ' incidents combined', ' M de usuarios': ' M users',
+    'Muy bajo': 'Very low', 'Bajo': 'Low', 'Moderado': 'Moderate', 'Alto': 'High', 'Muy alto': 'Very high',
+    ' del promedio': ' of the average', 'el promedio': 'the average', ' sobre el promedio': ' above the average',
+    'menos de ': 'less than ', 'más de ': 'more than ', ' a ': ' to ',
+    'CyberShock Index: se calcula en base a:': 'CyberShock Index is calculated from:',
+    'Criticidad': 'Criticality', 'servicios esenciales afectados': 'essential services affected',
+    'Simultaneidad': 'Simultaneity', 'sistemas caídos juntos': 'systems down at the same time',
+    'Duración': 'Duration', 'horas de afectación': 'hours of disruption', 'Malicia': 'Malice', 'intención de daño': 'intent to cause harm',
+    'Usuarios': 'Users', 'cantidad de afectados': 'number of people affected', 'Costo': 'Cost', 'pérdidas económicas estimadas': 'estimated economic losses',
+    'Millones de usuarios afectados': 'Millions of users affected',
+    'Índice de costo en veces respecto al promedio, que es de: ': 'Cost index in multiples of the average, which is: ', ' U$S/día': ' US$/day',
+    'Incidentes': 'Incidents', 'Solo contorno: cifra estimada': 'Outline only: estimated figure', 'Densidad': 'Density',
+    'Rueda del mouse: zoom en el tiempo · arrastrar: desplazar · doble clic: volver a ver todo': 'Mouse wheel: zoom in time · drag: pan · double-click: show everything',
+    'Índice': 'Index', 'índice por día': 'index per day', 'Densidad de incidentes': 'Incident density',
+    'Millones de usuarios (escala log)': 'Millions of users (log scale)', 'M usuarios por día': 'M users per day',
+    'U$M (escala log)': 'US$M (log scale)', 'U$M por día': 'US$M per day', ' U$M': ' US$M', ' U$S': ' US$',
+    'ULTIMA!ACTUALIZACION!!': 'LAST!UPDATE!!'
+  },
+  pt: {
+    'Ataque': 'Ataque', 'Falla': 'Falha', 'Sin datos': 'Sem dados', 'Último valor: ': 'Último valor: ',
+    'Último incidente: ': 'Último incidente: ', ' incidentes sumados': ' incidentes somados', ' M de usuarios': ' M de usuários',
+    'Muy bajo': 'Muito baixo', 'Bajo': 'Baixo', 'Moderado': 'Moderado', 'Alto': 'Alto', 'Muy alto': 'Muito alto',
+    ' del promedio': ' da média', 'el promedio': 'a média', ' sobre el promedio': ' acima da média',
+    'menos de ': 'menos de ', 'más de ': 'mais de ', ' a ': ' a ',
+    'CyberShock Index: se calcula en base a:': 'O CyberShock Index é calculado com base em:',
+    'Criticidad': 'Criticidade', 'servicios esenciales afectados': 'serviços essenciais afetados',
+    'Simultaneidad': 'Simultaneidade', 'sistemas caídos juntos': 'sistemas fora do ar ao mesmo tempo',
+    'Duración': 'Duração', 'horas de afectación': 'horas de afetação', 'Malicia': 'Malícia', 'intención de daño': 'intenção de causar dano',
+    'Usuarios': 'Usuários', 'cantidad de afectados': 'quantidade de afetados', 'Costo': 'Custo', 'pérdidas económicas estimadas': 'perdas econômicas estimadas',
+    'Millones de usuarios afectados': 'Milhões de usuários afetados',
+    'Índice de costo en veces respecto al promedio, que es de: ': 'Índice de custo em vezes em relação à média, que é de: ', ' U$S/día': ' US$/dia',
+    'Incidentes': 'Incidentes', 'Solo contorno: cifra estimada': 'Só contorno: valor estimado', 'Densidad': 'Densidade',
+    'Rueda del mouse: zoom en el tiempo · arrastrar: desplazar · doble clic: volver a ver todo': 'Roda do mouse: zoom no tempo · arrastar: deslocar · clique duplo: ver tudo de novo',
+    'Índice': 'Índice', 'índice por día': 'índice por dia', 'Densidad de incidentes': 'Densidade de incidentes',
+    'Millones de usuarios (escala log)': 'Milhões de usuários (escala log)', 'M usuarios por día': 'M usuários por dia',
+    'U$M (escala log)': 'US$M (escala log)', 'U$M por día': 'US$M por dia', ' U$M': ' US$M', ' U$S': ' US$',
+    'ULTIMA!ACTUALIZACION!!': 'ULTIMA!ATUALIZACAO!!'
+  }
+}[IDIOMA] || {};
+const tx = (s) => TXT[s] || s;
+// Cifras escritas a mano con formato castellano (coma decimal, punto de miles): en inglés se invierten
+const nloc = (s) => IDIOMA === 'en' ? s.replace(/[.,]/g, (c) => c === '.' ? ',' : '.') : s;
+// Meses de las etiquetas del JSON ("03 Ene 2021") en el idioma de la página
+const MESES_ES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+const MESES_ETQ = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  pt: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'] }[IDIOMA];
+const etiquetaLoc = (s) => !MESES_ETQ || !s ? s : s.replace(/\b(Ene|Feb|Mar|Abr|May|Jun|Jul|Ago|Sep|Oct|Nov|Dic)\b/, (m) => MESES_ETQ[MESES_ES.indexOf(m)]);
 
 /* ---------- Cálculos ---------- */
 dash.calc('temperaturas', {
@@ -46,7 +100,7 @@ dash.calc('temperaturas', {
     // Costo a puntaje 0-100 en escala logarítmica: 1 M U$S = 0, 100 M U$S = 50, 10.000 M U$S o más = 100
     const k = TJ.puntajeCosto(e.costo_musd);
     return {
-      id: e.id, fecha: e.fecha, etiqueta: e.etiqueta, evento: e.evento, origen: e.origen || 'Ataque',
+      id: e.id, fecha: e.fecha, etiqueta: etiquetaLoc(e.etiqueta), evento: e['evento_' + IDIOMA] || e.evento, origen: e.origen || 'Ataque',
       criticidad: c, simultaneidad: s, duracion: d, horas: e.horas, horas_base: e.horas_base, malicia: m,
       usuarios: n, usuarios_base: e.usuarios_base, puntaje_usuarios: u, puntaje_costo: k,
       temperatura: TJ.indice(c, s, d, m, u, k),
@@ -147,14 +201,16 @@ const TJ = window.TJ = {
     { min: 80, max: 100.01, nombre: 'Máximo', color: '#C8423B' }
   ],
   nivel(t) { return this.niveles.find((n) => t >= n.min && t < n.max) || this.niveles[4]; },
-  fmt: (v) => v.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
-  num: (v) => v.toLocaleString('es-AR', { maximumFractionDigits: v < 0.01 ? 3 : v < 1 ? 2 : v < 10 ? 1 : 0 }),
+  fmt: (v) => v.toLocaleString(LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+  num: (v) => v.toLocaleString(LOCALE, { maximumFractionDigits: v < 0.01 ? 3 : v < 1 ? 2 : v < 10 ? 1 : 0 }),
   costo(v) {
     if (v == null) return '—';
-    return v >= 1000 ? 'US$ ' + (v / 1000).toLocaleString('es-AR', { maximumFractionDigits: 1 }) + ' mil M' : 'US$ ' + v.toLocaleString('es-AR', { maximumFractionDigits: v < 10 ? 1 : 0 }) + ' M';
+    return v >= 1000 ? 'US$ ' + (v / 1000).toLocaleString(LOCALE, { maximumFractionDigits: 1 }) + ' mil M' : 'US$ ' + v.toLocaleString(LOCALE, { maximumFractionDigits: v < 10 ? 1 : 0 }) + ' M';
   },
   parse: d3.utcParse('%Y-%m-%d'),
-  meses: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+  meses: { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    pt: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'] }[IDIOMA] ||
+    ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
   // Índice acumulado en un instante: combina los incidentes de los últimos 12 días, cada uno pesado
   // por una campana de Gauss (σ = 3 días). Criticidad, simultaneidad, duración y malicia se combinan
   // como 100·(1 − Π(1 − peso·valor/100)); usuarios y costo se suman con el mismo peso.
@@ -179,9 +235,9 @@ const TJ = window.TJ = {
   indiceEn(vg, now) { if (!vg) return null; const dd = Math.max(0, (now - vg.t) / 864e5); return vg.original * Math.exp(-(dd * dd) / (2 * this.SIGMA * this.SIGMA)); }
 };
 
-// Nombres de los niveles en las portadas en inglés y portugués (el resto del índice está en castellano)
+// Nombres de los niveles en inglés y portugués
 (() => {
-  const lang = (document.documentElement.lang || '').slice(0, 2);
+  const lang = IDIOMA;
   const nombres = {
     en: ['Normal', 'Watch', 'Elevated', 'Severe', 'Maximum'],
     pt: ['Normal', 'Vigilância', 'Elevado', 'Grave', 'Máximo']
@@ -333,8 +389,13 @@ TJ.medidor = (el, o) => {
 };
 
 const gauss = (vg, base, now) => { if (!vg) return null; const dd = Math.max(0, (now - vg.t) / 864e5); return base * Math.exp(-(dd * dd) / (2 * TJ.SIGMA * TJ.SIGMA)); };
-const haceDias = (w) => { const d = Math.floor((Date.now() - w.t) / 864e5); return d <= 0 ? 'hoy' : d === 1 ? 'hace 1 día' : 'hace ' + d + ' días'; };
-const lineaMarca = (w) => TJ.linea('Último incidente: ' + w.etiqueta + (w.eventos > 1 ? ' (' + w.eventos + ' incidentes sumados): ' : ', ') + w.evento);
+const haceDias = (w) => {
+  const d = Math.floor((Date.now() - w.t) / 864e5);
+  if (IDIOMA === 'en') return d <= 0 ? 'today' : d === 1 ? '1 day ago' : d + ' days ago';
+  if (IDIOMA === 'pt') return d <= 0 ? 'hoje' : d === 1 ? 'há 1 dia' : 'há ' + d + ' dias';
+  return d <= 0 ? 'hoy' : d === 1 ? 'hace 1 día' : 'hace ' + d + ' días';
+};
+const lineaMarca = (w) => TJ.linea(tx('Último incidente: ') + w.etiqueta + (w.eventos > 1 ? ' (' + w.eventos + tx(' incidentes sumados') + '): ' : ', ') + w.evento);
 const colores = TJ.niveles.map((nv) => nv.color);
 // Escala logarítmica del medidor
 const escalaLog = (lo, hi, etiqueta) => {
@@ -365,20 +426,20 @@ dash.draw('termo', (el) => {
     rango: (i) => { const nv = TJ.niveles[i]; return nv.max > 100 ? '≥ ' + nv.min : nv.min === 0 ? '< ' + nv.max : nv.min + '–' + nv.max; },
     valor: (now) => TJ.acumulado(temps, now), original: vg ? vg.original : null,
     fmt: TJ.fmt, big: document.getElementById('valor-indice'),
-    tip: () => vg ? [lineaMarca(vg), TJ.linea('Último valor: ' + TJ.fmt(vg.original) + ' · ' + haceDias(vg), 'm')] : [TJ.linea('Sin datos')]
+    tip: () => vg ? [lineaMarca(vg), TJ.linea(tx('Último valor: ') + TJ.fmt(vg.original) + ' · ' + haceDias(vg), 'm')] : [TJ.linea(tx('Sin datos'))]
   });
 });
 
 // Usuarios afectados (izquierda), en millones, escala log de 1.000 personas a 1.000 millones
 dash.draw('termo_usuarios', (el) => {
   const vg = dash.data('vigente').data;
-  const fmtM = (v) => v < 0.01 ? '<0,01' : TJ.num(v);
+  const fmtM = (v) => v < 0.01 ? nloc('<0,01') : TJ.num(v);
   TJ.medidor(el, {
     id: 'mu', ...escalaLog(0.01, 1000, (v) => TJ.num(v)), tickSize: 11, placaSize: 13,
     valor: (now) => gauss(vg, vg ? vg.usuariosM : 0, now), original: vg ? vg.usuariosM : null,
     fmt: fmtM, big: document.getElementById('valor-usuarios'),
     tip: () => vg ? [lineaMarca(vg),
-      TJ.linea('Último valor: ' + fmtM(vg.usuariosM) + ' M de usuarios · ' + haceDias(vg), 'm')] : [TJ.linea('Sin datos')]
+      TJ.linea(tx('Último valor: ') + fmtM(vg.usuariosM) + tx(' M de usuarios') + ' · ' + haceDias(vg), 'm')] : [TJ.linea(tx('Sin datos'))]
   });
 });
 
@@ -400,29 +461,29 @@ dash.draw('termo_costo', (el) => {
   const cr = TJ.costoRel(t.data);
   const LO = -7, HI = 2;
   const frac = (v) => v == null ? 0 : v < 0 ? 0.5 * (Math.max(v, LO) - LO) / -LO : 0.5 + 0.5 * Math.min(v, HI) / HI;
-  const CT = [-7, -5, -3, -1, 1, 2], noms = ['Muy bajo', 'Bajo', 'Moderado', 'Alto', 'Muy alto'];
+  const CT = [-7, -5, -3, -1, 1, 2], noms = ['Muy bajo', 'Bajo', 'Moderado', 'Alto', 'Muy alto'].map(tx);
   const tramos = noms.map((nom, i) => ({ a: frac(CT[i]), b: frac(CT[i + 1]), color: TJ.niveles[i].color, nombre: nom }));
-  const delProm = { '-7': '0,00001 %', '-5': '0,001 %', '-3': '0,1 %', '-1': '10 %' };
+  const delProm = { '-7': nloc('0,00001 %'), '-5': nloc('0,001 %'), '-3': nloc('0,1 %'), '-1': '10 %' };
   const sobre = (v) => '+' + TJ.num(Math.round((Math.pow(10, v) - 1) * 100)) + ' %';
   const rango = (i) => {
-    const lab = (v) => v < 0 ? delProm[v] + ' del promedio' : (v === 0 ? 'el promedio' : sobre(v) + ' sobre el promedio');
-    return i === 0 ? 'menos de ' + lab(-5) : i === 4 ? 'más de ' + lab(1) : lab(CT[i]) + ' a ' + lab(CT[i + 1]);
+    const lab = (v) => v < 0 ? delProm[v] + tx(' del promedio') : (v === 0 ? tx('el promedio') : sobre(v) + tx(' sobre el promedio'));
+    return i === 0 ? tx('menos de ') + lab(-5) : i === 4 ? tx('más de ') + lab(1) : lab(CT[i]) + tx(' a ') + lab(CT[i + 1]);
   };
   const ticks = [-7, -5, -3, -1].map((v) => ({ f: frac(v), txt: delProm[v] }))
-    .concat([{ f: 0.5, txt: '0 %' }, { f: frac(1), txt: '+900 %' }, { f: frac(2), txt: '+9.900 %' }]);
-  const intermedios = [[Math.log10(2), '+100 %'], [Math.log10(5), '+400 %'], [1 + Math.log10(2), '+1.900 %'], [1 + Math.log10(5), '+4.900 %']]
+    .concat([{ f: 0.5, txt: '0 %' }, { f: frac(1), txt: '+900 %' }, { f: frac(2), txt: nloc('+9.900 %') }]);
+  const intermedios = [[Math.log10(2), '+100 %'], [Math.log10(5), '+400 %'], [1 + Math.log10(2), nloc('+1.900 %')], [1 + Math.log10(5), nloc('+4.900 %')]]
     .map(([v, txt]) => ({ f: frac(v), txt, chico: true }));
   const menores = [-6, -4, -2].map(frac);
   const veces = (v) => {
     const r = Math.pow(10, v), x = r >= 1 ? r : 1 / r;
-    return (r >= 1 ? '+' : '−') + (x < 10 ? x.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : TJ.num(Math.round(x)));
+    return (r >= 1 ? '+' : '−') + (x < 10 ? x.toLocaleString(LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : TJ.num(Math.round(x)));
   };
   TJ.medidor(el, {
     id: 'mc', frac, ticks: ticks.concat(intermedios), menores, tramos, rango, tickSize: 13, placaSize: 13, pad: 52, padTop: 12, anclaLateral: true, minimo: LO, cero: 0.5,
     valor: (now) => cr ? cr.en(now).log : null, original: cr && vg && vg.costo > 0 ? Math.log10(vg.costo / cr.prom) : null,
     fmt: veces, big: document.getElementById('valor-costo'),
     tip: () => vg ? [lineaMarca(vg),
-      TJ.linea('Último valor: ' + TJ.num(Math.round(vg.costo * 1e6)) + ' U$S · ' + haceDias(vg), 'm')] : [TJ.linea('Sin datos')]
+      TJ.linea(tx('Último valor: ') + TJ.num(Math.round(vg.costo * 1e6)) + tx(' U$S') + ' · ' + haceDias(vg), 'm')] : [TJ.linea(tx('Sin datos'))]
   });
 });
 
@@ -447,18 +508,18 @@ dash.draw('nivel2', (el) => {
 document.addEventListener('DOMContentLoaded', () => {
   const bi = document.getElementById('valor-indice');
   if (bi) TJ.hover(bi, () => [
-    TJ.linea('CyberShock Index: se calcula en base a:'),
+    TJ.linea(tx('CyberShock Index: se calcula en base a:')),
     ...[['Criticidad', 'servicios esenciales afectados'], ['Simultaneidad', 'sistemas caídos juntos'],
       ['Duración', 'horas de afectación'], ['Malicia', 'intención de daño'], ['Usuarios', 'cantidad de afectados'], ['Costo', 'pérdidas económicas estimadas']]
-      .map(([a, b]) => TJ.linea('• ' + a + ': ' + b, 'm'))
+      .map(([a, b]) => TJ.linea('• ' + tx(a) + ': ' + tx(b), 'm'))
   ]);
   const bu = document.getElementById('valor-usuarios');
-  if (bu) TJ.hover(bu, () => [TJ.linea('Millones de usuarios afectados')]);
+  if (bu) TJ.hover(bu, () => [TJ.linea(tx('Millones de usuarios afectados'))]);
   const bc = document.getElementById('valor-costo');
   if (bc) TJ.hover(bc, () => {
     const t = dash.data('temperaturas');
     const cr = t.status === 'ok' ? TJ.costoRel(t.data) : null;
-    return [TJ.linea('Índice de costo en veces respecto al promedio, que es de: ' + (cr ? TJ.num(Math.round(cr.prom * 1e6)) : '—') + ' U$S/día')];
+    return [TJ.linea(tx('Índice de costo en veces respecto al promedio, que es de: ') + (cr ? TJ.num(Math.round(cr.prom * 1e6)) : '—') + tx(' U$S/día'))];
   });
 });
 
@@ -549,8 +610,8 @@ TJ.historico = (el, o) => {
   const aro = p1.svg.append('circle').attr('r', 8).attr('fill', 'none').attr('stroke', 'var(--fg)').attr('stroke-width', 1.5).style('display', 'none').style('pointer-events', 'none');
 
   const cap1 = document.createElement('div'); cap1.className = 'tj-cap';
-  cap1.append(TJ.linea('Incidentes', '', 'b'), TJ.linea('Ataque', 'lg-ataque', 'span'), TJ.linea('Falla', 'lg-falla', 'span'));
-  if (o.est) cap1.append(TJ.linea('Solo contorno: cifra estimada', 'lg-est', 'span'));
+  cap1.append(TJ.linea(tx('Incidentes'), '', 'b'), TJ.linea(tx('Ataque'), 'lg-ataque', 'span'), TJ.linea(tx('Falla'), 'lg-falla', 'span'));
+  if (o.est) cap1.append(TJ.linea(tx('Solo contorno: cifra estimada'), 'lg-est', 'span'));
   el.append(cap1);
 
   /* Panel 2: densidad */
@@ -568,11 +629,11 @@ TJ.historico = (el, o) => {
 
   const cap2 = document.createElement('div'); cap2.className = 'tj-cap';
   if (o.densTitulo) cap2.append(TJ.linea(o.densTitulo, '', 'b'));
-  else cap2.append(TJ.linea('Densidad', '', 'b'), TJ.linea(o.densUnidad, '', 'em'));
+  else cap2.append(TJ.linea(tx('Densidad'), '', 'b'), TJ.linea(o.densUnidad, '', 'em'));
   el.append(cap2);
   if (!o.densTitulo && !o.sinAyuda) {
     const ayuda = document.createElement('p'); ayuda.className = 'tj-ayuda';
-    ayuda.textContent = 'Rueda del mouse: zoom en el tiempo · arrastrar: desplazar · doble clic: volver a ver todo';
+    ayuda.textContent = tx('Rueda del mouse: zoom en el tiempo · arrastrar: desplazar · doble clic: volver a ver todo');
     el.append(ayuda);
   }
 
@@ -626,36 +687,36 @@ TJ.historico = (el, o) => {
     const r = dens[bis(dens, x.invert(px))];
     marca.style('display', null).attr('x1', x(r.d)).attr('x2', x(r.d));
     const [a, mm, dia] = r.fecha.split('-');
-    TJ.tip.show([TJ.linea('Densidad: ' + TJ.num(r.v) + ' ' + o.densUnidad, '', 'b'), TJ.linea(`${+dia} ${TJ.meses[+mm - 1]} ${a}`, 'm')], ev.clientX, ev.clientY);
+    TJ.tip.show([TJ.linea(tx('Densidad') + ': ' + TJ.num(r.v) + ' ' + o.densUnidad, '', 'b'), TJ.linea(`${+dia} ${TJ.meses[+mm - 1]} ${a}`, 'm')], ev.clientX, ev.clientY);
   }).on('pointerleave.tip', () => { TJ.tip.hide(); marca.style('display', 'none'); });
 };
 
 const tipIncidente = (r, cab) => [
   TJ.linea(cab, '', 'b'),
-  TJ.linea(r.etiqueta + ' · ' + r.origen, 'm'),
+  TJ.linea(r.etiqueta + ' · ' + tx(r.origen), 'm'),
   TJ.linea(r.evento),
-  TJ.linea('Índice: ' + TJ.fmt(r.temperatura) + ' · ' + TJ.nivel(r.temperatura).nombre, 'm'),
-  TJ.linea('Usuarios: ' + (r.usuarios < 1e6 ? '<1' : TJ.num(r.usuarios / 1e6)) + ' M' + (r.usuarios_base === 'estimado' ? ' (est.)' : ''), 'm'),
-  TJ.linea('Costo: ' + TJ.num(r.costo) + ' U$M' + (r.costo_base === 'reportado' ? '' : ' (est.)'), 'm')
+  TJ.linea(tx('Índice') + ': ' + TJ.fmt(r.temperatura) + ' · ' + TJ.nivel(r.temperatura).nombre, 'm'),
+  TJ.linea(tx('Usuarios') + ': ' + (r.usuarios < 1e6 ? '<1' : TJ.num(r.usuarios / 1e6)) + ' M' + (r.usuarios_base === 'estimado' ? ' (est.)' : ''), 'm'),
+  TJ.linea(tx('Costo') + ': ' + TJ.num(r.costo) + tx(' U$M') + (r.costo_base === 'reportado' ? '' : ' (est.)'), 'm')
 ];
 
 dash.draw('hist_indice', (el) => TJ.historico(el, {
   id: 'hi', campo: 'indice', valor: (r) => r.temperatura, fmtValor: TJ.fmt,
-  densUnidad: 'índice por día', densTitulo: 'Densidad de incidentes',
+  densUnidad: tx('índice por día'), densTitulo: tx('Densidad de incidentes'),
   destacados: (rows) => { const w = dash.data('ventana').data; const r = w && w.length && rows.find((q) => q.id === w[0].id); return r ? [{ ...r, anillo: true }] : []; },
   tip: (r) => tipIncidente(r, TJ.fmt(r.temperatura) + ' · ' + TJ.nivel(r.temperatura).nombre)
 }));
 dash.draw('hist_usuarios', (el) => TJ.historico(el, {
   id: 'hu', campo: 'usuarios', log: true, valor: (r) => r.usuarios / 1e6, fmtValor: TJ.num, est: (r) => r.usuarios_base === 'estimado',
-  ejeY: 'Millones de usuarios (escala log)', densUnidad: 'M usuarios por día', sinAyuda: true,
+  ejeY: tx('Millones de usuarios (escala log)'), densUnidad: tx('M usuarios por día'), sinAyuda: true,
   destacados: () => [],
-  tip: (r) => tipIncidente(r, (r.usuarios < 1e6 ? '<1' : TJ.num(r.usuarios / 1e6)) + ' M de usuarios' + (r.usuarios_base === 'estimado' ? ' (est.)' : ''))
+  tip: (r) => tipIncidente(r, (r.usuarios < 1e6 ? '<1' : TJ.num(r.usuarios / 1e6)) + tx(' M de usuarios') + (r.usuarios_base === 'estimado' ? ' (est.)' : ''))
 }));
 dash.draw('hist_costo', (el) => TJ.historico(el, {
   id: 'hc', campo: 'costo', log: true, valor: (r) => r.costo, fmtValor: TJ.num, est: (r) => r.costo_base !== 'reportado',
-  ejeY: 'U$M (escala log)', densUnidad: 'U$M por día', sinAyuda: true,
+  ejeY: tx('U$M (escala log)'), densUnidad: tx('U$M por día'), sinAyuda: true,
   destacados: () => [],
-  tip: (r) => tipIncidente(r, TJ.num(r.costo) + ' U$M' + (r.costo_base === 'reportado' ? '' : ' (est.)'))
+  tip: (r) => tipIncidente(r, TJ.num(r.costo) + tx(' U$M') + (r.costo_base === 'reportado' ? '' : ' (est.)'))
 }));
 
 /* ---------- Página de incidentes ---------- */
@@ -681,7 +742,7 @@ dash.draw('filas', (tb) => {
   tb.replaceChildren();
   const t = dash.data('temperaturas');
   if (t.status !== 'ok') return;
-  const num = (v) => v.toLocaleString('es-AR', { maximumFractionDigits: v < 10 ? 1 : 0 });
+  const num = (v) => v.toLocaleString(LOCALE, { maximumFractionDigits: v < 10 ? 1 : 0 });
   t.data.filter((r) => !TJ.anio || r.fecha.startsWith(TJ.anio)).reverse().forEach((r) => {
     const tr = document.createElement('tr');
     const td = (txt, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = txt; return c; };
@@ -693,7 +754,7 @@ dash.draw('filas', (tb) => {
     a.href = r.fuente; a.target = '_blank'; a.rel = 'noopener'; a.textContent = new URL(r.fuente).hostname.replace(/^www\./, '');
     tdF.append(a);
     const tdO = document.createElement('td');
-    tdO.append(TJ.linea(r.origen, 'tj-origen ' + (r.origen === 'Falla' ? 'is-falla' : 'is-ataque'), 'span'));
+    tdO.append(TJ.linea(tx(r.origen), 'tj-origen ' + (r.origen === 'Falla' ? 'is-falla' : 'is-ataque'), 'span'));
     let tdC;
     if (r.costo == null) tdC = td('—', 'n');
     else if (r.costo_base === 'reportado' && r.costo_fuente) {
@@ -713,17 +774,21 @@ dash.draw('aviso', (el) => {
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return null; } };
   const fuentes = new Set();
   ev.forEach((e) => [e.fuente, e.costo_fuente, ...(e.fuentes || []).map((f) => f.url)].forEach((u) => { const h = u && host(u); if (h) fuentes.add(h); }));
-  const n = (v) => v.toLocaleString('es-AR');
-  el.textContent = `Calculado a partir de las publicaciones sobre ${n(ev.length)} incidentes de ${n(fuentes.size)} fuentes distintas (medios, organismos oficiales y empresas afectadas). Es una estimación orientativa.`;
+  const n = (v) => v.toLocaleString(LOCALE);
+  el.textContent = IDIOMA === 'en'
+    ? `Calculated from published reports on ${n(ev.length)} incidents from ${n(fuentes.size)} different sources (media, government agencies and affected companies). It is an indicative estimate.`
+    : IDIOMA === 'pt'
+      ? `Calculado a partir das publicações sobre ${n(ev.length)} incidentes de ${n(fuentes.size)} fontes diferentes (mídia, órgãos oficiais e empresas afetadas). É uma estimativa orientativa.`
+      : `Calculado a partir de las publicaciones sobre ${n(ev.length)} incidentes de ${n(fuentes.size)} fuentes distintas (medios, organismos oficiales y empresas afectadas). Es una estimación orientativa.`;
 });
 
 // Última actualización de eventos.json (encabezado Last-Modified del servidor)
 document.addEventListener('DOMContentLoaded', () => {
   const el = document.getElementById('ultima-act'); if (!el) return;
-  fetch('eventos.json', { method: 'HEAD', cache: 'no-store' }).then((r) => {
+  fetch((window.TJ_BASE || '') + 'eventos.json', { method: 'HEAD', cache: 'no-store' }).then((r) => {
     const lm = r.headers.get('Last-Modified'); if (!lm) return;
     const d = new Date(lm), p = (n) => String(n).padStart(2, '0');
-    el.textContent = 'ULTIMA!ACTUALIZACION!!' + p(d.getDate()) + '-' + p(d.getMonth() + 1) + '-' + d.getFullYear() + '!' + p(d.getHours()) + ':' + p(d.getMinutes());
+    el.textContent = tx('ULTIMA!ACTUALIZACION!!') + p(d.getDate()) + '-' + p(d.getMonth() + 1) + '-' + d.getFullYear() + '!' + p(d.getHours()) + ':' + p(d.getMinutes());
   }).catch(() => {});
 });
 

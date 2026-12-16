@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum-Safe | Platinum Ciberseguridad</title>
+    <link rel="stylesheet" href="../../../styles.css">
+</head>
+
+<body>
+
+    <section class="solution-hero"
+        style="padding-top: 160px; background: linear-gradient(160deg, var(--bg-deep), var(--bg-accent));">
+        <div class="container" style="display: flex; align-items: center; gap: 4rem;">
+            <div style="flex: 2;">
+                <span class="section-tag">Post-Quantum Era</span>
+                <h1 style="font-size: 3.5rem; margin-bottom: 2rem;"><span
+                        class="text-gradient">Quantum-Safe</span> protection for Q-Day</h1>
+                <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 3rem;">Everything your
+                    organisation encrypts today is protected by algorithms that a quantum computer will be able to
+                    break. We start by finding out which ones they are and where they live, and then replace them in
+                    the order that least disrupts the business.</p>
+                <div class="hero-actions">
+                    <a href="../../contacto/index.html" class="btn btn-primary">Talk to an expert</a>
+                </div>
+            </div>
+            <div style="flex: 1;">
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: var(--bg-accent);">
+        <div class="container">
+            <h2 class="section-title">Two acronyms, before we go on</h2>
+            <div class="grid-3">
+                <div class="glass-card">
+                    <h4>PQC — post-quantum cryptography</h4>
+                    <p>The family of algorithms designed to withstand a quantum computer. It does not run on quantum
+                        hardware: these are algorithms that run on the same servers as always, but whose security
+                        does not rely on the mathematical problems a quantum machine could solve. NIST standardised
+                        the first ones in 2024.</p>
+                </div>
+                <div class="glass-card">
+                    <h4>CBOM — cryptographic inventory</h4>
+                    <p>The list of all the cryptography your organisation actually uses: which algorithm protects
+                        which data, in which system, with which key, and how long that data must remain secret.
+                        Without that inventory there is no migration, because nobody knows what to migrate or in what
+                        order.</p>
+                </div>
+                <div class="glass-card">
+                    <h4>And Q-Day</h4>
+                    <p>The day a quantum computer exists that can break the cryptography we use today. The Cloud
+                        Security Alliance set 14 April 2030 as the reference date. It is an estimate, not a
+                        certainty: what matters is how long your organisation takes to migrate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2 class="section-title">How we approach it</h2>
+            <div class="grid-3">
+                <div class="glass-card">
+                    <h4>1 · CBOM inventory</h4>
+                    <p>We survey the organisation's cryptographic assets: certificates, tunnels, signatures, keys
+                        embedded in applications and legacy algorithms nobody remembers enabling.
+                        The result is an inventory, not a report full of recommendations.</p>
+                </div>
+                <div class="glass-card">
+                    <h4>2 · Prioritisation by exposure</h4>
+                    <p>Each asset is ranked by how long its information must remain secret and how exposed it is
+                        today. Whatever is encrypted now and must last ten years is migrated first, even if it is
+                        the most awkward thing to touch.</p>
+                </div>
+                <div class="glass-card">
+                    <h4>3 · Migration to NIST standards</h4>
+                    <p>Replacement of vulnerable algorithms with the NIST standards: ML-KEM for key exchange and
+                        ML-DSA for digital signatures, formerly known as Kyber and Dilithium.
+                        In stages, starting with what we have already prioritised.</p>
+                </div>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 2rem; max-width: 70ch;">Ongoing
+                algorithm rotation and certificate issuance remain with each organisation's certificate authority.
+                Our scope covers the inventory, the prioritisation and the migration plan.</p>
+        </div>
+    </section>
+    <script src="../../../app.js"></script>
+</body>
+
+</html>

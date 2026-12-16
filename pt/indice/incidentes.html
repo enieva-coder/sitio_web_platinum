@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incidentes · CyberShock Index | Platinum Ciberseguridad</title>
+<meta name="description" content="Registro de incidentes que afetaram sistemas no mundo todo desde 2021, com seu impacto em usuários e custo. CyberShock Index, o índice de afetação global da Platinum Ciberseguridad.">
+<link rel="icon" href="../../images/logo.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../indice/common.css?v=20261216a">
+<script src="../../indice/d3.min.js?v=7"></script>
+<script src="../../indice/common.js?v=20261216a"></script>
+</head>
+<body>
+<main class="tj-page">
+<div class="tj">
+  <a class="tj-volver" href="index.html">← Índice</a>
+  <header class="tj-top">
+    <div class="tj-logo"></div>
+    <h1 class="tj-head">CyberShock Index<small>Índice de afetação global</small></h1>
+    <div class="tj-reloj" aria-label="Data e hora">
+      <div class="seg fecha" id="reloj-fecha" data-fondo="88-88-8888">--------</div>
+      <div class="seg hora" id="reloj-hora" data-fondo="88:88:88">--:--:--</div>
+    </div>
+  </header>
+
+  <section class="tj-card">
+    <h2>Ano a ano</h2>
+    <div class="tj-tablewrap">
+      <table class="tj-table">
+        <thead><tr><th>Ano</th><th>Incidentes</th><th>Índice máximo</th><th>Média</th><th>Total US$M</th><th>Incidente mais grave</th></tr></thead>
+        <tbody data-draw="anios"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tj-card">
+    <h2>Incidentes</h2>
+    <label class="tj-filter">Ano
+      <select id="filtro-anio" aria-label="Filtrar por ano">
+        <option value="">Todos</option><option value="2026">2026</option><option value="2025">2025</option>
+        <option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option>
+      </select>
+    </label>
+    <div class="tj-tablewrap">
+      <table class="tj-table">
+        <thead><tr><th>Data</th><th>Incidente</th><th>Origem</th><th>Usuários (M)</th><th>US$M</th><th>Índice</th><th>Fonte</th></tr></thead>
+        <tbody data-draw="filas"></tbody>
+      </table>
+    </div>
+    <details class="tj-notes">
+      <summary>Como é calculado</summary>
+      <p>Índice de cada incidente = 0,30 × Criticidade + 0,28 × Simultaneidade + 0,12 × Duração + 0,08 × Malícia + 0,10 × Usuários + 0,12 × Custo, e esse resultado (de 0 a 100) é elevado a 0,85: 100 × (soma / 100)^0,85. Cada variável vai de 0 a 100. Usuários: pessoas atingidas em escala logarítmica (1.000 = 0, 1 milhão = 50, 1 bilhão = 100). Custo: milhões de US$ em escala logarítmica (1 M = 0, 100 M = 50, 10.000 M ou mais = 100).</p>
+      <p>Duração: horas de afetação, desde o início do incidente até o restabelecimento do serviço ou a contenção do atacante, em escala logarítmica: 100 × log10(horas + 1) / log10(2.161). 2 horas = 14, 1 dia = 42, 1 semana = 67, 1 mês = 86, 90 dias ou mais = 100.</p>
+      <p>Malícia: nos ataques, conforme a intenção e o dano; nas falhas atribuídas a uma causa interna, valor fixo 10, porque não se pode descartar um ataque não informado.</p>
+      <p>Data: início documentado do incidente; se não for conhecido, a data de divulgação.</p>
+      <p>Índice atual (medidor): combina todos os incidentes dos últimos 12 dias. Cada um pesa segundo uma curva de Gauss (σ = 3 dias): hoje 100 %, após 3 dias 61 %, após uma semana 7 %. Criticidade, simultaneidade, duração e malícia se acumulam como 100 × (1 − Π(1 − peso × valor / 100)); assim, vários incidentes seguidos elevam o índice sem passar de 100. Usuários e custo são somados com o mesmo peso.</p>
+      <p>Os números em itálico são estimativas; em letra normal, publicados pela fonte. O custo publicado leva à sua fonte; o estimado vem de uma regressão sobre os 44 casos publicados (R² ≈ 0,29, erro típico ×6), por isso serve como ordem de grandeza.</p>
+      <p>Densidade: soma diária de cada medida suavizada com a mesma curva de Gauss (σ = 7 dias).</p>
+
+    </details>
+  </section>
+
+  <nav class="tj-nav">
+    <a href="index.html">Índice</a>
+    <a href="costo.html">Custo</a>
+    <a href="usuarios.html">Usuários</a>
+    <a href="incidentes.html" class="activo">Incidentes</a>
+  </nav>
+  <p class="tj-aviso" data-draw="aviso" data-filtro="anio"></p>
+</div>
+</main>
+<script src="../../app.js"></script>
+</body>
+</html>

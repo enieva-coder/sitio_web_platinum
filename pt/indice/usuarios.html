@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histórico de Usuários · CyberShock Index | Platinum Ciberseguridad</title>
+<meta name="description" content="Registro de incidentes que afetaram sistemas no mundo todo desde 2021, com seu impacto em usuários e custo. CyberShock Index, o índice de afetação global da Platinum Ciberseguridad.">
+<link rel="icon" href="../../images/logo.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../indice/common.css?v=20261216a">
+<script src="../../indice/d3.min.js?v=7"></script>
+<script src="../../indice/common.js?v=20261216a"></script>
+</head>
+<body>
+<main class="tj-page">
+<div class="tj">
+  <a class="tj-volver" href="index.html">← Índice</a>
+  <header class="tj-top">
+    <div class="tj-logo"></div>
+    <h1 class="tj-head">CyberShock Index<small>Índice de afetação global</small></h1>
+    <div class="tj-reloj" aria-label="Data e hora">
+      <div class="seg fecha" id="reloj-fecha" data-fondo="88-88-8888">--------</div>
+      <div class="seg hora" id="reloj-hora" data-fondo="88:88:88">--:--:--</div>
+    </div>
+  </header>
+
+  <section class="tj-card">
+    <h2>Histórico de Usuários</h2>
+    <div class="tj-hist" data-draw="hist_usuarios"></div>
+  </section>
+
+  <nav class="tj-nav">
+    <a href="index.html">Índice</a>
+    <a href="costo.html">Custo</a>
+    <a href="usuarios.html" class="activo">Usuários</a>
+    <a href="incidentes.html">Incidentes</a>
+  </nav>
+  <p class="tj-aviso" data-draw="aviso"></p>
+</div>
+</main>
+<script src="../../app.js"></script>
+</body>
+</html>

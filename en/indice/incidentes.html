@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incidents · CyberShock Index | Platinum Ciberseguridad</title>
+<meta name="description" content="A record of incidents that have affected systems around the world since 2021, with their impact on users and cost. CyberShock Index, Platinum Ciberseguridad's global impact index.">
+<link rel="icon" href="../../images/logo.png">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../indice/common.css?v=20261216a">
+<script src="../../indice/d3.min.js?v=7"></script>
+<script src="../../indice/common.js?v=20261216a"></script>
+</head>
+<body>
+<main class="tj-page">
+<div class="tj">
+  <a class="tj-volver" href="index.html">← Index</a>
+  <header class="tj-top">
+    <div class="tj-logo"></div>
+    <h1 class="tj-head">CyberShock Index<small>Global Impact Index</small></h1>
+    <div class="tj-reloj" aria-label="Date and time">
+      <div class="seg fecha" id="reloj-fecha" data-fondo="88-88-8888">--------</div>
+      <div class="seg hora" id="reloj-hora" data-fondo="88:88:88">--:--:--</div>
+    </div>
+  </header>
+
+  <section class="tj-card">
+    <h2>Year by year</h2>
+    <div class="tj-tablewrap">
+      <table class="tj-table">
+        <thead><tr><th>Year</th><th>Incidents</th><th>Highest index</th><th>Average</th><th>Total US$M</th><th>Most serious incident</th></tr></thead>
+        <tbody data-draw="anios"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tj-card">
+    <h2>Incidents</h2>
+    <label class="tj-filter">Year
+      <select id="filtro-anio" aria-label="Filter by year">
+        <option value="">All</option><option value="2026">2026</option><option value="2025">2025</option>
+        <option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option>
+      </select>
+    </label>
+    <div class="tj-tablewrap">
+      <table class="tj-table">
+        <thead><tr><th>Date</th><th>Incident</th><th>Origin</th><th>Users (M)</th><th>US$M</th><th>Index</th><th>Source</th></tr></thead>
+        <tbody data-draw="filas"></tbody>
+      </table>
+    </div>
+    <details class="tj-notes">
+      <summary>How it is calculated</summary>
+      <p>Index of each incident = 0.30 × Criticality + 0.28 × Simultaneity + 0.12 × Duration + 0.08 × Malice + 0.10 × Users + 0.12 × Cost, and that result (from 0 to 100) is raised to the power of 0.85: 100 × (sum / 100)^0.85. Each variable ranges from 0 to 100. Users: people reached, on a logarithmic scale (1,000 = 0, 1 million = 50, 1 billion = 100). Cost: millions of US$ on a logarithmic scale (1 M = 0, 100 M = 50, 10,000 M or more = 100).</p>
+      <p>Duration: hours of disruption, from the start of the incident until service is restored or the attacker is contained, on a logarithmic scale: 100 × log10(hours + 1) / log10(2,161). 2 hours = 14, 1 day = 42, 1 week = 67, 1 month = 86, 90 days or more = 100.</p>
+      <p>Malice: for attacks, based on intent and damage; for failures attributed to an internal cause, a fixed value of 10, because an unreported attack cannot be ruled out.</p>
+      <p>Date: documented start of the incident; if unknown, the date it was disclosed.</p>
+      <p>Current index (gauge): combines all incidents from the last 12 days. Each one is weighted by a Gaussian bell curve (σ = 3 days): today 100 %, after 3 days 61 %, after a week 7 %. Criticality, simultaneity, duration and malice are accumulated as 100 × (1 − Π(1 − weight × value / 100)), so several incidents in a row push the index up without exceeding 100; users and cost are added with the same weight.</p>
+      <p>Figures in italics are estimates; figures in regular type are published by the source. A published cost links to its source; the estimate comes from a regression on the 44 published cases (R² ≈ 0.29, typical error ×6), so it serves as an order of magnitude.</p>
+      <p>Density: daily sum of each measure, smoothed with the same Gaussian bell curve (σ = 7 days).</p>
+
+    </details>
+  </section>
+
+  <nav class="tj-nav">
+    <a href="index.html">Index</a>
+    <a href="costo.html">Cost</a>
+    <a href="usuarios.html">Users</a>
+    <a href="incidentes.html" class="activo">Incidents</a>
+  </nav>
+  <p class="tj-aviso" data-draw="aviso" data-filtro="anio"></p>
+</div>
+</main>
+<script src="../../app.js"></script>
+</body>
+</html>
