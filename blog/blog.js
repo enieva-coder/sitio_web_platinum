@@ -197,15 +197,9 @@
         relatedHtml +
       '</article>';
 
-    // El cuerpo sale de la API si el artículo se publicó desde el navegador;
-    // si no, del .md que viaja en el deploy.
-    fetch('/api/posts/' + encodeURIComponent(post.slug), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) { if (!j || !j.body) throw 0; return j.body; })
-      .catch(function () {
-        return fetch('posts/' + post.slug + '.md')
-          .then(function (r) { if (!r.ok) throw new Error('404'); return r.text(); });
-      })
+    // El cuerpo es el .md que guarda el editor (api/blog.php) junto a posts.json
+    fetch('posts/' + post.slug + '.md', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('404'); return r.text(); })
       .then(function (md) { document.getElementById('post-body').innerHTML = mdToHtml(md); })
       .catch(function () {
         document.getElementById('post-body').innerHTML =
@@ -217,21 +211,11 @@
   window.PlatinumBlog = { mdToHtml: mdToHtml, CATS: CATS };
 
   /* ---- Boot ---------------------------------------------------------- *
-     Primero la API (que devuelve lo publicado desde el navegador), y si
-     no responde, el posts.json que viaja en el deploy. Asi el blog nunca
-     queda en blanco por un problema del backend.                        */
+     Los artículos salen de posts.json, que escribe el editor (api/blog.php). */
   function loadPosts() {
-    return fetch('/api/posts', { cache: 'no-store' })
+    return fetch('posts.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) {
-        if (!j || !Array.isArray(j.posts) || !j.posts.length) throw 0;
-        return j.posts;
-      })
-      .catch(function () {
-        return fetch('posts.json', { cache: 'no-store' })
-          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-          .catch(function () { return window.BLOG_POSTS || []; });
-      });
+      .catch(function () { return window.BLOG_POSTS || []; });
   }
   function boot() {
     var idx = document.getElementById('blog-index');

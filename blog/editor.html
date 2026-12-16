@@ -142,24 +142,21 @@
             <!-- Sin backend no hay donde guardar: decilo, en vez de esconder
                  el boton de publicar y dejar al usuario adivinando. -->
             <div class="ed-card" id="offlineCard">
-                <h2>Falta conectar el almacén</h2>
+                <h2>El servidor no puede guardar</h2>
                 <p style="color:var(--text-secondary); font-size:0.9rem; margin:0.6rem 0 1rem;">
-                    La API del blog ya está publicada y tu clave es correcta, pero el proyecto todavía
-                    no tiene un <b>almacén donde guardar</b> los artículos, así que por ahora esto es
-                    solo lectura. Se resuelve en un clic:
+                    Tu clave es correcta, pero el hosting no deja escribir en la carpeta
+                    <code>blog/</code>, así que por ahora esto es solo lectura. Para resolverlo:
                 </p>
                 <ol style="color:var(--text-secondary); font-size:0.9rem; line-height:1.9; padding-left:1.2rem; margin-bottom:1rem;">
-                    <li>Abrí <a href="https://vercel.com/gabriel-sakcs-projects/platinum-ciberseguridad/stores" target="_blank" rel="noopener" style="color:var(--accent)">Storage del proyecto</a> en Vercel.</li>
-                    <li>En el store <code>platinum-cms</code>, tocá <b>Connect Project</b> y elegí <code>platinum-ciberseguridad</code>.</li>
+                    <li>En cPanel, abrí el <b>Administrador de archivos</b> y entrá a <code>public_html</code>.</li>
+                    <li>Clic derecho en la carpeta <code>blog</code> → <b>Change Permissions</b> → <code>755</code>.
+                        Hacé lo mismo con <code>blog/posts</code>, y con <code>blog/posts.json</code> en <code>644</code>.</li>
                     <li>Volvé acá y recargá. El botón de publicar aparece solo.</li>
                 </ol>
                 <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:0.6rem;">
                     Mientras tanto podés escribir y previsualizar; abajo tenés el bloque para
-                    <code>posts.json</code> y el <code>.md</code> listos para copiar. Y desde tu equipo
-                    se publica con un clic:
+                    <code>posts.json</code> y el <code>.md</code> listos para copiar.
                 </p>
-                <pre style="background:var(--canvas); border:1px solid var(--line); border-radius:9px; padding:0.8rem 0.9rem; font-family:'Geist Mono',monospace; font-size:0.74rem; overflow-x:auto; color:var(--ink-2);">node "D:\web Platinum\server.js"
-&rarr; http://localhost:4321/blog/editor.html</pre>
             </div>
 
             <div class="ed-card" id="adminCard">
@@ -428,8 +425,17 @@ Texto con **negrita**, *cursiva* y [un enlace](https://...).
                 if (ct || cx || cl || ch) o.cta = { title: ct, text: cx, label: cl || 'Contactar', href: ch || '../contacto/index.html' };
                 return { post: o, body: $('body').value };
             }
+            /* El backend es api/blog.php (corre en el hosting de cPanel).
+               Rutas por parámetro r; el token va en el cuerpo, porque muchos
+               hostings descartan la cabecera Authorization antes de PHP. */
+            var API = '../api/blog.php';
+            function apiGet(q) { return fetch(API + '?' + q, { cache: 'no-store' }); }
+            function apiPost(r, obj) {
+                return fetch(API + '?r=' + r, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) })
+                    .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, status: res.status, j: j }; }); });
+            }
             function loadList() {
-                fetch('/api/posts').then(function (r) { return r.json(); }).then(function (j) {
+                apiGet('r=posts').then(function (r) { return r.json(); }).then(function (j) {
                     var list = $('postList'), posts = j.posts || [];
                     if (!posts.length) { list.innerHTML = '<p class="hint" style="font-size:.84rem;">Todavía no hay artículos.</p>'; return; }
                     list.innerHTML = posts.map(function (p) {
@@ -442,14 +448,13 @@ Texto con **negrita**, *cursiva* y [un enlace](https://...).
                 }).catch(function () {});
             }
             function editPost(slug) {
-                fetch('/api/posts/' + encodeURIComponent(slug)).then(function (r) { return r.json(); }).then(function (j) {
+                apiGet('r=post&slug=' + encodeURIComponent(slug)).then(function (r) { return r.json(); }).then(function (j) {
                     if (j.post) fillForm(j.post, j.body || '');
                 });
             }
             function delPost(slug) {
                 if (!confirm('¿Borrar el artículo "' + slug + '"? No se puede deshacer.')) return;
-                fetch('/api/posts/' + encodeURIComponent(slug), { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + token } })
-                    .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+                apiPost('delete', { token: token, slug: slug })
                     .then(function (x) {
                         if (x.ok) { ping('Artículo borrado'); if (editingSlug === slug) clearForm(); loadList(); }
                         else { ping(x.j.error || 'No se pudo borrar'); if (x.status === 401) relock(); }
@@ -459,8 +464,8 @@ Texto con **negrita**, *cursiva* y [un enlace](https://...).
                 var pd = postPayload();
                 if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(pd.post.slug)) { ping('Slug inválido (minúsculas, números y guiones)'); return; }
                 $('pubStatus').textContent = 'Publicando…';
-                fetch('/api/posts', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }, body: JSON.stringify(pd) })
-                    .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+                pd.token = token;
+                apiPost('save', pd)
                     .then(function (x) {
                         $('pubStatus').textContent = '';
                         if (x.ok) { ping(x.j.created ? '✓ Artículo publicado' : '✓ Cambios guardados'); editingSlug = pd.post.slug; updateEditing(); loadList(); }
@@ -489,8 +494,7 @@ Texto con **negrita**, *cursiva* y [un enlace](https://...).
             $('lockForm').addEventListener('submit', function (e) {
                 e.preventDefault();
                 var err = $('lockErr'); err.textContent = ''; var pass = $('lockPass').value;
-                fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pass }) })
-                    .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+                apiPost('login', { password: pass })
                     .then(function (x) { if (x.ok && x.j.token) enterBackend(x.j.token, x.j.readOnly); else { err.textContent = x.j.error || 'Clave incorrecta.'; $('lockPass').select(); } })
                     // Sin servidor no se puede validar la clave, así que el editor no se abre
                     .catch(function () { err.textContent = 'No se pudo conectar con el servidor del blog. Pruebe de nuevo en unos minutos.'; });
